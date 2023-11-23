@@ -1,6 +1,6 @@
-import React, { FC, ChangeEvent, useState } from "react";
+import { FC, ChangeEvent, useState } from "react";
 
-const nonLetterRegex = /[^a-zA-Z]/;
+const regionNameRegex = /^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$/;
 
 type RegionInputProps = {
     region: string;
@@ -17,7 +17,7 @@ const RegionInput: FC<RegionInputProps> = ({ region, setRegion }) => {
 
         const newRegion = event.target.value
         
-        if (nonLetterRegex.test(newRegion)) {
+        if (!regionNameRegex.test(newRegion) && newRegion) {
             console.log("WARNING: The region name should only contain letters.");
             setIsInvalid(true);
         }
@@ -35,17 +35,18 @@ const RegionInput: FC<RegionInputProps> = ({ region, setRegion }) => {
 
     return (
         <div>
-        <input
-            type="text"
-            value={region}
-            onChange={handleChange}
-            style={inputStyle}
-        />
-        {isInvalid && (
-            <div>
-                The Region name should only contain letters.
-            </div>
-        )}
+            <p>Region</p>
+            <input
+                type="text"
+                value={region}
+                onChange={handleChange}
+                style={inputStyle}
+            />
+            {/* {isInvalid && (
+                <div>
+                    The Region name should only contain letters.
+                </div>
+            )} */}
         </div>       
     );
 };

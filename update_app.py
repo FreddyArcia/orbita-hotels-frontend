@@ -8,8 +8,8 @@ email = "automacao@raceland-sa.com"
 password = "Raceland2015!"
 
 # Parameters for Workspace API
-path = "f/hotelbeds/hotelbeds"
-summary = "f/hotelbeds/hotelbeds"
+path = "f/orbita/hotels"
+summary = "Orbita Hotels"
 
 # Read the javascript file's contents
 with open('app.iife.js', 'r') as f:

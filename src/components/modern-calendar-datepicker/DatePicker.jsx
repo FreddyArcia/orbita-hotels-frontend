@@ -42,6 +42,7 @@ const DatePicker = ({
 
   useEffect(() => {
     const handleBlur = () => {
+      // setCalendarVisiblity(true);
       setCalendarVisiblity(false);
     };
     window.addEventListener('blur', handleBlur, false);
@@ -69,6 +70,7 @@ const DatePicker = ({
     } else if (isInnerElementFocused && e.relatedTarget) {
       e.relatedTarget.focus();
     } else {
+      // setCalendarVisiblity(true);
       setCalendarVisiblity(false);
     }
   };
@@ -113,6 +115,8 @@ const DatePicker = ({
     onChange(newValue);
     if (valueType === TYPE_SINGLE_DATE) setCalendarVisiblity(false);
     else if (valueType === TYPE_RANGE && newValue.from && newValue.to) setCalendarVisiblity(false);
+    // if (valueType === TYPE_SINGLE_DATE) setCalendarVisiblity(true);
+    // else if (valueType === TYPE_RANGE && newValue.from && newValue.to) setCalendarVisiblity(true);
   };
 
   const handleKeyUp = ({ key }) => {
@@ -121,6 +125,7 @@ const DatePicker = ({
         setCalendarVisiblity(true);
         break;
       case 'Escape':
+        // setCalendarVisiblity(true);
         setCalendarVisiblity(false);
         shouldPreventToggle.current = true;
         break;

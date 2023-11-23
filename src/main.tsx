@@ -10,8 +10,8 @@ declare global {
 }
 
 globalThis.render = () => {
-  const mqttBroker = `ws://${window.location.host}/mqtt`;
-  console.log("mqttBroker", mqttBroker);
+  // const mqttBroker = `ws://${window.location.host}/mqtt`;
+  // console.log("mqttBroker", mqttBroker);
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     // <Connector brokerUrl={mqttBroker} options={
     //   {

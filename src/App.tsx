@@ -10,7 +10,7 @@ import { useAtom } from "jotai";
 
 function App() {
 
-    const [user, setUser] = useAtom(userStore);
+    const [, setUser] = useAtom(userStore);
     // const { connectionStatus } = useMqttState();
 
     useEffect(() => {

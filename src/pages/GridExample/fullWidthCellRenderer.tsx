@@ -52,22 +52,23 @@ export default ({ context, node }: ICellRendererParams) => {
   return (
     <FullWidthPanel>
       <FlexContainer onClick={toggleSummary}>
-        <Item>{node.data.name}</Item>
-        <Item>{node.data.continent}</Item>
-        <Item>{node.data.language}</Item>
+        <Item>{node.data.room_name}</Item>
+        <Item>{node.data.board_name}</Item>
+        <Item>{node.data.rate_price}</Item>
+        <Item>{node.data.payment_type}</Item>
       </FlexContainer>
       <SummaryContainer isOpen={isSummaryVisible}>
         <div className="full-width-summary">
           <span className="full-width-title">{node.data.name}</span>
           <br />
           <label>
-            <b>Population:</b>
-            {node.data.population}
+            <b>Rate Key:</b>
+            {node.data.rate_key}
           </label>
           <br />
           <label>
-            <b>Known For:</b>
-            {node.data.summary}
+            <b>Cancelation Before:</b>
+            {node.data.cancellation_date}
           </label>
           <br />
         </div>

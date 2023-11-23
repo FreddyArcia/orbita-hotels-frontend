@@ -10,7 +10,7 @@ export const Comparador: React.FC = () => {
 
     return (
     <>
-        <h2>Comparador</h2>
+        <h2>Comparator</h2>
         <div>
             <h1>Current Count: {count}</h1>
         </div>

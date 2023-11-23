@@ -1,6 +1,7 @@
 'use strict';
 
 import {
+  FC,
   useCallback,
   useEffect,
   useMemo,
@@ -12,20 +13,22 @@ import { AgGridReact } from 'ag-grid-react';
 // import 'ag-grid-community/styles/ag-grid.css';
 // import 'ag-grid-community/styles/ag-theme-alpine.css';
 import {
-  ColDef,
+  ColDef, 
+  // RowClickedEvent,
   // ICellRendererComp,
   // ICellRendererParams,
-  IsFullWidthRowParams,
+  // IsFullWidthRowParams,
   // RowHeightParams,
 } from 'ag-grid-community';
-import { getData } from './data';
-import FullWidthCellRenderer from './fullWidthCellRenderer';
+// import { getData } from './data';
+// import FullWidthCellRenderer from './fullWidthCellRenderer';
+// import { navigateTo } from '../../utils';
 
-function isFullWidth(data: any) {
-  // console.log("data", data);
-  // return true when country is Peru, France or Italy
-  return true; // ['Peru', 'France', 'Italy'].indexOf(data.name) >= 0;
-}
+// function isFullWidth() {
+//   // console.log("data", data);
+//   // return true when country is Peru, France or Italy
+//   return true; // ['Peru', 'France', 'Italy'].indexOf(data.name) >= 0;
+// }
 
 // class CountryCellRenderer implements ICellRendererComp {
 //   eGui!: HTMLElement;
@@ -46,8 +49,13 @@ function isFullWidth(data: any) {
 //     return false;
 //   }
 // }
+type GridInputs = {
+  data: any[];
+  columns: ColDef[];
+  setRateKey: (rateKey: string[]) => void
+};
 
-export const GridExample = () => {
+export const GridExample: FC<GridInputs> = ({ data, columns, setRateKey }) => {
   const gridRef = useRef<AgGridReact | null>(null);
 
   // Use a Set to keep track of expanded rows
@@ -65,6 +73,27 @@ export const GridExample = () => {
     });
   };
 
+  const checkboxColumn = {
+    headerName: '',
+    field: 'selected',
+    checkboxSelection: true,
+    width: 50,
+  };
+
+  if (!columns.some(col => col.field === 'selected')) {
+    columns.unshift(checkboxColumn);
+  }
+
+  const onSelectionChanged = useCallback(() => {
+    const selectedNode = gridRef.current?.api.getSelectedNodes()[0]; // Get the first selected node
+    if (selectedNode) {
+      const selectedRateKey = selectedNode.data.rate_key;
+      console.log("Rate_key selected: ", selectedRateKey)
+      setRateKey(selectedRateKey); // Update the Atom with the selected rate key
+    }
+  }, [setRateKey]);
+
+
   useEffect(() => {
     if (gridRef.current?.api) {
       // This is called after isSummaryVisible is updated, ensuring the new state is used.
@@ -80,12 +109,12 @@ export const GridExample = () => {
 
   const containerStyle = useMemo(() => ({ width: '100%', height: '400px' }), []);
   const gridStyle = useMemo(() => ({ height: '100%', width: '100%' }), []);
-  const [rowData,] = useState<any[]>(getData());
-  const [columnDefs,] = useState<ColDef[]>([
-    { field: 'name' },
-    { field: 'continent' },
-    { field: 'language' },
-  ]);
+  const [rowData,] = useState<any[]>(data);
+  // const [columnDefs,] = useState<ColDef[]>([
+  //   { field: 'name' },
+  //   { field: 'continent' },
+  //   { field: 'language' },
+  // ]);
   const defaultColDef = useMemo<ColDef>(() => {
     return {
       flex: 1,
@@ -108,14 +137,20 @@ export const GridExample = () => {
   );
 
 
-  const isFullWidthRow = useCallback((params: IsFullWidthRowParams) => {
-    // console.log("I'm here too", params, "isSummaryVisible", isSummaryVisible)
-    return isFullWidth(params.rowNode.data);
-  }, [expandedRows]);
-  const fullWidthCellRenderer = useMemo<any>(() => {
-    return FullWidthCellRenderer;
-  }, [expandedRows]);
+  // const isFullWidthRow = useCallback(() => {
+  //   // console.log("I'm here too", params, "isSummaryVisible", isSummaryVisible)
+  //   return isFullWidth();
+  // }, [expandedRows]);
+  // const fullWidthCellRenderer = useMemo<any>(() => {
+  //   return FullWidthCellRenderer;
+  // }, [expandedRows]);
 
+  // const onRowClicked = useCallback((event: RowClickedEvent) => {
+  //   const rateKey = event.data.rate_key;
+  //   const rateKey_URL = encodeURIComponent(rateKey);
+  //   console.log(rateKey_URL)
+  //   navigateTo(`/booking/${rateKey_URL}`);
+  // }, [navigateTo]);
 
   return (
     <div style={containerStyle}>
@@ -127,11 +162,14 @@ export const GridExample = () => {
           paginationAutoPageSize={true}
           onPaginationChanged={handlePaginationChanged}
           rowData={rowData}
-          columnDefs={columnDefs}
+          columnDefs={columns}
           defaultColDef={defaultColDef}
           getRowHeight={getRowHeight}
-          isFullWidthRow={isFullWidthRow}
-          fullWidthCellRenderer={fullWidthCellRenderer}
+          // isFullWidthRow={isFullWidthRow}
+          // fullWidthCellRenderer={fullWidthCellRenderer}
+          // onRowClicked={onRowClicked}
+          rowSelection='single'
+          onSelectionChanged={onSelectionChanged}
         />
       </div>
     </div>

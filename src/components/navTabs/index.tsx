@@ -2,8 +2,8 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 import { navigateTo } from '../../utils';
 import { useLocation } from 'react-router-dom';
+import windmillLogo from "../../assets/Orbita-logo.png";
 
-// Define the container for the tabs
 
 const OuterContainer = styled.div`
     display: flex;
@@ -16,10 +16,7 @@ const OuterContainer = styled.div`
     align-items: center;
     
 `
-const Logo = styled.img`
-    width: 248px;
-    height: 38px;
-`;
+
 
 const TabContainer = styled.div`
   display: flex;
@@ -101,7 +98,7 @@ const NavBar: React.FC<NavBarProps> = ({ tabs }) => {
 
     return (
         <OuterContainer>
-            <Logo src="../../src/assets/Orbita-logo.png" alt="Company Logo" />
+            <img src={windmillLogo} className="logo windmill" alt="Windmill logo" />
             <TabContainer>
                 {tabs.map((tab) => (
                     <ButtonContainer key={tab.label}>
