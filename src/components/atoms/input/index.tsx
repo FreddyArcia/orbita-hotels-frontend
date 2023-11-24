@@ -1,39 +1,66 @@
 import { TextField } from "@mui/material";
-import { ChangeEvent, HTMLInputTypeAttribute, ReactElement } from "react";
+import { HTMLInputTypeAttribute, ReactElement, useEffect, useState } from "react";
+
 export type InputAtomProps = {
   id?: string;
   name?: string;
-  type: HTMLInputTypeAttribute;
-  value?: string | number;
-  readonly?: boolean;
+  type?: HTMLInputTypeAttribute;
   disabled?: boolean;
   placeholder?: string;
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  important?: boolean;
+  onChangeCallback?: any;
+  erroForm?: boolean
 };
 const InputAtom = ({
   id,
   type,
   name,
-  value,
   disabled,
-  onChange,
   placeholder,
+  important,
+  onChangeCallback,
+  erroForm,
 }: InputAtomProps): ReactElement => {
+
+  const [error, setError] = useState(false);
+  const [value, setValue] = useState(String);
+
+  const validationAction = async(value:string) => {
+    setValue(value)
+    console.log(value)
+    important && value == "" ? setError(true) : setError(false)
+    onChangeCallback(value);
+  }
+
+  useEffect(()=>{
+    important && erroForm ? setError(true) : setError(false)
+  }, [erroForm])
+
   return (
     <TextField
-      type={type}
-      id={id ?? ""}
+      error={error && value == ""}
+      helperText={
+        important && 
+        error && 
+        value == "" ? "Este campo é obrigatório." : ''}
+      type={type ?? 'text'}
+      id={id ?? id}
       name={name ?? ""}
-      onChange={onChange}
+      onBlur={(e) => {
+        if(!e?.target?.value) {
+          setError(true)
+          validationAction(e?.target?.value)
+        } else {
+          setError(false)
+          validationAction(e?.target?.value)
+        }
+      }}
       defaultValue={value ?? ""}
-      //className={""}
       disabled={disabled ?? false}
       placeholder={placeholder ?? ""}
       sx={{ 
         width: '100%', 
-        height: 30, 
-        background: '#fff', 
-        borderRadius: '10px' 
+        height: 31,
       }}
     />
   );

@@ -22,7 +22,7 @@ const ButtonAtom = ({
       onClick={onClick}
       disabled={disabled ?? false}
       className={''}
-      variant={variant ? variant : "contained"}
+      variant={variant ?? "contained"}
     >
       {children}
     </Button>

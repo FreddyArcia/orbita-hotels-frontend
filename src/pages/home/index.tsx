@@ -176,9 +176,7 @@ export const Home: React.FC = () => {
                 setCheckInDate={setCheckInDate}
                 checkOutDate={checkOutDate!}
                 setCheckOutDate={setCheckOutDate}
-                checkInDateStr={checkInDateStr}
                 setCheckInDateStr={setCheckInDateStr}
-                checkOutDateStr={checkOutDateStr}
                 setCheckOutDateStr={setCheckOutDateStr}
             />
 

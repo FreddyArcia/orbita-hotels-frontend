@@ -22,20 +22,21 @@ const GridAtom = ({
     justifyContent,
     alignItems,
     m,
-    p
+    p,
 }:GridAtomProps) => {
     return (
         <Grid
-            p={p?p:0}
-            m={m?m:0}
-            xs={xs? xs : 12}
-            sm={sm? sm : 12}
-            md={md? md : 12}
-            lg={lg? lg : 12}
+            p={p ?? 0}
+            m={m ?? 0}
+            xs={xs ?? 12}
+            sm={sm ?? 12}
+            md={md ?? 12}
+            lg={lg ?? 12}
             container
-            direction={direction ? direction : 'column'}
-            justifyContent={justifyContent ? justifyContent : 'flex-start'}
-            alignItems={alignItems ? alignItems : 'flex-start'}
+            item
+            direction={direction ?? 'column'}
+            justifyContent={justifyContent ?? 'flex-start'}
+            alignItems={alignItems ?? 'flex-start'}
             >
                 {children}
         </Grid>
