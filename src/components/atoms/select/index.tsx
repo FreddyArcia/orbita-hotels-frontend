@@ -1,8 +1,9 @@
-import { MenuItem, OutlinedInput, Select, SelectChangeEvent } from "@mui/material"
-import React, { ChangeEvent } from "react";
+import { MenuItem, Select, SelectChangeEvent } from "@mui/material"
+import { useEffect, useState } from "react";
 
 
-export type SelectAtomProps = {
+type SelectAtomType = {
+    cleanValue?: boolean,
     id?: string;
     name?: string;
     disabled?: boolean;
@@ -12,20 +13,27 @@ export type SelectAtomProps = {
 }
 
 const SelectAtom = ({
+    cleanValue,
     id,
     name,
     disabled,
     placeholder,
     options,
     onChangeCallback
-}:SelectAtomProps) => {
+}:SelectAtomType) => {
 
-    const [otionList, setOtionList] = React.useState('NA');
+    const [otionList, setOtionList] = useState('NA');
 
     const handleChange = (event: SelectChangeEvent) => {
         setOtionList(event.target.value)
         onChangeCallback(event.target.value)
     };
+
+    useEffect(()=>{
+        if(cleanValue){
+            setOtionList('NA')
+          };
+    }, [cleanValue])
 
     return (
         <Select
@@ -36,7 +44,8 @@ const SelectAtom = ({
             onChange={handleChange}
             sx={{ 
                 width: '100%', 
-                height: 28
+                height: 28,
+                textAlign: 'left'
             }}
         >
             <MenuItem selected={true} value="NA">
@@ -45,9 +54,8 @@ const SelectAtom = ({
             {
                 options.map((item) => (
                     <MenuItem
-                        key={item.value}
+                    key={item.value}
                         value={item.value}
-                        //style={''}
                     >
                         {item.option}
                     </MenuItem>

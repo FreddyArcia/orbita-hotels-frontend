@@ -2,16 +2,18 @@ import { TextField } from "@mui/material";
 import { HTMLInputTypeAttribute, ReactElement, useEffect, useState } from "react";
 
 export type InputAtomProps = {
+  cleanValue?: boolean;
   id?: string;
   name?: string;
   type?: HTMLInputTypeAttribute;
   disabled?: boolean;
   placeholder?: string;
   important?: boolean;
-  onChangeCallback?: any;
+  onChangeCallback: (value: string) => void | undefined;
   erroForm?: boolean
 };
-const InputAtom = ({
+const InputTextAtom = ({
+  cleanValue,
   id,
   type,
   name,
@@ -23,18 +25,23 @@ const InputAtom = ({
 }: InputAtomProps): ReactElement => {
 
   const [error, setError] = useState(false);
-  const [value, setValue] = useState(String);
-
-  const validationAction = async(value:string) => {
-    setValue(value)
-    console.log(value)
-    important && value == "" ? setError(true) : setError(false)
-    onChangeCallback(value);
-  }
+  const [value, setValue] = useState("");
+ 
 
   useEffect(()=>{
     important && erroForm ? setError(true) : setError(false)
-  }, [erroForm])
+    if(cleanValue){
+      setValue('')
+    };
+  }, [erroForm, cleanValue])
+
+  const validationAction = async(value:string) => {
+    setValue(value)
+    important && value == "" ? setError(true) : setError(false)
+    onChangeCallback(value);
+
+    console.log('[ValidationAction]', value, cleanValue)
+  }
 
   return (
     <TextField
@@ -44,18 +51,19 @@ const InputAtom = ({
         error && 
         value == "" ? "Este campo é obrigatório." : ''}
       type={type ?? 'text'}
-      id={id ?? id}
+      id={id ?? ""}
       name={name ?? ""}
+      onChange={(e) => setValue(e.target.value)}
       onBlur={(e) => {
-        if(!e?.target?.value) {
-          setError(true)
-          validationAction(e?.target?.value)
+        const newValue = e.target.value;
+        if (!newValue) {
+          setError(true);
         } else {
-          setError(false)
-          validationAction(e?.target?.value)
+          setError(false);
         }
+        validationAction(newValue);
       }}
-      defaultValue={value ?? ""}
+      value={value}
       disabled={disabled ?? false}
       placeholder={placeholder ?? ""}
       sx={{ 
@@ -66,4 +74,4 @@ const InputAtom = ({
   );
 };
 
-export default InputAtom;
+export default InputTextAtom;

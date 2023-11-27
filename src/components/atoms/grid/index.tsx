@@ -6,11 +6,13 @@ export type GridAtomProps = {
     sm?: number
     md?: number
     lg?: number
+    style?: any
     direction?: GridDirection 
     justifyContent?: string
     alignItems?: string
     m?: number
     p?: number
+    class?: string
 }
 const GridAtom = ({
     children, 
@@ -18,6 +20,7 @@ const GridAtom = ({
     sm,
     md,
     lg,
+    style,
     direction, 
     justifyContent,
     alignItems,
@@ -37,6 +40,7 @@ const GridAtom = ({
             direction={direction ?? 'column'}
             justifyContent={justifyContent ?? 'flex-start'}
             alignItems={alignItems ?? 'flex-start'}
+            style={style}
             >
                 {children}
         </Grid>

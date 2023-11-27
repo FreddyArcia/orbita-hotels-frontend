@@ -2,37 +2,40 @@ import { Container } from "@mui/material"
 import ComparatorFormMolecule from "../../molecules/comparatorForm"
 import TitleAtom from "../../atoms/title"
 import GridAtom from "../../atoms/grid"
-import { createContext, SetStateAction, useEffect, useState } from "react";
+import { createContext, useMemo, useState } from "react";
 
 
+export type ComparatorFormData = {
+    hotel?: string;
+    country?: string;
+    region?: string;
+    checkInDate?: string;
+    checkOutDate?: string;
+    roomType?: string;
+    pensionType?: string;
+    distribution?: string;
+}
 
 type ComparatorFormContextType = {
     formData: ComparatorFormData | undefined,
-    updateFormData: (newFormData: ComparatorFormData) => void;
+    upDateFormData: (newFormData: ComparatorFormData) => void;
 
 }
 
-type ComparatorFormData = {
-    hotel: string;
-    country: string;
-    region: string;
-    checkInDate: string;
-    checkOutDate: string;
-    roomType: string;
-    pensionType: string;
-    distribution: string;
-}
 
 export const MainContext = createContext<ComparatorFormContextType | undefined>(undefined);
+
 
 
 
 const ComparatorOrganism = () => {
     const [formData, setFormData] = useState<ComparatorFormData | undefined>(undefined);
     
-    const updateFormData = (newFormData: ComparatorFormData) => {
+    const upDateFormData = (newFormData: ComparatorFormData) => {
+        console.log('[ComparatorOrganism] Entró',newFormData)
         setFormData(newFormData);
     }
+    const obj = useMemo(() => ({formData, upDateFormData}), []);
 
     return (
         <Container>
@@ -40,8 +43,9 @@ const ComparatorOrganism = () => {
                 <GridAtom p={1}>
                     <TitleAtom type="h1">Comparador</TitleAtom>
                 </GridAtom>
-                <MainContext.Provider value={{ formData, updateFormData }}>
+                <MainContext.Provider value={obj}>
                     <ComparatorFormMolecule />
+                    <></>
                 </MainContext.Provider>
             </GridAtom>
         </Container>   

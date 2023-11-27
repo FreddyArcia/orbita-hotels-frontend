@@ -3,7 +3,7 @@ import DatePicker from "../modern-calendar-datepicker";
 import LabelAtom from "../atoms/label";
 import GridAtom from "../atoms/grid";
 
-type DayValue = { 
+export type DayValue = { 
     year: number; 
     month: number; 
     day: number 
@@ -28,7 +28,7 @@ const DateInputs: FC<DateInputsProps> = ({
     checkOutDate, 
     setCheckOutDate, 
     setCheckInDateStr, 
-    setCheckOutDateStr 
+    setCheckOutDateStr,
 }) => {
     const validate_date = () => {
     return true;
