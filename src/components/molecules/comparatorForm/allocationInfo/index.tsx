@@ -3,7 +3,14 @@ import GridAtom from "../../../atoms/grid"
 import TitleAtom from "../../../atoms/title"
 import AddSubtractControlAtom from "../../../atoms/addSubtractControl"
 
-const AllocationInfoModule = () => {
+type AllocationInfoModuleType = {
+    onChangeCallback: (distribution: Array<any>) => void | undefined;
+}
+
+const AllocationInfoModule = ({
+    onChangeCallback
+}:AllocationInfoModuleType) => {
+    const [guestIdCounter, setGuestIdCounter] = useState(1);
     const [distribution, setDistribution] = useState(
         {
             distribution: [{
@@ -19,44 +26,53 @@ const AllocationInfoModule = () => {
     const [room, setRoom] = useState(1);
 
     const handleRoom = (data:any) => {
+
         const newRoomCount = data.quantity;
+
         setRoom(newRoomCount);
     
         setDistribution(prevDistribution => {
-            // Crear una nueva distribución con la cantidad correcta de cuartos
+
             const newDistribution = prevDistribution.distribution.slice(0, newRoomCount);
-            // Asegurar que cada cuarto tenga al menos un adulto (como en tu estructura actual)
+
             while (newDistribution.length < newRoomCount) {
                 newDistribution.push({
                     room: newDistribution.length + 1,
                     guestlist: [{ guestid: 1, type: 'adult', age: 0 }]
                 });
             }
+
             return { ...prevDistribution, distribution: newDistribution };
+
         });
+
         console.log('handleRoom', distribution)
+
     }
+
     const handleAllocationPerRoom = (data:any) => {
         const { id, quantity, label } = data;
         setDistribution(prevDistribution => {
-            // Crear una copia de la distribución actual
+
             const newDistribution = [...prevDistribution.distribution];
             const guestType = label === 'Adultos' ? 'adult' : 'child';
-    
-            // Asegurar que el cuarto existe en la distribución
+
             if (!newDistribution[id - 1]) {
                 newDistribution[id - 1] = { room: id, guestlist: [] };
             }
-    
-            // Actualizar la lista de huéspedes en el cuarto específico
+
             const guestlist = newDistribution[id - 1].guestlist.filter(g => g.type !== guestType);
+
             for (let i = 0; i < quantity; i++) {
-                guestlist.push({ guestid: i + 1, type: guestType, age: 0 }); // Asume edad 0 por defecto
+                guestlist.push({ guestid: guestIdCounter, type: guestType, age: 0 });
+                setGuestIdCounter(guestIdCounter + 1);
             }
-    
+
             newDistribution[id - 1].guestlist = guestlist;
             return { ...prevDistribution, distribution: newDistribution };
+
         });
+        onChangeCallback(distribution.distribution)
         console.log('handleAllocationPerRoom', distribution)
     }
 
@@ -64,12 +80,14 @@ const AllocationInfoModule = () => {
         let rooms = [];
         for (let i = 0; i < room; i++) {
             rooms.push(
-                <GridAtom key={i} lg={3} style={
+                <GridAtom key={i} md={3} sm={4} style={
                     {
                         background: '#fff',
                         borderRadius: '12px',
                         border: '1px solid #A3ABB0',
-                        padding: 24
+                        padding: 24,
+                        minWidth: 200,
+                        maxWidth: 200
                     }
                 }>
                     <TitleAtom type="h2">
@@ -85,14 +103,14 @@ const AllocationInfoModule = () => {
 
     return (
         <GridAtom>
-            <GridAtom xs={12} p={1}>
+            <GridAtom xs={12} p={1} style={{margin: '0 0 10px'}}>
                 <TitleAtom type="h2">
                     Informação do Hóspede
                 </TitleAtom>
             </GridAtom>
-            <GridAtom direction="row">
-                <AddSubtractControlAtom position={1} label="Quartos" setFunction={handleRoom} max={3} min={1} defaultStart={1} />
-                <GridAtom direction="row" p={1} lg={12}>
+            <GridAtom direction="row" p={1}>
+                <AddSubtractControlAtom position={1} label="Quartos" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
+                <GridAtom direction="row" lg={12}>
                     {roomsCard()}
                 </GridAtom>
             </GridAtom>

@@ -4,15 +4,17 @@ export type LabelAtomProps = {
   children: React.ReactNode;
   htmlFor?: string;
   important?: boolean;
+  style?: any;
 };
 
 const LabelAtom = ({
   htmlFor,
   children,
-  important=false
+  important=false,
+  style,
 }: LabelAtomProps): ReactElement => {
   return (
-    <label htmlFor={htmlFor ?? ""}>
+    <label htmlFor={htmlFor ?? ""} style={style}>
       {children}{important == true ? <span>*</span> : ''}
     </label>
   );

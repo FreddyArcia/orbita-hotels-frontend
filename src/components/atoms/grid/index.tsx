@@ -12,7 +12,6 @@ export type GridAtomProps = {
     alignItems?: string
     m?: number
     p?: number
-    class?: string
 }
 const GridAtom = ({
     children, 
@@ -32,9 +31,9 @@ const GridAtom = ({
             p={p ?? 0}
             m={m ?? 0}
             xs={xs ?? 12}
-            sm={sm ?? 12}
-            md={md ?? 12}
-            lg={lg ?? 12}
+            sm={sm ?? 0}
+            md={md ?? 0}
+            lg={lg ?? 0}
             container
             item
             direction={direction ?? 'column'}

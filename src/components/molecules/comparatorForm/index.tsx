@@ -13,17 +13,16 @@ const ComparatorFormMolecule = () => {
 
     const [checkInDate, setCheckInDate] = useState<DayValue>(null);
     const [checkOutDate, setCheckOutDate] = useState<DayValue>(null);
-    const [error, setError] = useState(false)
-
     const [cleanValue, setCleanValue] = useState(false)
-
     const [formData, setFormData] = useState<ComparatorFormData>({
         pensionType: 'NA',  
-        distribution: 'economico',
+        level: 'economico',
     });
+    const [error, setError] = useState(false)
 
     const handlePesquisarClick = () => {
         setFormData({
+            level: formData.level ?? '',
             hotel: formData.hotel ?? '',
             country: formData.country ?? '',
             region: formData.region ?? '',
@@ -52,7 +51,7 @@ const ComparatorFormMolecule = () => {
         setCleanValue(true)
         setFormData({
             pensionType: 'NA', 
-            distribution: 'economico',
+            level: 'economico',
         })
         setInterval(()=>{setCleanValue(false)},1000)
         propsContext?.upDateFormData(formData)
@@ -78,7 +77,7 @@ const ComparatorFormMolecule = () => {
                     cleanValue={cleanValue}
                     name="reservation_type" 
                     defaultValue={0}//0 is the first element
-                    onChangeCallback={(data:string) => setFormData({ ...formData, distribution: data })}
+                    onChangeCallback={(data:string) => setFormData({ ...formData, level: data })}
                     /> 
             </GridAtom>
             <GridAtom>
@@ -94,7 +93,7 @@ const ComparatorFormMolecule = () => {
                 />
             </GridAtom>
             <GridAtom>
-            <AllocationInfoModule />
+            <AllocationInfoModule onChangeCallback={(data:Array<any>) => setFormData({ ...formData, distribution: data })} />
             </GridAtom>
             <GridAtom>
                 <GridAtom direction="row" justifyContent="flex-end">

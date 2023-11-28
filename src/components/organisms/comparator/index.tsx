@@ -3,9 +3,10 @@ import ComparatorFormMolecule from "../../molecules/comparatorForm"
 import TitleAtom from "../../atoms/title"
 import GridAtom from "../../atoms/grid"
 import { createContext, useMemo, useState } from "react";
-
+import { executeWorkspaceScript } from "../../../utils";
 
 export type ComparatorFormData = {
+    level?: string;
     hotel?: string;
     country?: string;
     region?: string;
@@ -13,7 +14,7 @@ export type ComparatorFormData = {
     checkOutDate?: string;
     roomType?: string;
     pensionType?: string;
-    distribution?: string;
+    distribution?: Array<any>;
 }
 
 type ComparatorFormContextType = {
@@ -22,20 +23,40 @@ type ComparatorFormContextType = {
 
 }
 
-
 export const MainContext = createContext<ComparatorFormContextType | undefined>(undefined);
 
+const apiQuery = async (data:ComparatorFormData | undefined) => {
+    const response_result = await executeWorkspaceScript(("f/hotelbeds/HotelBedsRequest"), {
+        Search_Term: data?.hotel,
+        region: data?.region,
+        country: data?.country,
+        mealPlan: data?.pensionType,
+        checkInDate:data?.checkInDate,
+        checkOutDate:data?.checkOutDate,
+        roomCount: data?.distribution?.length,
+    })
+
+    return response_result
+}
 
 
-
-const ComparatorOrganism = () => {
+const ComparatorOrganism: React.FC = () => {
     const [formData, setFormData] = useState<ComparatorFormData | undefined>(undefined);
-    
     const upDateFormData = (newFormData: ComparatorFormData) => {
-        console.log('[ComparatorOrganism] Entró',newFormData)
-        setFormData(newFormData);
+
+    setFormData(newFormData);
+    
+    apiQuery(formData).then((response)=>{
+        console.log('[executeWorkspaceScript apiQuery response] ->', response)
+    }).catch((err)=>{console.error('ComparatorOrganism -> apiQuery', err)})
+
+    console.log('[ComparatorOrganism] dataForm ->',newFormData)
+        
+
     }
     const obj = useMemo(() => ({formData, upDateFormData}), []);
+
+    
 
     return (
         <Container>

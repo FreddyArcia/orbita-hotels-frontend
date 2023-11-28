@@ -7,11 +7,13 @@ export type ButtonAtomProps = {
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   disabled?: boolean;
   variant?: "text" | "contained" | "outlined";
+  style?: any
 };
 
 const ButtonAtom = ({
   type,
   children,
+  style,
   onClick,
   disabled,
   variant
@@ -23,6 +25,7 @@ const ButtonAtom = ({
       disabled={disabled ?? false}
       className={''}
       variant={variant ?? "contained"}
+      style={{...style, boxShadow: 'none'}}
     >
       {children}
     </Button>

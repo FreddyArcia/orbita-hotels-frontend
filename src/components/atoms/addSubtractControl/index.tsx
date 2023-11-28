@@ -21,7 +21,7 @@ const AddSubtractControlAtom = ({
     min
 }:AddSubtractControlAtomType ) => {
 
-    let [quantity, setQuantity] = useState((defaultStart || min || 0))
+    let [quantity, setQuantity] = useState((defaultStart ?? min ?? 0))
 
     const handleCallback = (n: number) => {
         if (n === 1 && quantity < (max ?? 100)) {
@@ -33,16 +33,30 @@ const AddSubtractControlAtom = ({
         }
     }
 
+    let btnSize = 20
+    const btnStyle = {
+        width: btnSize,
+        minWidth: btnSize,
+        height: btnSize,
+        borderRadius: btnSize,
+        padding: 0,
+        margin: '0px 5px',
+    }
+
+    const btnActive = {
+        background: '#ededed'
+    }
+
     return (
-        <GridAtom direction="row" lg={12} p={1}>
+        <GridAtom direction="row" lg={12} p={0} alignItems="celter">
             <LabelAtom>
                 {label}
             </LabelAtom>
-            <ButtonAtom onClick={()=> handleCallback(0)}>-</ButtonAtom>
+            <ButtonAtom style={{...btnStyle, btnActive}} onClick={()=> handleCallback(0)}>-</ButtonAtom>
             <LabelAtom>
                 {quantity}
             </LabelAtom>
-            <ButtonAtom onClick={()=> handleCallback(1)}>+</ButtonAtom>     
+            <ButtonAtom style={{...btnStyle}} onClick={()=> handleCallback(1)}>+</ButtonAtom>     
         </GridAtom>
     )
 }
