@@ -33,7 +33,7 @@ const apiQuery = async (data:ComparatorFormData | undefined) => {
         mealPlan: data?.pensionType,
         checkInDate:data?.checkInDate,
         checkOutDate:data?.checkOutDate,
-        roomCount: data?.distribution?.length,
+        rooms: data?.distribution,
     })
 
     return response_result

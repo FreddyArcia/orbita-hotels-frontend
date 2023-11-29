@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import GridAtom from "../../../atoms/grid"
 import TitleAtom from "../../../atoms/title"
 import AddSubtractControlAtom from "../../../atoms/addSubtractControl"
@@ -10,75 +10,70 @@ type AllocationInfoModuleType = {
 const AllocationInfoModule = ({
     onChangeCallback
 }:AllocationInfoModuleType) => {
-    const [guestIdCounter, setGuestIdCounter] = useState(1);
-    const [distribution, setDistribution] = useState(
+
+    const [guestDistribution, setGuestDistribution] = useState(
         {
             distribution: [{
                 room: 1,
                 guestlist: [{
                     guestid: 1, 
-                    type: 'adult', 
+                    type: 'Adultos', 
                     age: 0
                 }]
             }]
         }
     )
-    const [room, setRoom] = useState(1);
+    
+    const [roomQuantity, setRoomQuantity] = useState(1);
 
     const handleRoom = (data:any) => {
-
-        const newRoomCount = data.quantity;
-
-        setRoom(newRoomCount);
+        const {quantity, isAdding} = data;
     
-        setDistribution(prevDistribution => {
-
-            const newDistribution = prevDistribution.distribution.slice(0, newRoomCount);
-
-            while (newDistribution.length < newRoomCount) {
-                newDistribution.push({
-                    room: newDistribution.length + 1,
-                    guestlist: [{ guestid: 1, type: 'adult', age: 0 }]
-                });
+        setRoomQuantity(quantity);
+    
+        setGuestDistribution(prevDistribution => {
+            let newDistribution;
+    
+            if (!isAdding) {
+                newDistribution = prevDistribution.distribution.slice(0, quantity);
+            } else {
+                newDistribution = [...prevDistribution.distribution];
+    
+                while (newDistribution.length < quantity) {
+                    newDistribution.push({
+                        room: newDistribution.length + 1,
+                        guestlist: [{ guestid: 1, type: 'Adultos', age: 0 }]
+                    });
+                }
             }
-
+    
             return { ...prevDistribution, distribution: newDistribution };
-
         });
-
-        console.log('handleRoom', distribution)
-
     }
-
+    
     const handleAllocationPerRoom = (data:any) => {
-        const { id, quantity, label } = data;
-        setDistribution(prevDistribution => {
-
-            const newDistribution = [...prevDistribution.distribution];
-            const guestType = label === 'Adultos' ? 'adult' : 'child';
-
-            if (!newDistribution[id - 1]) {
-                newDistribution[id - 1] = { room: id, guestlist: [] };
+        const {label, quantity, position, isAdding} = data
+    
+        setGuestDistribution(prevAllocation => {
+            let newGuestList = [...prevAllocation.distribution[position].guestlist];
+    
+            if (isAdding) {
+                newGuestList.push({ guestid: quantity, type: label, age: 0 });
+            } else {
+                const guestIndex = newGuestList.map(guest => guest.type).lastIndexOf(label);
+                if (guestIndex > -1) {
+                    newGuestList.splice(guestIndex, 1);
+                }
             }
-
-            const guestlist = newDistribution[id - 1].guestlist.filter(g => g.type !== guestType);
-
-            for (let i = 0; i < quantity; i++) {
-                guestlist.push({ guestid: guestIdCounter, type: guestType, age: 0 });
-                setGuestIdCounter(guestIdCounter + 1);
-            }
-
-            newDistribution[id - 1].guestlist = guestlist;
-            return { ...prevDistribution, distribution: newDistribution };
-
+    
+            prevAllocation.distribution[position].guestlist = newGuestList;
+            return {...prevAllocation};
         });
-        onChangeCallback(distribution.distribution)
-        console.log('handleAllocationPerRoom', distribution)
-    }
-
+    };
+    
     const roomsCard = () => {
         let rooms = [];
-        for (let i = 0; i < room; i++) {
+        for (let i = 0; i < roomQuantity; i++) {
             rooms.push(
                 <GridAtom key={i} md={3} sm={4} style={
                     {
@@ -100,6 +95,10 @@ const AllocationInfoModule = ({
         }
         return rooms;
     }
+
+    useEffect(()=>{
+        onChangeCallback(guestDistribution.distribution)
+    }, [guestDistribution])
 
     return (
         <GridAtom>

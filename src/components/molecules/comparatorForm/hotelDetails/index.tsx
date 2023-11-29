@@ -43,9 +43,11 @@ const HotelInfoMolecule = ({
                     </TitleAtom>
                 </GridAtom>
             <GridAtom lg={3} md={3} sm={3} p={1}>
-                <LabelAtom htmlFor='hotel_input'>Hotel</LabelAtom>
+                <LabelAtom htmlFor='hotel_input' important={true}>Hotel</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
+                    important={true}
+                    erroForm={error}
                     id='hotel_input'
                     placeholder='e.g. Riviera Hotel'
                     onChangeCallback={(data:string) => setFormData({ ...formData, hotel: data })}
