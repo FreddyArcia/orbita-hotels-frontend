@@ -1,4 +1,5 @@
 import { ReactElement } from "react";
+import styled from "styled-components";
 
 export type LabelAtomProps = {
   children: React.ReactNode;
@@ -7,6 +8,22 @@ export type LabelAtomProps = {
   style?: any;
 };
 
+const Label = styled.label`
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #1D2029;
+  margin-bottom: 8px;
+`
+const Span = styled.span`
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1em;
+  color: #D82F39;
+  margin-left: 4px;
+`
+
 const LabelAtom = ({
   htmlFor,
   children,
@@ -14,9 +31,9 @@ const LabelAtom = ({
   style,
 }: LabelAtomProps): ReactElement => {
   return (
-    <label htmlFor={htmlFor ?? ""} style={style}>
-      {children}{important == true ? <span>*</span> : ''}
-    </label>
+    <Label htmlFor={htmlFor ?? ""} style={style}>
+      {children}{important ? <Span>*</Span> : ''}
+    </Label>
   );
 };
 

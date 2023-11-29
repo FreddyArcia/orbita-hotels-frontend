@@ -1,5 +1,6 @@
 import { TextField } from "@mui/material";
 import { HTMLInputTypeAttribute, ReactElement, useEffect, useState } from "react";
+import './style.css'
 
 export type InputAtomProps = {
   cleanValue?: boolean;
@@ -45,6 +46,7 @@ const InputTextAtom = ({
 
   return (
     <TextField
+      className="customTextField"
       error={error && value == ""}
       helperText={
         important && 
@@ -66,10 +68,6 @@ const InputTextAtom = ({
       value={value}
       disabled={disabled ?? false}
       placeholder={placeholder ?? ""}
-      sx={{ 
-        width: '100%', 
-        height: 31,
-      }}
     />
   );
 };

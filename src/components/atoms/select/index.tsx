@@ -1,6 +1,6 @@
 import { MenuItem, Select, SelectChangeEvent } from "@mui/material"
-import { useEffect, useState } from "react";
-
+import { ReactElement, useEffect, useState } from "react";
+import './style.css'
 
 type SelectAtomType = {
     cleanValue?: boolean,
@@ -20,7 +20,7 @@ const SelectAtom = ({
     placeholder,
     options,
     onChangeCallback
-}:SelectAtomType) => {
+}:SelectAtomType): ReactElement => {
 
     const [otionList, setOtionList] = useState('NA');
 
@@ -37,16 +37,12 @@ const SelectAtom = ({
 
     return (
         <Select
+            className="customSelect"
             id={id}
             name={name ?? id}
             value={otionList}
             disabled={disabled ?? false}
             onChange={handleChange}
-            sx={{ 
-                width: '100%', 
-                height: 28,
-                textAlign: 'left'
-            }}
         >
             <MenuItem selected={true} value="NA">
                 {placeholder}

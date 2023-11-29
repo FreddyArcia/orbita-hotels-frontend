@@ -1,0 +1,27 @@
+
+.DatePicker {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.DatePicker .DatePicker__input {
+    height: 40px;
+    padding-left: 2em;
+}
+
+.DatePicker::before {
+    content: ''; 
+    position: absolute;
+    left: 1em;
+    transform: translateY(0px);
+    width: 1.2em;
+    height: 1.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(src/assets/icons/calendarIcon.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}

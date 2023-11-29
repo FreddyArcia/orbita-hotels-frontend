@@ -24,7 +24,6 @@ export const AppRouter: React.FC = () => {
       const[, setPlaceholderAtom] = useAtom(placeholderAtom)
 
     return (
-        <>
         <HashRouter basename={""}>
             <NavBar tabs={[
                 // { label: 'Resultados Globais', path: '/' },
@@ -43,7 +42,6 @@ export const AppRouter: React.FC = () => {
                 </Route>
             </Routes>
         </HashRouter>
-        </>
     );
 };
 

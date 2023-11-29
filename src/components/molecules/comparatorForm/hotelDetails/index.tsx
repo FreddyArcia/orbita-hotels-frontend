@@ -1,10 +1,10 @@
-import DateInputs, { DayValue } from "../../../Inputs/DateInputs"
 import GridAtom from "../../../atoms/grid"
 import InputTextAtom from "../../../atoms/inputText"
 import LabelAtom from "../../../atoms/label"
 import SelectAtom from "../../../atoms/select"
-import { ComparatorFormData } from "../../../organisms/comparator"
+import { ComparatorFormData } from "../../../organisms/comparatorForm"
 import TitleAtom from "../../../atoms/title"
+import DateInputsAtom, { DayValue } from "../../../atoms/inputDate"
 
 type HousingInfoMoleculeType = ({
     cleanValue?: boolean,
@@ -78,21 +78,19 @@ const HotelInfoMolecule = ({
                 />
             </GridAtom>
             <GridAtom direction="row" lg={3} md={3} sm={3}>
-                <DateInputs
-                    checkInDate={checkInDate!}
+                <DateInputsAtom
+                    checkInDate={checkInDate}
                     setCheckInDate={setCheckInDate}
-                    checkOutDate={checkOutDate!}
+                    checkOutDate={checkOutDate}
                     setCheckOutDate={setCheckOutDate!}
                     setCheckInDateStr={(data:string) => setFormData({ ...formData, checkInDate: data })}
                     setCheckOutDateStr={(data:string) => setFormData({ ...formData, checkOutDate: data })}
                 />
             </GridAtom>
             <GridAtom lg={6} md={6} sm={6} p={1}>
-                <LabelAtom htmlFor="room_type_input" important={true}>Tipo de Alojamento</LabelAtom>
+                <LabelAtom htmlFor="room_type_input">Tipo de Alojamento</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
-                    important={true}
-                    erroForm={error}
                     id='room_type_input'
                     placeholder='e.g. Portugal'
                     onChangeCallback={(data:string) => setFormData({ ...formData, roomType: data })}

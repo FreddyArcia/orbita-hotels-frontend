@@ -9,46 +9,10 @@ import {
   useState,
 } from 'react';
 import { AgGridReact } from 'ag-grid-react';
-// import './styles.css';
-// import 'ag-grid-community/styles/ag-grid.css';
-// import 'ag-grid-community/styles/ag-theme-alpine.css';
 import {
   ColDef, 
-  // RowClickedEvent,
-  // ICellRendererComp,
-  // ICellRendererParams,
-  // IsFullWidthRowParams,
-  // RowHeightParams,
 } from 'ag-grid-community';
-// import { getData } from './data';
-// import FullWidthCellRenderer from './fullWidthCellRenderer';
-// import { navigateTo } from '../../utils';
 
-// function isFullWidth() {
-//   // console.log("data", data);
-//   // return true when country is Peru, France or Italy
-//   return true; // ['Peru', 'France', 'Italy'].indexOf(data.name) >= 0;
-// }
-
-// class CountryCellRenderer implements ICellRendererComp {
-//   eGui!: HTMLElement;
-
-//   init(params: ICellRendererParams) {
-//     const flag = `<img border="0" width="15" height="10" src="https://www.ag-grid.com/example-assets/flags/${params.data.code}.png">`;
-
-//     const eTemp = document.createElement('div');
-//     eTemp.innerHTML = `<span style="cursor: default;">${flag} ${params.value}</span>`;
-//     this.eGui = eTemp.firstElementChild as HTMLElement;
-//   }
-
-//   getGui() {
-//     return this.eGui;
-//   }
-
-//   refresh(params: ICellRendererParams): boolean {
-//     return false;
-//   }
-// }
 type GridInputs = {
   data: any[];
   columns: ColDef[];
@@ -109,12 +73,8 @@ export const GridExample: FC<GridInputs> = ({ data, columns, setRateKey }) => {
 
   const containerStyle = useMemo(() => ({ width: '100%', height: '400px' }), []);
   const gridStyle = useMemo(() => ({ height: '100%', width: '100%' }), []);
-  const [rowData,] = useState<any[]>(data);
-  // const [columnDefs,] = useState<ColDef[]>([
-  //   { field: 'name' },
-  //   { field: 'continent' },
-  //   { field: 'language' },
-  // ]);
+  const rowData = useMemo(() => data, []);
+
   const defaultColDef = useMemo<ColDef>(() => {
     return {
       flex: 1,
@@ -137,21 +97,6 @@ export const GridExample: FC<GridInputs> = ({ data, columns, setRateKey }) => {
   );
 
 
-  // const isFullWidthRow = useCallback(() => {
-  //   // console.log("I'm here too", params, "isSummaryVisible", isSummaryVisible)
-  //   return isFullWidth();
-  // }, [expandedRows]);
-  // const fullWidthCellRenderer = useMemo<any>(() => {
-  //   return FullWidthCellRenderer;
-  // }, [expandedRows]);
-
-  // const onRowClicked = useCallback((event: RowClickedEvent) => {
-  //   const rateKey = event.data.rate_key;
-  //   const rateKey_URL = encodeURIComponent(rateKey);
-  //   console.log(rateKey_URL)
-  //   navigateTo(`/booking/${rateKey_URL}`);
-  // }, [navigateTo]);
-
   return (
     <div style={containerStyle}>
       <div style={gridStyle} className="ag-theme-alpine">
@@ -165,9 +110,6 @@ export const GridExample: FC<GridInputs> = ({ data, columns, setRateKey }) => {
           columnDefs={columns}
           defaultColDef={defaultColDef}
           getRowHeight={getRowHeight}
-          // isFullWidthRow={isFullWidthRow}
-          // fullWidthCellRenderer={fullWidthCellRenderer}
-          // onRowClicked={onRowClicked}
           rowSelection='single'
           onSelectionChanged={onSelectionChanged}
         />

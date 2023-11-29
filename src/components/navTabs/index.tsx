@@ -6,15 +6,13 @@ import windmillLogo from "../../assets/Orbita-logo.png";
 
 
 const OuterContainer = styled.div`
-    display: flex;
-    justify-content: space-around;
-    /* padding-right: 150px; */
-    /* padding-top: 70px; */
-    /* padding-bottom: 72px; */
-    /* padding-left: 150px; */
-    height: 15vh;
-    align-items: center;
-    
+  display: flex;
+  justify-content: space-between;
+  height: 48px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 70px auto 48px;
+  padding: 2px 40px;
 `
 
 
@@ -25,10 +23,10 @@ const TabContainer = styled.div`
   background: white;
   border-radius: 48px;
   overflow: hidden;
-  padding: 3px 15px;
-  gap: 5px;
+  padding: 8px 16px;
+  gap: 8px;
   width: auto;
-  min-height: 40px;
+  height: 48px;
 `;
 
 const ButtonContainer = styled.div`
@@ -37,7 +35,7 @@ const ButtonContainer = styled.div`
   justify-content: center;
   height: 100%;
   width: 100%;
-  padding: 0px 5px;
+  padding: 0px;
 `;
 
 interface TabProps {
@@ -46,15 +44,18 @@ interface TabProps {
 
 // Define the individual tab
 const Tab = styled.button<TabProps>`
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
   cursor: pointer;
   background: transparent;
   border: none;
   outline: none;
   transition: background-color 0.3s ease;
   border-bottom: 3px solid transparent; // Add this to maintain consistent height
-  height: 25px;
+  height: 100%;
   white-space: nowrap;
-  padding: 0px 5px;
+  padding: 4px 8px;
 
   &:hover {
       border-bottom: 2px solid #EBEDEE;

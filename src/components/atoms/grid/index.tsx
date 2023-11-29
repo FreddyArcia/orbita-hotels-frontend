@@ -12,6 +12,7 @@ export type GridAtomProps = {
     alignItems?: string
     m?: number
     p?: number
+    gap?: number
 }
 const GridAtom = ({
     children, 
@@ -25,9 +26,11 @@ const GridAtom = ({
     alignItems,
     m,
     p,
+    gap,
 }:GridAtomProps) => {
     return (
         <Grid
+            gap={gap ?? 0}
             p={p ?? 0}
             m={m ?? 0}
             xs={xs ?? 12}

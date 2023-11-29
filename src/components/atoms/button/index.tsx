@@ -1,4 +1,4 @@
-import { Button } from "@mui/material";
+import { Button, styled } from "@mui/material";
 import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
 
 export type ButtonAtomProps = {
@@ -9,7 +9,6 @@ export type ButtonAtomProps = {
   variant?: "text" | "contained" | "outlined";
   style?: any
 };
-
 const ButtonAtom = ({
   type,
   children,
@@ -18,17 +17,35 @@ const ButtonAtom = ({
   disabled,
   variant
 }: ButtonAtomProps): ReactElement => {
+
+  const CustomButton = styled(Button)({
+    background: variant !== "outlined" ? '#397189' : 'transparent',
+    color: variant !== "outlined" ? '#ffffff' : '#397189',
+    border: '1px solid #397189',
+    fontSize: 16,
+    borderRadius: 4,
+    padding: '4px 16px',
+    boxShadow: 'none',
+    '&:hover': {
+      color: '#ffffff',
+      backgroundColor: '#2B5769',
+      borderColor: '#2B5769',
+      boxShadow: 'none',
+    },
+  })
+
   return (
-    <Button
+    <CustomButton
       type={type ?? "button"}
       onClick={onClick}
       disabled={disabled ?? false}
       className={''}
       variant={variant ?? "contained"}
-      style={{...style, boxShadow: 'none'}}
+      style={{...style}}
+      
     >
       {children}
-    </Button>
+    </CustomButton>
   );
 };
 export default ButtonAtom;

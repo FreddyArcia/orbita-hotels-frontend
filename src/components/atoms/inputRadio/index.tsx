@@ -1,4 +1,4 @@
-import { FormControlLabel, Radio, RadioGroup, SelectChangeEvent } from "@mui/material"
+import { FormControlLabel, Radio, RadioGroup, SelectChangeEvent, styled } from "@mui/material"
 import { useEffect, useState } from "react";
 
 export type InputRadioAtomType = {
@@ -33,6 +33,35 @@ const InputRadioAtom = ({
         };
         console.log('useEffect', defaultSelection)
     }, [cleanValue])
+
+    const CustomFormControlLabel= styled(FormControlLabel)({
+        margin: 0,
+        '& .PrivateSwitchBase-input + span': {
+            border: '1px solid #A3ABB0',
+            justifyContent: 'center',
+            position: 'relative',
+            alignItems: 'center',
+            borderRadius: 50,
+            display: 'flex',
+            height: 16,
+            width: 16,
+        },
+
+        '& .PrivateSwitchBase-input + span > svg:nth-child(1)': {
+            display: 'none',
+        },
+
+        '& .PrivateSwitchBase-input + span > svg:nth-child(2)': {
+            position: 'absolute',
+            fill: '#67CEF9',
+            left: 'auto',
+            width: 16,
+            height: 16,
+        },
+        '& .Mui-checked .PrivateSwitchBase-input + span': {
+            border: '1px solid #67CEF9'
+        } 
+    })
     return (
         <RadioGroup
             value={defaultSelection}
@@ -42,7 +71,7 @@ const InputRadioAtom = ({
         >
             {
                 options?.map((item) => (
-                    <FormControlLabel 
+                    <CustomFormControlLabel 
                         key={item.value}
                         value={item.value} 
                         control={<Radio />} 
