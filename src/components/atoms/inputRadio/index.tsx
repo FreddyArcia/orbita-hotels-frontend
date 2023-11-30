@@ -38,6 +38,7 @@ const InputRadioAtom = ({
         margin: 0,
         '& .PrivateSwitchBase-input + span': {
             border: '1px solid #A3ABB0',
+            background: '#fff',
             justifyContent: 'center',
             position: 'relative',
             alignItems: 'center',

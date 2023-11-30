@@ -75,21 +75,22 @@ const AllocationInfoModule = ({
         let rooms = [];
         for (let i = 0; i < roomQuantity; i++) {
             rooms.push(
-                <GridAtom key={i} md={3} sm={4} style={
+                <GridAtom gap={4} p={3} key={i} md={3} sm={4} style={
                     {
                         background: '#fff',
                         borderRadius: '12px',
                         border: '1px solid #A3ABB0',
-                        padding: 24,
-                        minWidth: 200,
-                        maxWidth: 200
+                        minWidth: 248,
+                        maxWidth: 248
                     }
                 }>
-                    <TitleAtom type="h2">
+                    <TitleAtom type="h3">
                             Quarto {i + 1}
                     </TitleAtom>
-                    <AddSubtractControlAtom position={i} label="Adultos" setFunction={handleAllocationPerRoom} max={8} min={0} defaultStart={1} />
-                    <AddSubtractControlAtom position={i} label="Crianças" setFunction={handleAllocationPerRoom} max={3} min={0} defaultStart={0} />
+                    <GridAtom gap={3}>
+                        <AddSubtractControlAtom position={i} label="Adultos" setFunction={handleAllocationPerRoom} max={8} min={0} defaultStart={1} />
+                        <AddSubtractControlAtom position={i} label="Crianças" setFunction={handleAllocationPerRoom} max={3} min={0} defaultStart={0} />
+                    </GridAtom>
                 </GridAtom>
             );
         }
@@ -107,9 +108,9 @@ const AllocationInfoModule = ({
                     Informação do Hóspede
                 </TitleAtom>
             </GridAtom>
-            <GridAtom direction="row" p={1}>
+            <GridAtom direction="row" p={1} gap={3}>
                 <AddSubtractControlAtom position={1} label="Quartos" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
-                <GridAtom direction="row" lg={12}>
+                <GridAtom direction="row" lg={12} gap={2}>
                     {roomsCard()}
                 </GridAtom>
             </GridAtom>

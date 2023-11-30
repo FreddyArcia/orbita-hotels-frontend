@@ -32,6 +32,9 @@ const ButtonAtom = ({
       borderColor: '#2B5769',
       boxShadow: 'none',
     },
+    '&.Mui-disabled': {
+      border: '1px solid transparent',
+    }
   })
 
   return (

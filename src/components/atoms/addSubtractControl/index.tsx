@@ -1,7 +1,8 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import ButtonAtom from "../button"
 import GridAtom from "../grid"
 import LabelAtom from "../label"
+import './index.css'
 
 type AddSubtractControlAtomType = {
     max?: number,
@@ -21,12 +22,19 @@ const AddSubtractControlAtom = ({
     position
 }:AddSubtractControlAtomType ) => {
 
+    const [higherValue, setHigherValue] = useState(false)
+    const [lessValue, setLessValue] = useState(false)
+
     let [quantity, setQuantity] = useState((defaultStart ?? min ?? 0))
+
     const handleCallback = (n: number) => {
+
         if (n === 1 && quantity < (max ?? 100)) {
+            console.log(quantity)
             setQuantity(quantity += 1)
             setFunction({position:position, quantity: quantity, label: label, isAdding: true});
         } else if (n === 0 && quantity > (min ?? 0)) {
+            console.log(quantity)
             setQuantity(quantity -= 1)
             setFunction({position:position, quantity: quantity, label: label, isAdding: false});
         }
@@ -40,22 +48,30 @@ const AddSubtractControlAtom = ({
         borderRadius: btnSize,
         padding: 0,
         margin: '0px 5px',
+        fontSize: '17px'
     }
 
     const btnActive = {
         background: '#ededed'
     }
 
+    useEffect(()=> {
+
+        quantity === min ?  setLessValue(true) :  setLessValue(false)
+        quantity === max ?  setHigherValue(true) :  setHigherValue(false)
+
+    }, [quantity])
+
     return (
-        <GridAtom direction="row" lg={12} p={0} alignItems="celter">
+        <GridAtom direction="row" lg={12} p={0} alignItems="center" justifyContent="center" nameClass='addSubtractControlAtom' >
             <LabelAtom>
                 {label}
             </LabelAtom>
-            <ButtonAtom style={{...btnStyle, btnActive}} onClick={()=> handleCallback(0)}>-</ButtonAtom>
+            <ButtonAtom style={{...btnStyle, btnActive}} onClick={()=> handleCallback(0)} disabled={lessValue}>-</ButtonAtom>
             <LabelAtom>
                 {quantity}
             </LabelAtom>
-            <ButtonAtom style={{...btnStyle}} onClick={()=> handleCallback(1)}>+</ButtonAtom>     
+            <ButtonAtom style={{...btnStyle}} onClick={()=> handleCallback(1)} disabled={higherValue}>+</ButtonAtom>     
         </GridAtom>
     )
 }

@@ -1,0 +1,14 @@
+.addSubtractControlAtom {
+    max-width: 175px !important;
+}
+
+.addSubtractControlAtom label {
+    flex: 1;
+    line-height: 1em;
+    margin: 0;
+}
+
+.addSubtractControlAtom label:nth-child(1) {
+    flex: 4;
+    text-align: left;
+}

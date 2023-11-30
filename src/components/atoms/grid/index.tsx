@@ -13,6 +13,7 @@ export type GridAtomProps = {
     m?: number
     p?: number
     gap?: number
+    nameClass?: string
 }
 const GridAtom = ({
     children, 
@@ -27,6 +28,7 @@ const GridAtom = ({
     m,
     p,
     gap,
+    nameClass
 }:GridAtomProps) => {
     return (
         <Grid
@@ -42,6 +44,7 @@ const GridAtom = ({
             direction={direction ?? 'column'}
             justifyContent={justifyContent ?? 'flex-start'}
             alignItems={alignItems ?? 'flex-start'}
+            className={nameClass}
             style={style}
             >
                 {children}

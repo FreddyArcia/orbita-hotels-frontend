@@ -3,11 +3,12 @@ import GridAtom from "../grid";
 import LabelAtom from "../label";
 import DatePicker from "../../modern-calendar-datepicker";
 import './style.css'
+import calendarIcon from "../../../assets/icons/calendarIcon.svg";
 
 export type DayValue = { 
-    year: number; 
+    day: number;
     month: number; 
-    day: number 
+    year: number; 
 };
 
 export type DateInputsProps = {
@@ -32,7 +33,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
     };
     
     const handleDateChange = (value: DayValue, setDate: any, setDateStr: any) => {
-        const dateString = `${value.year}-${String(value.month).padStart(2, '0')}-${String(value.day).padStart(2, '0')}`;
+        const dateString = `${String(value.day).padStart(2, '0')}-${String(value.month).padStart(2, '0')}-${value.year}`;
         setDate(value);
         setDateStr(dateString);
         validate_date();
@@ -40,7 +41,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
     
     return (
         <>
-            <GridAtom lg={6} md={6} sm={6} xs={6} p={1}>
+            <GridAtom lg={6} md={6} sm={6} xs={6} p={1} style={{position: 'relative'}}>
                 <LabelAtom htmlFor="ckeck_out_input" important={true}>Ckeck-in</LabelAtom>
                 <DatePicker
                     value={checkInDate}
@@ -48,6 +49,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
                     inputPlaceholder="DD/MM/AA"
                     shouldHighlightWeekends
                 />
+                <img src={calendarIcon} className="icon" alt="calendar icon" />
             </GridAtom>
             <GridAtom lg={6} md={6} sm={6} xs={6} p={1}>
                 <LabelAtom htmlFor="ckeck_out_input" important={true}>Ckeck-out</LabelAtom>
@@ -57,6 +59,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
                     inputPlaceholder="DD/MM/AA"
                     shouldHighlightWeekends
                 />
+                <img src={calendarIcon} className="icon" alt="calendar icon" />
             </GridAtom>
         </>
     );

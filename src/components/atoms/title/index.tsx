@@ -29,7 +29,8 @@ const TypeTitle = ({
     }
 
     const styleH3 = {
-        margin: '0 0 10px 0',
+        fontFamily: '"Roboto", sans-serif',
+        fontSize: '16px',
     }
 
     const styleH4 = {

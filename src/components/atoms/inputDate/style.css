@@ -4,24 +4,25 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 2;
+    width: 100%;
 }
 .DatePicker .DatePicker__input {
     height: 40px;
-    padding-left: 2em;
+    padding-left: 30px;
+    background-color: #ffffff;
 }
 
-.DatePicker::before {
-    content: ''; 
+img.icon {
     position: absolute;
-    left: 1em;
-    transform: translateY(0px);
-    width: 1.2em;
-    height: 1.2em;
+    transform: translate(12px, 44px);
+    z-index: 2;
+    width: 16px;
+    height: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url(src/assets/icons/calendarIcon.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
 }

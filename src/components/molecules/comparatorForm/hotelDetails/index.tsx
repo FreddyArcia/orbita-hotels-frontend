@@ -42,7 +42,7 @@ const HotelInfoMolecule = ({
                         Detalhes da Acomomodaçāo
                     </TitleAtom>
                 </GridAtom>
-            <GridAtom lg={3} md={3} sm={3} p={1}>
+            <GridAtom lg={3} md={4} sm={4} p={1}>
                 <LabelAtom htmlFor='hotel_input' important={true}>Hotel</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
@@ -54,7 +54,7 @@ const HotelInfoMolecule = ({
                 />
             </GridAtom>
 
-            <GridAtom lg={3} md={3} sm={3} p={1}>
+            <GridAtom lg={3} md={4} sm={4} p={1}>
                 <LabelAtom htmlFor="country_input" important={true}>País</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
@@ -66,7 +66,7 @@ const HotelInfoMolecule = ({
                 />
             </GridAtom>
 
-            <GridAtom lg={3} md={3} sm={3} p={1}>
+            <GridAtom lg={3} md={4} sm={4} p={1}>
                 <LabelAtom htmlFor="region_input" important={true}>Regiāo</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
@@ -77,7 +77,7 @@ const HotelInfoMolecule = ({
                     onChangeCallback={(data:string) => setFormData({ ...formData, region: data })}
                 />
             </GridAtom>
-            <GridAtom direction="row" lg={3} md={3} sm={3}>
+            <GridAtom direction="row" lg={3} md={4} sm={6} xs={12}>
                 <DateInputsAtom
                     checkInDate={checkInDate}
                     setCheckInDate={setCheckInDate}
@@ -87,7 +87,7 @@ const HotelInfoMolecule = ({
                     setCheckOutDateStr={(data:string) => setFormData({ ...formData, checkOutDate: data })}
                 />
             </GridAtom>
-            <GridAtom lg={6} md={6} sm={6} p={1}>
+            <GridAtom lg={6} md={4} sm={6} p={1}>
                 <LabelAtom htmlFor="room_type_input">Tipo de Alojamento</LabelAtom>
                 <InputTextAtom
                     cleanValue={cleanValue}
@@ -96,7 +96,7 @@ const HotelInfoMolecule = ({
                     onChangeCallback={(data:string) => setFormData({ ...formData, roomType: data })}
                 />
             </GridAtom>
-            <GridAtom lg={3} md={3} sm={3} p={1}>
+            <GridAtom lg={3} md={4} sm={6} p={1}>
                 <LabelAtom htmlFor="pension_type_select">Regime Pemsāo</LabelAtom>
                 <SelectAtom
                     cleanValue={cleanValue}
