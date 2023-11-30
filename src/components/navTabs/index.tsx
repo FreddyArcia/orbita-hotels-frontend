@@ -10,11 +10,10 @@ const OuterContainer = styled.div`
   justify-content: space-between;
   height: 48px;
   align-items: center;
-  max-width: 1200px;
-  margin: 70px auto 48px;
-  padding: 2px 40px;
+  max-width: 1516px;
+  margin: 60px auto 48px;
+  padding: 2px 48px;
 `
-
 
 const TabContainer = styled.div`
   display: flex;
@@ -99,7 +98,7 @@ const NavBar: React.FC<NavBarProps> = ({ tabs }) => {
 
     return (
         <OuterContainer>
-            <img src={windmillLogo} className="logo windmill" alt="Windmill logo" />
+            <img src={windmillLogo} width={248} height={28} className="logo windmill" alt="Windmill logo" />
             <TabContainer>
                 {tabs.map((tab) => (
                     <ButtonContainer key={tab.label}>

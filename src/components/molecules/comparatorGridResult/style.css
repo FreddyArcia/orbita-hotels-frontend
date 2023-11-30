@@ -1,0 +1,18 @@
+.comparatorGridResultMolecule .ag-root-wrapper {
+    border: 1px solid #A3ABB0 !important;
+    border-radius: 12px !important;
+    font-family: 'Roboto', sans-serif;
+}
+.comparatorGridResultMolecule .ag-cell {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.comparatorGridResultMolecule .ag-header {
+    background-color: #ffffff;
+    font-size: 16px;
+}
+.comparatorGridResultMolecule  .ag-cell.ag-cell-value {
+    color: #5E6D76;
+    font-size: 16px;
+}

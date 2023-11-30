@@ -60,7 +60,7 @@ const ComparatorFormOrganism: React.FC = () => {
     const obj = useMemo(() => ({formData, upDateFormData}), []);
 
     return (
-        <Container>
+        <Container style={{maxWidth: 1516}}>
             <GridAtom p={2} gap={5}>
                 <GridAtom p={1}>
                     <TitleAtom type="h1">Comparador</TitleAtom>

@@ -1,6 +1,7 @@
 import { MenuItem, Select, SelectChangeEvent } from "@mui/material"
 import { ReactElement, useEffect, useState } from "react";
 import './style.css'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 type SelectAtomType = {
     cleanValue?: boolean,
@@ -10,6 +11,7 @@ type SelectAtomType = {
     placeholder?: string;
     options: Array<{option: string, value:string}>;
     onChangeCallback?: any;
+    IconComponent?: any;
 }
 
 const SelectAtom = ({
@@ -19,7 +21,8 @@ const SelectAtom = ({
     disabled,
     placeholder,
     options,
-    onChangeCallback
+    onChangeCallback,
+    IconComponent
 }:SelectAtomType): ReactElement => {
 
     const [otionList, setOtionList] = useState('NA');
@@ -29,35 +32,51 @@ const SelectAtom = ({
         onChangeCallback(event.target.value)
     };
 
+    const [isIcon, setIsIcon] = useState(false)
+
+    const addIcon = (Icon: any) => {
+        if(Icon && isIcon == false) {
+            console.log('entro')
+            setIsIcon(true)
+            return <Icon />
+        }
+    }
+
     useEffect(()=>{
         if(cleanValue){
             setOtionList('NA')
           };
-    }, [cleanValue])
+    }, [cleanValue, isIcon])
 
     return (
-        <Select
-            className="customSelect"
-            id={id}
-            name={name ?? id}
-            value={otionList}
-            disabled={disabled ?? false}
-            onChange={handleChange}
-        >
-            <MenuItem selected={true} value="NA">
-                {placeholder}
-            </MenuItem>
+        <>
             {
-                options.map((item) => (
-                    <MenuItem
-                    key={item.value}
-                        value={item.value}
-                    >
-                        {item.option}
-                    </MenuItem>
-                ))
+                addIcon(IconComponent)
             }
-        </Select>
+            <Select
+                className={`customSelect ${isIcon ?? 'withIcon'}`}
+                id={id}
+                name={name ?? id}
+                value={otionList}
+                disabled={disabled ?? false}
+                onChange={handleChange}
+                IconComponent={KeyboardArrowDownIcon}
+            >
+                <MenuItem selected={true} value="NA">
+                    {placeholder}
+                </MenuItem>
+                {
+                    options.map((item) => (
+                        <MenuItem
+                        key={item.value}
+                            value={item.value}
+                        >
+                            {item.option}
+                        </MenuItem>
+                    ))
+                }
+            </Select>
+        </>
     )
 } 
 

@@ -19,6 +19,10 @@
     align-items: center;
 }
 
+.customSelect.MuiInputBase-root.withIcon  .MuiSelect-select {
+    padding: 0 16px 0 32px;
+}
+
 .customSelect.MuiInputBase-root .MuiSelect-select input {
     height: 100%;
     border: none;
