@@ -2,6 +2,7 @@ import { MenuItem, Select, SelectChangeEvent } from "@mui/material"
 import { ReactElement, useEffect, useState } from "react";
 import './style.css'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import GridAtom from "../grid";
 
 type SelectAtomType = {
     cleanValue?: boolean,
@@ -29,32 +30,21 @@ const SelectAtom = ({
 
     const handleChange = (event: SelectChangeEvent) => {
         setOtionList(event.target.value)
-        onChangeCallback(event.target.value)
+        onChangeCallback ?? onChangeCallback(event.target.value)
     };
-
-    const [isIcon, setIsIcon] = useState(false)
-
-    const addIcon = (Icon: any) => {
-        if(Icon && isIcon == false) {
-            console.log('entro')
-            setIsIcon(true)
-            return <Icon />
-        }
-    }
 
     useEffect(()=>{
         if(cleanValue){
             setOtionList('NA')
           };
-    }, [cleanValue, isIcon])
+    }, [cleanValue])
+
 
     return (
-        <>
-            {
-                addIcon(IconComponent)
-            }
+        <GridAtom justifyContent="center" nameClass={`${IconComponent ? 'baxSelectWithIcon' : ''}`}>
+            {IconComponent && <IconComponent />}
             <Select
-                className={`customSelect ${isIcon ?? 'withIcon'}`}
+                className={`customSelect ${IconComponent ? 'withIcon' : ''}`}
                 id={id}
                 name={name ?? id}
                 value={otionList}
@@ -76,7 +66,7 @@ const SelectAtom = ({
                     ))
                 }
             </Select>
-        </>
+        </GridAtom>
     )
 } 
 

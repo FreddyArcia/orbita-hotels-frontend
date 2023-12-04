@@ -1,5 +1,5 @@
 import React from "react";
-import "../..//components/modern-calendar-datepicker/DatePicker.css"
+import '../../components/molecules/modern-calendar-datepicker/DatePicker.css';
 import ComparatorFormOrganism from "../../components/organisms/comparatorForm";
 
 export const Home: React.FC = () => {

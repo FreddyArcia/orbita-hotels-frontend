@@ -41,7 +41,7 @@ const InputTextAtom = ({
     important && value == "" ? setError(true) : setError(false)
     onChangeCallback(value);
 
-    console.log('[ValidationAction]', value, cleanValue)
+    //console.log('[ValidationAction]', value, cleanValue)
   }
 
   return (
@@ -55,7 +55,10 @@ const InputTextAtom = ({
       type={type ?? 'text'}
       id={id ?? ""}
       name={name ?? ""}
-      onChange={(e) => setValue(e.target.value)}
+      onChange={(e) => {
+        setValue(e.target.value);
+        validationAction(e.target.value)
+      }}
       onBlur={(e) => {
         const newValue = e.target.value;
         if (!newValue) {

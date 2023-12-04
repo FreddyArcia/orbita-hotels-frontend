@@ -8,7 +8,12 @@
     margin: 0;
 }
 
-.addSubtractControlAtom label:nth-child(1) {
+.addSubtractControlAtom label.mainLabel {
     flex: 4;
     text-align: left;
+}
+
+.addSubtractControlAtom svg {
+    width: 100%;
+    height: 100%;
 }

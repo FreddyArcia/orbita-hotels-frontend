@@ -2,7 +2,7 @@ import {useContext, useState } from "react";
 import ButtonAtom from "../../atoms/button";
 import { Box, Grid } from "@mui/material";
 import GridAtom from "../../atoms/grid";
-import { DayValue } from "../../modern-calendar-datepicker";
+import { DayValue } from "../modern-calendar-datepicker";
 import { ComparatorFormData, MainContext } from "../../organisms/comparatorForm";
 import BookingInfoMolecule from "./bookingInfo";
 import HotelInfoMolecule from "./hotelDetails";

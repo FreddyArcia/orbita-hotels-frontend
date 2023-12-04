@@ -17,12 +17,15 @@
     display: flex;
     justify-self: center;
     align-items: center;
+    color: #6A6C72;
+    border-radius: 8px;
+    border: 1px solid #A3ABB0;
 }
 
 .customSelect.MuiInputBase-root.withIcon  .MuiSelect-select {
-    padding: 0 16px 0 32px;
+    padding: 0 16px 0 40px;
+    color: #6A6C72;
 }
-
 .customSelect.MuiInputBase-root .MuiSelect-select input {
     height: 100%;
     border: none;
@@ -34,9 +37,18 @@
     font-style: normal;
     font-weight: 400;
     line-height: 24px;
-    height: 100%;
     box-sizing: border-box;
     border-radius: 8;
     padding: 0 16px;
     text-align: left;
+}
+.baxSelectWithIcon {
+    position: relative;
+}
+.baxSelectWithIcon > .MuiSvgIcon-root {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    pointer-events: none;
+    color: #78858b;
 }

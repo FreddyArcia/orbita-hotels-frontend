@@ -1,13 +1,18 @@
-import { Button, styled } from "@mui/material";
+import { Button } from "@mui/material";
 import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
+import './style.css'
 
 export type ButtonAtomProps = {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onClick: MouseEventHandler<HTMLButtonElement>;
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   disabled?: boolean;
   variant?: "text" | "contained" | "outlined";
   style?: any
+  ariaDescribedby?: string,
+  startIcon?: any,
+  endIcon?: any,
+  className?: string,
 };
 const ButtonAtom = ({
   type,
@@ -15,40 +20,30 @@ const ButtonAtom = ({
   style,
   onClick,
   disabled,
-  variant
+  variant,
+  ariaDescribedby,
+  startIcon,
+  className,
+  endIcon,
 }: ButtonAtomProps): ReactElement => {
-
-  const CustomButton = styled(Button)({
-    background: variant !== "outlined" ? '#397189' : 'transparent',
-    color: variant !== "outlined" ? '#ffffff' : '#397189',
-    border: '1px solid #397189',
-    fontSize: 16,
-    borderRadius: 4,
-    padding: '4px 16px',
-    boxShadow: 'none',
-    '&:hover': {
-      color: '#ffffff',
-      backgroundColor: '#2B5769',
-      borderColor: '#2B5769',
-      boxShadow: 'none',
-    },
-    '&.Mui-disabled': {
-      border: '1px solid transparent',
-    }
-  })
-
   return (
-    <CustomButton
+    <Button
+      startIcon={startIcon ?? startIcon}
+      endIcon={endIcon ?? endIcon}
+      aria-describedby={ariaDescribedby ?? ariaDescribedby}
       type={type ?? "button"}
       onClick={onClick}
       disabled={disabled ?? false}
-      className={''}
+      className={`
+        generalBtn 
+        ${variant == "outlined" ? "outlined" : ''} 
+        ${className ?? className}
+        `}
       variant={variant ?? "contained"}
       style={{...style}}
-      
     >
       {children}
-    </CustomButton>
+    </Button>
   );
 };
 export default ButtonAtom;

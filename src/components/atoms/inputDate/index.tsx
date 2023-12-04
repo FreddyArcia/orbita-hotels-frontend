@@ -1,7 +1,7 @@
 import { FC } from "react";
 import GridAtom from "../grid";
 import LabelAtom from "../label";
-import DatePicker from "../../modern-calendar-datepicker";
+import DatePicker from "../../molecules/modern-calendar-datepicker";
 import './style.css'
 import calendarIcon from "../../../assets/icons/calendarIcon.svg";
 

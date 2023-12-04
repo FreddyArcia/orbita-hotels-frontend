@@ -77,7 +77,7 @@ const HotelInfoMolecule = ({
                     onChangeCallback={(data:string) => setFormData({ ...formData, region: data })}
                 />
             </GridAtom>
-            <GridAtom direction="row" lg={3} md={4} sm={6} xs={12}>
+            <GridAtom direction="row" style={{maxWidth: 310}} lg={3} md={4} sm={6} xs={12}>
                 <DateInputsAtom
                     checkInDate={checkInDate}
                     setCheckInDate={setCheckInDate}

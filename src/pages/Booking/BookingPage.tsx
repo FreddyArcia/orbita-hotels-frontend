@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { executeWorkspaceScript } from '../../utils';
 import { useParams } from 'react-router-dom';
-import HolderInput from '../../components/Inputs/HolderInput';
+//import HolderInput from '../../components/Inputs/HolderInput';
 import { Button } from '@mui/material';
 import { distributionAtom } from '../../store/distribution';
 import { useAtom } from 'jotai';
@@ -71,12 +71,12 @@ export const BookingPage: React.FC = () => {
             )}
 
             <div>
-                <HolderInput 
+                {/* <HolderInput 
                     holderName={holderName}
                     setHolderName={setHolderName} 
                     holderSurname={holderSurname} 
                     setHolderSurname={setHolderSurname}
-                />
+                /> */}
             </div>
 
             <Button

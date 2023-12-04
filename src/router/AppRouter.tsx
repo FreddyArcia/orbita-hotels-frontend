@@ -3,12 +3,12 @@ import { HashRouter, Routes, Route } from 'react-router-dom';
 import { Home } from '../pages/home';
 import { Comparador } from '../pages/comparador';
 import { GridExample } from '../pages/GridExample';
-import NavBar from '../components/navTabs';
 import { getData } from '../pages/GridExample/data';
 import { ColDef } from 'ag-grid-community';
 import { BookingPage } from '../pages/Booking/BookingPage';
 import { useAtom } from 'jotai';
 import { placeholderAtom } from '../store/distribution';
+import NavBar from '../components/layout/navTabs';
 
 export const AppRouter: React.FC = () => {
 
@@ -27,8 +27,8 @@ export const AppRouter: React.FC = () => {
         <HashRouter basename={""}>
             <NavBar tabs={[
                 // { label: 'Resultados Globais', path: '/' },
-                { label: 'Pesquisa', path: '/' },
                 { label: 'Reservas', path: '/grid' },
+                { label: 'Comparador', path: '/' },
                 
             ]} />
 

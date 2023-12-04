@@ -48,11 +48,11 @@ const InputRadioAtom = ({
             width: 16,
         },
 
-        '& .PrivateSwitchBase-input + span > svg:nth-child(1)': {
+        '& .PrivateSwitchBase-input + span > svg[data-testid="RadioButtonUncheckedIcon"]': {
             display: 'none',
         },
 
-        '& .PrivateSwitchBase-input + span > svg:nth-child(2)': {
+        '& .PrivateSwitchBase-input + span > svg[data-testid="RadioButtonCheckedIcon"]': {
             position: 'absolute',
             fill: '#67CEF9',
             left: 'auto',

@@ -2,7 +2,9 @@ import { useEffect, useState } from "react"
 import ButtonAtom from "../button"
 import GridAtom from "../grid"
 import LabelAtom from "../label"
-import './index.css'
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
+import './style.css'
 
 type AddSubtractControlAtomType = {
     max?: number,
@@ -46,9 +48,11 @@ const AddSubtractControlAtom = ({
         minWidth: btnSize,
         height: btnSize,
         borderRadius: btnSize,
-        padding: 0,
+        padding: '0',
         margin: '0px 5px',
-        fontSize: '17px'
+        fontSize: '16px',
+        display: 'flex',
+        justContent: 'center'
     }
 
     const btnActive = {
@@ -64,14 +68,14 @@ const AddSubtractControlAtom = ({
 
     return (
         <GridAtom direction="row" lg={12} p={0} alignItems="center" justifyContent="center" nameClass='addSubtractControlAtom' >
-            <LabelAtom>
+            <LabelAtom className="mainLabel">
                 {label}
             </LabelAtom>
-            <ButtonAtom style={{...btnStyle, btnActive}} onClick={()=> handleCallback(0)} disabled={lessValue}>-</ButtonAtom>
+            <ButtonAtom style={{...btnStyle, btnActive}} onClick={()=> handleCallback(0)} disabled={lessValue}><RemoveIcon /></ButtonAtom>
             <LabelAtom>
                 {quantity}
             </LabelAtom>
-            <ButtonAtom style={{...btnStyle}} onClick={()=> handleCallback(1)} disabled={higherValue}>+</ButtonAtom>     
+            <ButtonAtom style={{...btnStyle}} onClick={()=> handleCallback(1)} disabled={higherValue}><AddIcon /></ButtonAtom>     
         </GridAtom>
     )
 }

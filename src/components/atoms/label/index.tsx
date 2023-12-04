@@ -6,6 +6,7 @@ export type LabelAtomProps = {
   htmlFor?: string;
   important?: boolean;
   style?: any;
+  className?: string
 };
 
 const Label = styled.label`
@@ -29,9 +30,10 @@ const LabelAtom = ({
   children,
   important=false,
   style,
+  className,
 }: LabelAtomProps): ReactElement => {
   return (
-    <Label htmlFor={htmlFor ?? ""} style={style}>
+    <Label htmlFor={htmlFor ?? ""} style={style} className={className}>
       {children}{important ? <Span>*</Span> : ''}
     </Label>
   );

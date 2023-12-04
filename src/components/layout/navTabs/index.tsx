@@ -1,8 +1,8 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
-import { navigateTo } from '../../utils';
+import { navigateTo } from '../../../utils';
 import { useLocation } from 'react-router-dom';
-import windmillLogo from "../../assets/Orbita-logo.png";
+import windmillLogo from '../../../assets/Orbita-logo.png'
 
 
 const OuterContainer = styled.div`
