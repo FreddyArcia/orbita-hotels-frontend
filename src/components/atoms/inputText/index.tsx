@@ -10,7 +10,7 @@ export type InputAtomProps = {
   disabled?: boolean;
   placeholder?: string;
   important?: boolean;
-  onChangeCallback: (value: string) => void | undefined;
+  onChangeCallback: (value: string | number) => void | undefined;
   erroForm?: boolean
 };
 const InputTextAtom = ({

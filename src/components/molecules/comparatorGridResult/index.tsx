@@ -1,17 +1,23 @@
-import { AgGridReact } from "ag-grid-react";
-import TitleAtom from "../../atoms/title";
+
 import { useCallback, useMemo, useRef, useState } from "react";
-import GridAtom from "../../atoms/grid";
-import './style.css'
-import InputText from "../../atoms/inputText";
 
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
-import SelectCheckmarksAtom from "../../atoms/selectCheckmarks";
+import { AgGridReact } from "ag-grid-react";
 
-import ButtonAtom from "../../atoms/button";
 import PopoverFiltersGrigAtom from "../../atoms/popoverFiltersGrid";
+import SelectCheckmarksAtom from "../../atoms/selectCheckmarks";
+import InputText from "../../atoms/inputText";
+import ButtonAtom from "../../atoms/button";
+import TitleAtom from "../../atoms/title";
+import GridAtom from "../../atoms/grid";
+
+import './style.css'
+import { navigateTo } from '../../../utils';
+
+import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+
+
 
 
 const ComparatorGridResultMolecule = () => {
@@ -148,9 +154,13 @@ const ComparatorGridResultMolecule = () => {
     const [colDefs, setColDefs] = useState(defautColDefs)
 
     const handlePaginationChanged = () => {
+        console.log('handlePaginationChanged')
+
         if (gridRef.current?.api) {
             gridRef.current.api.redrawRows();
         }
+
+        navigateTo('/result')
     };
 
     const handleChangeColumns = (e:Array<any>) => {
@@ -164,8 +174,9 @@ const ComparatorGridResultMolecule = () => {
         }
     }, []);
 
-    //Mudar este atomo
+    //Mudar este átomo
     const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };

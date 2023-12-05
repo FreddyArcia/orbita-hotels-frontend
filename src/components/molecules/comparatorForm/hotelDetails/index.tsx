@@ -50,7 +50,7 @@ const HotelInfoMolecule = ({
                     erroForm={error}
                     id='hotel_input'
                     placeholder='e.g. Riviera Hotel'
-                    onChangeCallback={(data:string) => setFormData({ ...formData, hotel: data })}
+                    onChangeCallback={(value:string | number) => setFormData({ ...formData, hotel: value })}
                 />
             </GridAtom>
 
@@ -62,7 +62,7 @@ const HotelInfoMolecule = ({
                     erroForm={error}
                     id='country_input'
                     placeholder='e.g. Riviera Hotel'
-                    onChangeCallback={(data:string) => setFormData({ ...formData, country: data })}
+                    onChangeCallback={(value:string | number) => setFormData({ ...formData, country: value })}
                 />
             </GridAtom>
 
@@ -74,7 +74,7 @@ const HotelInfoMolecule = ({
                     erroForm={error}
                     id='region_input'
                     placeholder='e.g. Portugal'
-                    onChangeCallback={(data:string) => setFormData({ ...formData, region: data })}
+                    onChangeCallback={(value:string | number) => setFormData({ ...formData, region: value })}
                 />
             </GridAtom>
             <GridAtom direction="row" style={{maxWidth: 310}} lg={3} md={4} sm={6} xs={12}>
@@ -93,7 +93,7 @@ const HotelInfoMolecule = ({
                     cleanValue={cleanValue}
                     id='room_type_input'
                     placeholder='e.g. Portugal'
-                    onChangeCallback={(data:string) => setFormData({ ...formData, roomType: data })}
+                    onChangeCallback={(value:string | number) => setFormData({ ...formData, roomType: value })}
                 />
             </GridAtom>
             <GridAtom lg={3} md={4} sm={6} p={1}>

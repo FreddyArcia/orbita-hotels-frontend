@@ -46,7 +46,7 @@ const ComparatorFormMolecule = () => {
             distribution: formData.distribution,
         })
 
-        if (!formData.roomType || !formData.country || !formData.region){
+        if (!formData.hotel || !formData.country || !formData.region || !formData.checkInDate || !formData.checkOutDate){
             setError(true)
             console.warn('Preencher os campos importantes.')
             return;
@@ -104,6 +104,7 @@ const ComparatorFormMolecule = () => {
                 </GridAtom>
                 <GridAtom>
                     <AllocationInfoModule 
+                        cleanValue={cleanValue}
                         onChangeCallback={(data:Array<any>) => setFormData({ ...formData, distribution: data })} 
                     />
                 </GridAtom>

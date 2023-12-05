@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { executeWorkspaceScript } from '../../utils';
 import { useParams } from 'react-router-dom';
-//import HolderInput from '../../components/Inputs/HolderInput';
 import { Button } from '@mui/material';
 import { distributionAtom } from '../../store/distribution';
 import { useAtom } from 'jotai';
@@ -10,13 +9,13 @@ export const BookingPage: React.FC = () => {
     const [distribution, ] = useAtom(distributionAtom);
     const { rate_key } = useParams();
     const [rateInfo, setRateInfo] = useState<any[]>();
-    const [holderName, setHolderName] = useState("");
-    const [holderSurname, setHolderSurname] = useState("");
+    //const [holderName, setHolderName] = useState("");
+    //const [holderSurname, setHolderSurname] = useState("");
 
     const [loading, setLoading] = useState(false);
     const [bookingLoading, setBookingLoading] = useState(false);
 
-    const [result, setResult] = useState<any[]>();
+    //const [result, setResult] = useState<any[]>();
 
     useEffect(() => {
         console.log("distribution", distribution);
@@ -38,21 +37,21 @@ export const BookingPage: React.FC = () => {
     async function BookingRequest() {
         setBookingLoading(true);
 
-        console.log(rate_key);
-        console.log(holderName);
-        console.log(holderSurname);
+        // console.log(rate_key);
+        // console.log(holderName);
+        // console.log(holderSurname);
         
-        const response = await executeWorkspaceScript("f/hotelbeds/Booking", {
-            rate_key: rate_key,
-            HolderName: holderName, 
-            HolderSurname: holderSurname,
-        });
+        // const response = await executeWorkspaceScript("f/hotelbeds/Booking", {
+        //     rate_key: rate_key,
+        //     HolderName: holderName, 
+        //     HolderSurname: holderSurname,
+        // });
 
-        setResult(response);
+        //setResult(response);
 
         setBookingLoading(false);
 
-        console.log(result);
+        //console.log(result);
     }
 
     return (
@@ -86,7 +85,7 @@ export const BookingPage: React.FC = () => {
             </Button>
             {(bookingLoading) && (
                 <div>
-                    {result}
+                    {/* {result} */}
                 </div>
             )}
         </>

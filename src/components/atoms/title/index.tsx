@@ -1,13 +1,13 @@
 export type TitleAtomProps = {
     children: React.ReactNode;
     type: string;
+    style?:any
 }
-
-
 
 const TypeTitle = ({
     type, 
-    children
+    children,
+    style
 }:TitleAtomProps) => {
     const styleH1 = {
         fontFamily: '"Roboto", sans-serif',
@@ -31,6 +31,8 @@ const TypeTitle = ({
     const styleH3 = {
         fontFamily: '"Roboto", sans-serif',
         fontSize: '16px',
+        fontWeight: '600',
+        color: '#31424C'
     }
 
     const styleH4 = {
@@ -42,32 +44,36 @@ const TypeTitle = ({
     }
 
     const styleH6 = {
-        margin: '0 0 10px 0',
+        fontFamily: '"Roboto", sans-serif',
+        fontWeight: '400',
+        fontSize: '12px',
+        color: '#364954'
     }
     switch (type) {
         case 'h1':
-            return <h1 style={styleH1}>{children}</h1>
+            return <h1 style={{...style, styleH1}}>{children}</h1>
         case 'h2':
-            return <h2 style={styleH2}>{children}</h2>
+            return <h2 style={{...style, styleH2}}>{children}</h2>
         case 'h3':
-            return <h3 style={styleH3}>{children}</h3>
+            return <h3 style={{...style, styleH3}}>{children}</h3>
         case 'h4':
-            return <h4 style={styleH4}>{children}</h4>
+            return <h4 style={{...style, styleH4}}>{children}</h4>
         case 'h5':
-            return <h5 style={styleH5}>{children}</h5>
+            return <h5 style={{...style, styleH5}}>{children}</h5>
         case 'h6':
-            return <h6 style={styleH6}>{children}</h6>
+            return <h6 style={{...style, styleH6}}>{children}</h6>
         default:
-            return <span>{children}</span>
+            return <span style={...style}>{children}</span>
     }
 }
 
 const TitleAtom = ({
     children,
-    type
+    type,
+    style
 }:TitleAtomProps) => {
     return (
-        <TypeTitle type={type}>{children}</TypeTitle>
+        <TypeTitle type={type} style={style}>{children}</TypeTitle>
     )
 }
 

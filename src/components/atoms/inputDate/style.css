@@ -11,12 +11,11 @@
 .DatePicker .DatePicker__input {
     height: 40px;
     padding-left: 30px;
-    background-color: #ffffff;
+    background: #ffffff !important;
     font-size: 16px;
     color: #6A6C72;
     border-color: #A3ABB0;
     border-radius: 8px;
-    font-size: 16px;
 }
 
 img.icon {
