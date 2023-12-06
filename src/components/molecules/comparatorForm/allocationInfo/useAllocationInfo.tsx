@@ -50,56 +50,6 @@ const AllocationInfoModule = ({
             return { ...prevDistribution, distribution: newDistribution };
         });
     }
-    
-    // const handleAllocationPerRoom = (data:any) => {
-    //     const {label, quantity, position, isAdding} = data;
-    
-    //     setGuestDistribution(prevAllocation => {
-    //         let newGuestList = [...prevAllocation.distribution[position].guestlist];
-    //         let newChildCount = prevAllocation.distribution[position].childCount;
-            
-    //         if (label === 'Crianças') {
-    //             newChildCount = quantity;
-    //             const currentChildrenCount = newGuestList.filter(guest => guest.type === 'Crianças').length;
-    //             let remainingChildren = quantity;
-    
-    //             if (isAdding) {
-    //                 for (let i = currentChildrenCount; i < quantity; i++) {
-    //                     newGuestList.push({ guestid: newGuestList.length + 1, type: label, age: 0 });
-    //                 }
-    //             } else {
-    //                 newGuestList = newGuestList.filter(guest => {
-    //                     if (guest.type === 'Crianças' && remainingChildren > 0) {
-    //                         remainingChildren--;
-    //                         return true;
-    //                     }
-    //                     return guest.type !== 'Crianças';
-    //                 });
-    //             }
-    //         } else {
-    //             const currentAdultCount = newGuestList.filter(guest => guest.type === 'Adultos').length;
-    //             let remainingAdults = quantity;
-        
-    //             if (isAdding) {
-    //                 for (let i = currentAdultCount; i < quantity; i++) {
-    //                     newGuestList.push({ guestid: newGuestList.length + 1, type: label, age: 0 });
-    //                 }
-    //             } else {
-    //                 newGuestList = newGuestList.filter(guest => {
-    //                     if (guest.type === 'Adultos' && remainingAdults > 0) {
-    //                         remainingAdults--;
-    //                         return true;
-    //                     }
-    //                     return guest.type !== 'Adultos';
-    //                 });
-    //             }
-    //         }
-        
-    //         prevAllocation.distribution[position].guestlist = newGuestList;
-    //         prevAllocation.distribution[position].childCount = newChildCount;
-    //         return {...prevAllocation};
-    //     });
-    // };
 
     const handleAllocationPerRoom = (data:any) => {
         const {label, quantity, position, isAdding} = data;
@@ -154,6 +104,7 @@ const AllocationInfoModule = ({
             return { ...prevDistribution, distribution: newDistribution };
         });
     };
+
     const addChildsAge = (roomIndex:number) => {
         let roomPerChildList = [];
         const childCount = guestDistribution.distribution[roomIndex].childCount;
@@ -221,6 +172,7 @@ const AllocationInfoModule = ({
             setRoomQuantity(1)
         }
     }, [cleanValue])
+    
     return {
         roomsCard,
         handleRoom,
