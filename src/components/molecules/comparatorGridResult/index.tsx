@@ -154,8 +154,6 @@ const ComparatorGridResultMolecule = () => {
     const [colDefs, setColDefs] = useState(defautColDefs)
 
     const handlePaginationChanged = () => {
-        console.log('handlePaginationChanged')
-
         if (gridRef.current?.api) {
             gridRef.current.api.redrawRows();
         }

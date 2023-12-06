@@ -1,12 +1,7 @@
-:root {
-    --mainColor: #397189;
-    --hoverColor: #2B5769;
-}
-
 .MuiButtonBase-root.generalBtn {
-    background: var(--mainColor);
+    background: var(--mainBtnColor);
     color: #ffffff;
-    border: 1px solid var(--mainColor);
+    border: 1px solid var(--mainBtnColor);
     font-size: 16px;
     border-radius: 4px;
     padding: 4px 16px;
@@ -15,15 +10,15 @@
 }
 .MuiButtonBase-root.generalBtn.outlined {
     background: transparent;
-    color: var(--mainColor);
+    color: var(--mainBtnColor);
 }
 .MuiButtonBase-root.generalBtn.Mui-disabled {
     border: 1px solid transparent;
 }
 .MuiButtonBase-root.generalBtn:hover {
     color: #ffffff;
-    background: var(--hoverColor);
-    border-color: var(--hoverColor);
+    background: var(--hoverBtnColor);
+    border-color: var(--hoverBtnColor);
     box-shadow: none;
 }
 

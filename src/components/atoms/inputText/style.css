@@ -14,7 +14,7 @@
 .customTextField .MuiInputBase-root input {
     border: none;
     background: transparent;
-    color: #6A6C72;
+    color: var(--fieldColorText);
     opacity: 1;
     font-family: 'Roboto', sans-serif;
     font-size: 16px;

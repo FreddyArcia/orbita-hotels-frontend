@@ -10,6 +10,7 @@ import { useAtom } from 'jotai';
 import { placeholderAtom } from '../store/distribution';
 import NavBar from '../components/layout/navTabs';
 import { ComparatorResultPage } from '../pages/comparatorResult';
+import { CheckOut } from '../pages/checkOut';
 
 export const AppRouter: React.FC = () => {
 
@@ -36,6 +37,7 @@ export const AppRouter: React.FC = () => {
             <Routes>
                 <Route path="" element={<Home />} />
                 <Route path="result" element={<ComparatorResultPage />} />
+                <Route path="check_out" element={<CheckOut />} />
                 <Route path="booking/:rate_key" element={<BookingPage />} />
                 <Route path="grid" element={<GridExample data={getData()} columns={columnDefs} setRateKey={setPlaceholderAtom}/>} />
                 <Route path="vasco" >
