@@ -97,7 +97,7 @@ const HotelInfoMolecule = ({
                 />
             </GridAtom>
             <GridAtom lg={3} md={4} sm={6} p={1}>
-                <LabelAtom htmlFor="pension_type_select">Regime Pemsāo</LabelAtom>
+                <LabelAtom htmlFor="pension_type_select">Regime Pensāo</LabelAtom>
                 <SelectAtom
                     cleanValue={cleanValue}
                     id='pension_type_select'
