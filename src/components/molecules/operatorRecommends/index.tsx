@@ -8,7 +8,7 @@ import OpetarorCardResultMolecule from "./operatorCardResult";
 
 const OperatorRecommendsMolecule = () => {
     return (
-        <GridAtom gap={2} direction="row" justifyContent="center">
+        <GridAtom gap={2} direction="row">
             <TitleAtom type="h2">
                 Recomendações por Operador
             </TitleAtom>
