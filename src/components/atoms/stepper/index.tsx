@@ -1,4 +1,4 @@
-import { Box, Step, StepButton, Stepper } from "@mui/material";
+import { Step, StepButton, Stepper } from "@mui/material";
 
 export type StepperAtomType = {
     stepsLabel?: Array<string>

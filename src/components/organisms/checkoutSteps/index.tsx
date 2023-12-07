@@ -1,4 +1,3 @@
-import { Container } from "@mui/material"
 import ContainerAtom from "../../atoms/container"
 
 const CheckoutStepsOrganism = () => {

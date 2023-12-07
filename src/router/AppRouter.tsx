@@ -11,7 +11,6 @@ import { placeholderAtom } from '../store/distribution';
 import { ComparatorResultPage } from '../pages/comparatorResult';
 import { CheckOut } from '../pages/checkOut';
 import Layout from '../components/layout';
-import { StepperAtomType } from '../components/atoms/stepper';
 
 
 const RouteLists = () => {

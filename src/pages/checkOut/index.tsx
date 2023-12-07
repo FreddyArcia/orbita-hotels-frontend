@@ -48,7 +48,7 @@ export const CheckOut = ({
     const handleNext = () => {
         const newActiveStep =
             isLastStep() && !allStepsCompleted()
-            ? stepper.stepsLabel?.findIndex((step, i) => !(i in completed))
+            ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
             : activeStep + 1;
         setActiveStep(newActiveStep || 0);
     };
