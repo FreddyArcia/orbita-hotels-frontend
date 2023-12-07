@@ -31,7 +31,7 @@ const InputRadioAtom = ({
         if(cleanValue){
             setDefaultSelection(options ? options[defaultValue].value : '')
         };
-        console.log('useEffect', defaultSelection)
+        console.log('useEffect InputRadioAtom', defaultSelection)
     }, [cleanValue])
 
     const CustomFormControlLabel= styled(FormControlLabel)({

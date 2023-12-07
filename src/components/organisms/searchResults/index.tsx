@@ -1,13 +1,13 @@
-import { Container } from "@mui/material"
 import GridAtom from "../../atoms/grid"
 import TitleAtom from "../../atoms/title"
 import SearchDetailsMolecule from "../../molecules/searchDetails"
 import DividingLineAtom from "../../atoms/dividingLine"
 import OperatorRecommendsMolecule from "../../molecules/operatorRecommends"
+import ContainerAtom from "../../atoms/container"
 
 const SearchResultsOrganisms = () => {
     return (
-        <Container style={{maxWidth: 1516}}>
+        <ContainerAtom>
             <GridAtom gap={7} p={3}>
                 <TitleAtom type="h1">
                     Resultados da Pesquisa
@@ -16,7 +16,7 @@ const SearchResultsOrganisms = () => {
                 <DividingLineAtom orientation="h"/> 
                 <OperatorRecommendsMolecule />  
             </GridAtom>
-        </Container>
+        </ContainerAtom>
     )   
 }
 

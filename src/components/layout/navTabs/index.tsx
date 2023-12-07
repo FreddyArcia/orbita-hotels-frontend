@@ -3,17 +3,8 @@ import styled, { css } from 'styled-components';
 import { navigateTo } from '../../../utils';
 import { useLocation } from 'react-router-dom';
 import windmillLogo from '../../../assets/Orbita-logo.png'
-
-
-const OuterContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  height: 48px;
-  align-items: center;
-  max-width: 1516px;
-  margin: 60px auto 48px;
-  padding: 2px 48px;
-`
+import GridAtom from '../../atoms/grid';
+import StepperAtom, { StepperAtomType } from '../../atoms/stepper';
 
 const TabContainer = styled.div`
   display: flex;
@@ -69,7 +60,6 @@ const Tab = styled.button<TabProps>`
       `}
 `;
 
-
 // Define the structure for a tab with its navigation path
 interface TabData {
   label: string;
@@ -78,43 +68,49 @@ interface TabData {
 
 interface NavBarProps {
   tabs: TabData[];
+  layoutType?: number
+  stepper?: StepperAtomType
 }
 
-const NavBar: React.FC<NavBarProps> = ({ tabs }) => {
+const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
+
     const location = useLocation();
 
-
     const isActive = (path: string) => {
-        // Get the part of the URL after the hash (#)
-        const currentHash = location.pathname; // Get the fragment after the last '#'
-
+        const currentHash = location.pathname;
         if (!currentHash) return false;
-        
-        // Compare normalized paths
         return currentHash === path;
     };
     
-
+    const NavBarType = () => {
+      switch (layoutType){
+        case 2:
+          return <StepperAtom {...stepper}/>
+          break;
+        default:
+          return <TabContainer>
+            {tabs.map((tab) => (
+                <ButtonContainer key={tab.label}>
+                    <Tab
+                      key={tab.label}
+                      active={isActive(tab.path)}
+                      onClick={() => {
+                          navigateTo(tab.path)
+                      }}
+                    >
+                    {tab.label}
+                    </Tab>
+                </ButtonContainer>
+            ))}
+          </TabContainer>
+        }
+    }
 
     return (
-        <OuterContainer>
+        <GridAtom direction='row' justifyContent='space-between' style={{maxWidth: 1516, margin: '30px auto 16px'}} p={5}>
             <img src={windmillLogo} width={248} height={28} className="logo windmill" alt="Windmill logo" />
-            <TabContainer>
-                {tabs.map((tab) => (
-                    <ButtonContainer key={tab.label}>
-                        <Tab
-                        key={tab.label}
-                        active={isActive(tab.path)}
-                        onClick={() => {
-                            navigateTo(tab.path)
-                        }}
-                        >
-                        {tab.label}
-                        </Tab>
-                    </ButtonContainer>
-                ))}
-            </TabContainer>
-        </OuterContainer>
+            <NavBarType />
+        </GridAtom>
     );
 };
 

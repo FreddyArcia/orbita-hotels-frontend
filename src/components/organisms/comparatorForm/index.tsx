@@ -1,10 +1,10 @@
-import { Container } from "@mui/material"
 import ComparatorFormMolecule from "../../molecules/comparatorForm"
 import TitleAtom from "../../atoms/title"
 import GridAtom from "../../atoms/grid"
 import { createContext, useMemo, useState } from "react";
 import { executeWorkspaceScript } from "../../../utils";
 import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
+import ContainerAtom from "../../atoms/container";
 
 export type ComparatorFormData = {
     level?: string;
@@ -60,7 +60,7 @@ const ComparatorFormOrganism: React.FC = () => {
     const obj = useMemo(() => ({formData, upDateFormData}), []);
 
     return (
-        <Container style={{maxWidth: 1516}}>
+        <ContainerAtom>
             <GridAtom p={2} gap={5}>
                 <GridAtom p={1}>
                     <TitleAtom type="h1">Comparador</TitleAtom>
@@ -70,7 +70,7 @@ const ComparatorFormOrganism: React.FC = () => {
                     <ComparatorGridResultMolecule />
                 </MainContext.Provider>
             </GridAtom>
-        </Container>   
+        </ContainerAtom>   
     )
 }
 
