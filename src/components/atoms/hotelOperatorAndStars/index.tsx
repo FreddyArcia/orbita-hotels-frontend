@@ -2,7 +2,6 @@ import GridAtom from "../grid";
 import TagAtom from "../tag";
 import TitleAtom from "../title";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
-import Add from "@mui/icons-material/Add";
 
 type HotelOperatorAndStarsAtomType = {
   useTag: boolean;
