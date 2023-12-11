@@ -12,7 +12,6 @@ export type LayoutType = {
         sideBar: ReactElement | undefined
     }
     stepper?: StepperAtomType
-    setStepper?: any
 }
 
 const Layout = ({children, layoutType, stepper}:LayoutType ) => {

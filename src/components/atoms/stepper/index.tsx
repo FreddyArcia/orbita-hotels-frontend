@@ -1,4 +1,5 @@
 import { Step, StepButton, Stepper } from "@mui/material";
+import './style.css'
 
 export type StepperAtomType = {
     stepsLabel?: Array<string>
@@ -19,10 +20,10 @@ const StepperAtom = ({
     };
 
     return (
-    <Stepper nonLinear activeStep={activeStep}>
+    <Stepper nonLinear activeStep={activeStep} className="stepperAtom">
         {stepsLabel?.map((label, index) => (
-            <Step key={label} completed={completed[index]}>
-                <StepButton color="inherit" onClick={handleStep(index)}>
+            <Step key={label} completed={completed[index]} className="stepAtom">
+                <StepButton color="inherit" onClick={handleStep(index)} className="stepButtonAtom">
                     {label}
                 </StepButton>
             </Step>

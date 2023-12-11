@@ -7,7 +7,7 @@ type SideBarType = {
 }
 const SideBarAtom = ({children}:SideBarType) => {
     return (
-        <GridAtom nameClass="sideBarAtom" p={1} >
+        <GridAtom nameClass="sideBarAtom" >
             {
                 children
             }

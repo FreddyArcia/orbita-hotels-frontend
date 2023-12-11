@@ -10,6 +10,9 @@ import HotelOperatorAndStarsAtom from "../../../atoms/hotelOperatorAndStars";
 import RoomDistributionAndPensionAtom from "../../../atoms/roomDistributionAndPension";
 import { navigateTo } from "../../../../utils";
 
+
+
+
 const OpetarorCardResultMolecule = () => {
     return(
         <GridAtom direction="row" nameClass="opetarorCardResultMolecule" gap={2}>
@@ -17,7 +20,7 @@ const OpetarorCardResultMolecule = () => {
                 <img src={TestImag} alt="Test Img"/>
             </GridAtom>
             <GridAtom lg={6} md={5} sm={7} gap={2} nameClass="dataContainer">
-                <HotelOperatorAndStarsAtom />
+                <HotelOperatorAndStarsAtom useTag={true} tagLabel="Noem do Operador" starsCuantity={8}/>
                 <RoomDistributionAndPensionAtom />
             </GridAtom>
             <GridAtom lg={2.8} md={3.7} sm={4} xs={12} gap={10} nameClass="priceAndActionContainer">

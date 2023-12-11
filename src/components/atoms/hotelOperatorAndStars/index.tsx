@@ -1,27 +1,57 @@
-import GridAtom from "../grid"
-import TagAtom from "../tag"
-import TitleAtom from "../title"
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import GridAtom from "../grid";
+import TagAtom from "../tag";
+import TitleAtom from "../title";
+import StarRoundedIcon from "@mui/icons-material/StarRounded";
+import Add from "@mui/icons-material/Add";
 
-const HotelOperatorAndStarsAtom = () => {
-    return (
-        <GridAtom gap={1}>
-            <TagAtom> 
-                Operadora
-            </TagAtom>
-            <GridAtom direction="row" alignItems="center" gap={1}>
-                <GridAtom style={{flex: 'none', width: 'auto'}}>
-                    <TitleAtom type="h3">Nome do Hotel</TitleAtom>
-                </GridAtom>
-                <GridAtom direction="row" lg={6} md={6} sm={6} xs={6} justifyContent="flex-start">
-                    <StarRoundedIcon style={{color: '#E8C467'}}/>
-                    <StarRoundedIcon style={{color: '#E8C467'}}/>
-                    <StarRoundedIcon style={{color: '#E8C467'}}/>
-                    <StarRoundedIcon style={{color: '#E8C467'}}/>
-                    <StarRoundedIcon style={{color: '#cbd5db'}}/>
-                </GridAtom>
-            </GridAtom>
+type HotelOperatorAndStarsAtomType = {
+  useTag: boolean;
+  tagLabel?: string;
+  starsCuantity: number;
+  title?: string;
+};
+
+const HotelOperatorAndStarsAtom = ({
+  useTag,
+  tagLabel,
+  starsCuantity,
+  title,
+}: HotelOperatorAndStarsAtomType) => {
+    function renderStars(starsCuantity:number) {
+        const stars = [];
+        for (let i = 0; i < 5; i++) {
+            stars.push(
+                <StarRoundedIcon key={i} style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }} />
+            );
+        }
+        return stars;
+    }
+  return (
+    <GridAtom gap={1}>
+        {useTag &&
+            <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>
+        }
+      <GridAtom direction="row" alignItems="center" gap={1}>
+        <GridAtom style={{ flex: "none", width: "auto" }}>
+          <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
         </GridAtom>
-    )
-}
-export default HotelOperatorAndStarsAtom
+        <GridAtom
+          direction="row"
+          lg={6}
+          md={6}
+          sm={6}
+          xs={6}
+          justifyContent="flex-start"
+        > 
+        {
+            renderStars(starsCuantity)
+        }
+        {
+            starsCuantity > 5 && <span style={{position: 'relative', top: 2, left: 3}}>(+{starsCuantity - 5})</span>
+        }
+        </GridAtom>
+      </GridAtom>
+    </GridAtom>
+  );
+};
+export default HotelOperatorAndStarsAtom;

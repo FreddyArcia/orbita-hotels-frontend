@@ -1,0 +1,5 @@
+.columnRoomDistribution {
+    flex: calc(33.333% - 12px);
+    min-width: 100px;
+    max-width: 140px;
+}

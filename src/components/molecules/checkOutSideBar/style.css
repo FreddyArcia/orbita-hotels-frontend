@@ -1,0 +1,8 @@
+.checkOutSideBarMolecule {
+    gap: 40;
+}
+.imgSideBarMolecule {
+    border-radius: 8px;
+    width: 100%;
+    max-width: 75px;
+}
