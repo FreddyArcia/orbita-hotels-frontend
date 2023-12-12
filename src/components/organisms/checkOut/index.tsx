@@ -49,7 +49,6 @@ const CheckoutOrganism = ({
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={4}>
-        <h1>Página de Check Out, paso: {activeStep ? activeStep + 1 : 1}</h1>
         <CheckOutStepsMolecule activeStep={activeStep} />
       </GridAtom>
       <ActionButtonsMolecule
