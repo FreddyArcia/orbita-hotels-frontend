@@ -35,7 +35,7 @@ const CheckOutSideBarMolecule = () => {
                     <IconTextAtom 
                         icon={calendarIconV2} 
                         label="09/09/2023 - 13/09/2023  (4 Noites)"/>
-                    <RoomDistributionAndPensionAtom />
+                    <RoomDistributionAndPensionAtom showResume={true}/>
                 </GridAtom>
                 <DividingLineAtom orientation="h"/>
                 <GridAtom gap={2}>

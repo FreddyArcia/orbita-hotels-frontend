@@ -20,7 +20,7 @@ const OpetarorCardResultMolecule = () => {
                 <img src={TestImag} alt="Test Img"/>
             </GridAtom>
             <GridAtom lg={6} md={5} sm={7} gap={2} nameClass="dataContainer">
-                <HotelOperatorAndStarsAtom useTag={true} tagLabel="Noem do Operador" starsCuantity={8}/>
+                <HotelOperatorAndStarsAtom useTag={true} tagLabel="Nome do Operador" starsCuantity={8}/>
                 <RoomDistributionAndPensionAtom />
             </GridAtom>
             <GridAtom lg={2.8} md={3.7} sm={4} xs={12} gap={10} nameClass="priceAndActionContainer">

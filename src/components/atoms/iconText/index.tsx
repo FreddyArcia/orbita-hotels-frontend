@@ -1,27 +1,43 @@
-import GridAtom from "../grid"
+import { SvgIconTypeMap } from "@mui/material";
+import GridAtom from "../grid";
+import { OverridableComponent } from "@mui/material/OverridableComponent";
+import { createElement } from "react";
+import './style.css'
 
 type InconTextAtomType = {
-    icon: string,
-    label?: string,
-    bold?:boolean
-}
+  icon: OverridableComponent<SvgIconTypeMap<{}, "svg">> | string;
+  label?: string;
+  bold?: boolean;
+};
 
-const IconTextAtom = ({icon, label, bold}:InconTextAtomType) => {
-    return (
-        <GridAtom 
-            direction="row" 
-            alignItems="flex-start" 
-            style={{flexFlow: 'row', width: '100%'}} 
-            justifyContent="flex-start" 
-            gap={1}>
-            <GridAtom style={{width: 18, flex: '18px', height: 18}} alignItems="center" justifyContent="center">
-                <img src={icon} alt="Coffee Cup Icon" />
-            </GridAtom>
-            <GridAtom style={{fontWeight: bold && 700, position: 'relative', top: 3}}>
-                {label}
-            </GridAtom>
-        </GridAtom>
-    )
-}
+const IconTextAtom = ({ icon, label, bold }: InconTextAtomType) => {
+  const isIconComponent = typeof icon === "string";
 
-export default IconTextAtom
+  return (
+    <GridAtom
+      direction="row"
+      alignItems="flex-start"
+      justifyContent="flex-start"
+      nameClass="iconTextAtom"
+    >
+      <GridAtom
+        alignItems="center"
+        justifyContent="center"
+        nameClass="icon"
+      >
+        {isIconComponent ? (
+            <img src={icon} alt={label} />
+        ) : (
+            createElement(icon)
+        )}
+      </GridAtom>
+      <GridAtom
+        nameClass={`text ${bold && 'bold'}`}
+      >
+        {label}
+      </GridAtom>
+    </GridAtom>
+  );
+};
+
+export default IconTextAtom;
