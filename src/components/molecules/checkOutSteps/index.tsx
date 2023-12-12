@@ -34,9 +34,15 @@ const defaultDataForm = {
   email: "",
   phone: "",
   zipCode: "",
-  guestInfo: {
+  financeInfo: {
     name: "",
+    lastName: "",
+    country: "",
+    city: "",
+    address: "",
+    zipCode: "",
   },
+  guestsInfo: {},
 };
 
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
