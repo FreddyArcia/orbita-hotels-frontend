@@ -1,8 +1,17 @@
 .checkOutSideBarMolecule {
-    gap: 40;
+  gap: 40;
 }
 .imgSideBarMolecule {
-    border-radius: 8px;
-    width: 100%;
-    max-width: 75px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 75px;
+}
+.cancelamentoDate {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  color: #397189;
+  margin-left: 26px;
+  margin-top: -8px;
 }

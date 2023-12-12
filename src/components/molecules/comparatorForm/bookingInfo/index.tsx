@@ -18,14 +18,14 @@ const BookingInfoMolecule = ({
         onChangeCallback(data)
     }
     return (
-        <GridAtom>
-            <GridAtom xs={12} p={1} >
+        <GridAtom gap={3}>
+            <GridAtom xs={12}>
                 <TitleAtom type="h2">
                     Informações de Reserva
                 </TitleAtom>
             </GridAtom>
             <GridAtom direction="row">
-                <GridAtom lg={12} p={1}>
+                <GridAtom lg={12}>
                     <LabelAtom important={true}>
                         Tipo de Reserva
                     </LabelAtom>

@@ -40,8 +40,8 @@ const DateInputsAtom: FC<DateInputsProps> = ({
     };
     
     return (
-        <>
-            <GridAtom lg={6} md={6} sm={6} xs={6} p={1} style={{position: 'relative'}}>
+        <GridAtom direction="row" lg={2.5} md={4} sm={6} xs={12} gap={2}>
+            <GridAtom style={{flex: 'calc(50% - 8px)', width: 'calc(50% - 8px)'}}>
                 <LabelAtom htmlFor="ckeck_out_input" important={true}>Ckeck-in</LabelAtom>
                 <DatePicker
                     value={checkInDate}
@@ -51,7 +51,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
                 />
                 <img src={calendarIcon} className="icon" alt="calendar icon" />
             </GridAtom>
-            <GridAtom lg={6} md={6} sm={6} xs={6} p={1}>
+            <GridAtom style={{flex: 'calc(50% - 8px)', width: 'calc(50% - 8px)'}}>
                 <LabelAtom htmlFor="ckeck_out_input" important={true}>Ckeck-out</LabelAtom>
                 <DatePicker
                     value={checkOutDate}
@@ -61,7 +61,7 @@ const DateInputsAtom: FC<DateInputsProps> = ({
                 />
                 <img src={calendarIcon} className="icon" alt="calendar icon" />
             </GridAtom>
-        </>
+        </GridAtom>
     );
 };
 

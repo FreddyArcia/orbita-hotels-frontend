@@ -61,8 +61,8 @@ const ComparatorFormOrganism: React.FC = () => {
 
     return (
         <ContainerAtom>
-            <GridAtom p={2} gap={5}>
-                <GridAtom p={1}>
+            <GridAtom p={2} gap={6}>
+                <GridAtom>
                     <TitleAtom type="h1">Comparador</TitleAtom>
                 </GridAtom>
                 <MainContext.Provider value={obj}>

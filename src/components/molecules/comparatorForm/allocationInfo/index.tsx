@@ -18,13 +18,13 @@ const AllocationInfoModule = ({
       } = useAllocationInfo({onChangeCallback, cleanValue});
     
     return (
-        <GridAtom>
-            <GridAtom xs={12} p={1} style={{margin: '0 0 10px'}}>
+        <GridAtom gap={3}>
+            <GridAtom xs={12} style={{margin: '0 0 10px'}}>
                 <TitleAtom type="h2">
                     Informação do Hóspede
                 </TitleAtom>
             </GridAtom>
-            <GridAtom direction="row" p={1} gap={3}>
+            <GridAtom direction="row" gap={3}>
                 <AddSubtractControlAtom position={1} label="Quartos" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
                 <GridAtom direction="row" lg={12} gap={2}>
                     {roomsCard()}

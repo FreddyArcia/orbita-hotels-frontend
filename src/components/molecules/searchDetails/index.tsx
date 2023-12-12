@@ -5,7 +5,7 @@ import './style.css'
 
 const SearchDetailsMolecule = () => {
     return (
-        <GridAtom gap={2}>
+        <GridAtom gap={3}>
             <TitleAtom type="h2">
                 Detalhes da Pesquisa
             </TitleAtom>

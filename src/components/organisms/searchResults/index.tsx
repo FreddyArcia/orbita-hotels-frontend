@@ -8,7 +8,7 @@ import ContainerAtom from "../../atoms/container"
 const SearchResultsOrganisms = () => {
     return (
         <ContainerAtom>
-            <GridAtom gap={7} p={3}>
+            <GridAtom gap={7} p={2}>
                 <TitleAtom type="h1">
                     Resultados da Pesquisa
                 </TitleAtom>
