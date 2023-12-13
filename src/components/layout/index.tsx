@@ -16,7 +16,7 @@ export type LayoutType = {
 
 const Layout = ({children, layoutType, stepper}:LayoutType ) => {
     return (
-        <GridAtom direction="row">
+        <GridAtom direction="row" alignItems="stretch">
             <GridAtom nameClass={`${layoutType?.sideBar ? 'withSideBar' : ''}`}> 
                 <NavBar stepper={stepper} layoutType={layoutType?.type} tabs={[
                         // { label: 'Resultados Globais', path: '/' },

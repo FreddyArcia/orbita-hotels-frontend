@@ -35,10 +35,7 @@ const RouteLists = () => {
     })
 
     useEffect(() => {
-        switch (location.pathname) {
-            case '/check_out':
-                break;
-            default:
+        if (location.pathname != '/check_out') {
                 setLayoutType({ type: 1, sideBar: undefined });
         }
     }, [location.pathname]);

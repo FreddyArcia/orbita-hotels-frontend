@@ -34,7 +34,7 @@ const CheckOutSideBarMolecule = () => {
             label="09/09/2023 - 13/09/2023  (4 Noites)"
           />
           <span className="cancelamentoDate">Cancelamento até 05/01/2023</span>
-          <RoomDistributionAndPensionAtom showResume={true} />
+          <RoomDistributionAndPensionAtom nameClass='noDestributionHVLess' showResume={true} />
         </GridAtom>
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>

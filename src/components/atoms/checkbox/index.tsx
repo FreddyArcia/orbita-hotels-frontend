@@ -1,22 +1,43 @@
-import { Checkbox, FormControlLabel } from "@mui/material"
-import { CSSProperties } from "react"
+import { Checkbox, FormControlLabel } from "@mui/material";
+import { CSSProperties, useEffect, useState } from "react";
+import "./style.css";
 
 type CheckBoxAtomType = {
-    label: string,
-    defaultChecked?: boolean,
-    className?: any,
-    style?: CSSProperties,
-}
+  label: string;
+  checked?: boolean;
+  className?: any;
+  style?: CSSProperties;
+  onChangeCallback: (value: boolean) => void | undefined;
+};
 
 const CheckBoxAtom = ({
-    label,
-    defaultChecked,
-    className,
-    style,
-}:CheckBoxAtomType) => {
-    return (
-        <FormControlLabel style={style} className={className} control={<Checkbox defaultChecked={defaultChecked} />} label={label} />
-    )
-}
+  label,
+  checked,
+  className,
+  style,
+  onChangeCallback,
+}: CheckBoxAtomType) => {
+  const [isChecked, setIsChecked] = useState(checked);
 
-export default CheckBoxAtom
+  useEffect(()=>{
+    onChangeCallback(isChecked ?? false)
+  }, [isChecked])
+
+  return (
+    <FormControlLabel
+      style={style}
+      className={`checkBoxAtom ${className}`}
+      control={
+        <Checkbox
+          onChange={(e) => {
+            setIsChecked(e.target.checked);
+          }}
+          checked={isChecked ?? false}
+        />
+      }
+      label={label}
+    />
+  );
+};
+
+export default CheckBoxAtom;

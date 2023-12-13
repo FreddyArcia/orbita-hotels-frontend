@@ -13,9 +13,23 @@ export type DataFormType = {
   email?: string;
   phone?: string;
   zipCode?: string;
-  guestInfo?: {
+  haveFinanceInfo?: boolean;
+  financeInfo?: {
     name?: string;
+    lastName?: string;
+    country?: string;
+    city?: string;
+    address?: string;
+    zipCode?: string;
   };
+  guestsInfo?: Array<{
+    name?: string;
+    lastName?: string;
+    birthDate?: string;
+    email?: string;
+    phone?: string;
+    zipCode?: string;
+  }>;
 };
 type CheckOutStepsMoleculeType = {
   activeStep: number;
@@ -42,7 +56,16 @@ const defaultDataForm = {
     address: "",
     zipCode: "",
   },
-  guestsInfo: {},
+  guestsInfo: [
+    {
+      name: "",
+      lastName: "",
+      birthDate: "",
+      email: "",
+      phone: "",
+      zipCode: "",
+    },
+  ],
 };
 
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
