@@ -1,0 +1,11 @@
+.MuiContainer-root.containerAtom {
+    max-width: 1516px; 
+}
+.stepperActive + .containerAtom {
+    padding: 0px 75px 70px 136px;
+} 
+@media screen and (max-width: 1300px) {
+    .stepperActive + .containerAtom {
+        padding: 0px 24px;
+    }
+}

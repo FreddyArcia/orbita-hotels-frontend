@@ -1,31 +1,35 @@
 .customTextField {
-    border-radius: 0;
-    width: 100%;
+  border-radius: 0;
+  width: 100%;
 }
 
 .customTextField .MuiInputBase-root {
-    height: 40px;
-    border-radius: 8px;
-    background: #ffffff;
-    box-sizing: border-box;
-    border: 1px solid #A3ABB0;
+  height: 40px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-sizing: border-box;
+  border: 1px solid #a3abb0;
 }
 
 .customTextField .MuiInputBase-root input {
-    border: none;
-    background: transparent;
-    color: var(--fieldColorText);
-    opacity: 1;
-    font-family: 'Roboto', sans-serif;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 24px;
-    height: 100%;
-    box-sizing: border-box;
-    border-radius: 8px;
-    padding: 0 16px;
+  border: none;
+  background: transparent;
+  color: var(--fieldColorText);
+  opacity: 1;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 0 16px;
 }
-.MuiOutlinedInput-notchedOutline{
-    border: none !important;
+.MuiOutlinedInput-notchedOutline {
+  border: none !important;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
 }
