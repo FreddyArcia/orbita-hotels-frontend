@@ -45,6 +45,14 @@
     color: var(--hoverBtnColor);
     text-decoration: underline;
     background: transparent;
+    font-weight: 400;
+}
+.generalBtn.linkStyle svg {
+    transform: translateX(0px);
+    transition: .3s ease-in-out;
+}
+.generalBtn.linkStyle:hover svg {
+    transform: translateX(-6px);
 }
 .generalBtn.linkStyle * {
     color: var(--hoverBtnColor);

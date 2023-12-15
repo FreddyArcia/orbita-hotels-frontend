@@ -1,9 +1,9 @@
 import { createContext, useMemo, useState } from "react";
 import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
 import PersonalInfoMolecule from "./step1_PersonalInfo";
 import PaymentInfoMolecule from "./step2_ PaymentInfo";
 import ConfirmationMolecule from "./step3_Confirmation";
+import FinalStep from "./step4_Final";
 
 export type DataFormType = {
   name?: string;
@@ -90,7 +90,7 @@ const CheckOutStepsMolecule = ({ activeStep }: CheckOutStepsMoleculeType) => {
     } else if (activeStep == 2) {
       return <ConfirmationMolecule />;
     } else {
-      return <TitleAtom type="h2">Thank you for purchasing</TitleAtom>;
+      return <FinalStep/>;
     }
   };
 

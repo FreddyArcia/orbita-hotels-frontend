@@ -1,7 +1,7 @@
 import ButtonAtom from "../../../atoms/button";
 import GridAtom from "../../../atoms/grid";
 import { StepperAtomType } from "../../../atoms/stepper";
-import ArrowBackIosNewRoundedIcon from '@mui/icons-material/ArrowBackIosNewRounded';
+import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;
@@ -65,7 +65,11 @@ const ActionButtonsMolecule = ({
         variant="outlined"
         disabled={activeStep === 0}
         onClick={handleBack}
-        startIcon={<ArrowBackIosNewRoundedIcon />}
+        startIcon={
+          <ArrowBackIosNewRoundedIcon
+            style={{ width: 12, top: -1, position: "relative" }}
+          />
+        }
         className="linkStyle"
       >
         Voltar para trás
@@ -78,10 +82,8 @@ const ActionButtonsMolecule = ({
             {completedSteps() === totalSteps() - 1 ? "Finalizar" : "Continuar"}
           </ButtonAtom>
         ))}
-      {allStepsCompleted() ? (
+      {allStepsCompleted() && (
         <ButtonAtom onClick={handleReset}>Reset</ButtonAtom>
-      ) : (
-        ""
       )}
     </GridAtom>
   );
