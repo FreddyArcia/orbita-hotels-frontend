@@ -19,7 +19,7 @@ const PersonalInfoMolecule = () => {
   return (
     <GridAtom gap={3}>
       <GridAtom>
-        <TitleAtom type="h2">Informações pessoais</TitleAtom>
+        <TitleAtom type="h1">Informações Pessoais</TitleAtom>
       </GridAtom>
       <GridAtom direction="row" xs={12}>
         <Box

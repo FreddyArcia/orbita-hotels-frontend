@@ -39,3 +39,13 @@
     flex: 21px;
     height: 100%;
 }
+.generalBtn.linkStyle,
+.generalBtn.linkStyle:hover {
+    border: 0px;
+    color: var(--hoverBtnColor);
+    text-decoration: underline;
+    background: transparent;
+}
+.generalBtn.linkStyle * {
+    color: var(--hoverBtnColor);
+}
