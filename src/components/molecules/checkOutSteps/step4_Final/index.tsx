@@ -14,7 +14,7 @@ const FinalStep = () => {
     !isDialogOpen &&
       setTimeout(() => {
         setIsDialogOpen(true);
-      }, 9000);
+      }, 3000);
   }, [isDialogOpen]);
 
   return (

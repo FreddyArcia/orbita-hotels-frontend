@@ -43,6 +43,7 @@ const ActionButtonsMolecule = ({
         : activeStep + 1;
     setActiveStep(newActiveStep ?? 0);
   };
+  
   const handleBack = () => {
     setActiveStep((prevActiveStep: number) => prevActiveStep - 1);
   };

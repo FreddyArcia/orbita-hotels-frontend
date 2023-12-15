@@ -8,28 +8,38 @@ import {
 import TitleAtom from "../title";
 import ButtonAtom from "../button";
 import "./style.css";
+import { navigateTo } from "../../../utils";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
   setIsDialogOpen: any;
 };
-const DialogAtom = ({ isDialogOpen, setIsDialogOpen }: DialogAtomType) => {
+
+const DialogAtom = ({
+  isDialogOpen,
+  setIsDialogOpen,
+}: DialogAtomType) => {
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
   };
-
+  const handleGoBack = () => {
+    handleCloseDialog()
+    navigateTo("/");
+  };
+  const handleGoToResult = () => {
+    handleCloseDialog()
+    navigateTo("booking/result");
+  }
   return (
     <Dialog
       open={isDialogOpen}
-    //   onClose={handleCloseDialog}
+      //   onClose={handleCloseDialog}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
       className="dialogAtom"
     >
       <DialogTitle id="alert-dialog-title">
-        <TitleAtom type="h1">
-          Atenção!
-        </TitleAtom>
+        <TitleAtom type="h1">Atenção!</TitleAtom>
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
@@ -45,12 +55,12 @@ const DialogAtom = ({ isDialogOpen, setIsDialogOpen }: DialogAtomType) => {
       <DialogActions>
         <ButtonAtom
           variant="outlined"
-          onClick={handleCloseDialog}
+          onClick={handleGoBack}
           className="linkStyle"
         >
           Voltar para Resultados
         </ButtonAtom>
-        <ButtonAtom onClick={handleCloseDialog}>Finalizar Reserva</ButtonAtom>
+        <ButtonAtom onClick={handleGoToResult}>Finalizar Reserva</ButtonAtom>
       </DialogActions>
     </Dialog>
   );
