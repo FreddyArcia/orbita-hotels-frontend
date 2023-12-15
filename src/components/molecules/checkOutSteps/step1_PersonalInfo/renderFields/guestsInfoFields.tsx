@@ -5,7 +5,7 @@ import LabelAtom from "../../../../atoms/label";
 import TitleAtom from "../../../../atoms/title";
 
 
-export const GuestsInfoFilds = ({
+export const GuestsInfoFields = ({
     formData,
     upDateFormData,
   }: ComparatorFormContextType) => {

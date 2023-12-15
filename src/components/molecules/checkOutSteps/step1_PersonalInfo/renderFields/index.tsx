@@ -1,4 +1,3 @@
-
-export * from './personalInfo';
-export * from './financeInfoFilds';
-export * from './guestsInfoFilds';
+export * from './personalInfoFields';
+export * from './financeInfoFields';
+export * from './guestsInfoFields';

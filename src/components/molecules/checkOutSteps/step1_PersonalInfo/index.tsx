@@ -4,8 +4,8 @@ import TitleAtom from "../../../atoms/title";
 import { MainContext } from "..";
 import AccordionAtom from "../../../atoms/accordion";
 import {
-  FinanceInfoFilds,
-  GuestsInfoFilds,
+  FinanceInfoFields,
+  GuestsInfoFields,
   PersonalInfoFields,
 } from "./renderFields";
 import CheckBoxAtom from "../../../atoms/checkbox";
@@ -56,7 +56,7 @@ const PersonalInfoMolecule = () => {
             />
 
             {propsContext?.formData?.haveFinanceInfo && (
-              <FinanceInfoFilds
+              <FinanceInfoFields
                 formData={propsContext?.formData}
                 upDateFormData={propsContext?.upDateFormData}
               />
@@ -75,7 +75,7 @@ const PersonalInfoMolecule = () => {
                     </TitleAtom>
                   ),
                   content: (
-                    <GuestsInfoFilds
+                    <GuestsInfoFields
                       formData={propsContext?.formData}
                       upDateFormData={propsContext?.upDateFormData!}
                     />

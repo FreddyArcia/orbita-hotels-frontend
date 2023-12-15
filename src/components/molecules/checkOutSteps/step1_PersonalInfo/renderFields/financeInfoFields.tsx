@@ -4,7 +4,7 @@ import InputText from "../../../../atoms/inputText";
 import LabelAtom from "../../../../atoms/label";
 
 
-export const FinanceInfoFilds = ({
+export const FinanceInfoFields = ({
     formData,
     upDateFormData,
   }: ComparatorFormContextType) => {
