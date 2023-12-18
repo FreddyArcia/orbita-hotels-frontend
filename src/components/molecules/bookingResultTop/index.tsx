@@ -13,7 +13,7 @@ const ResultTopMolecule = () => {
         style={{ flex: "none" }}
         gap={2}
       >
-        <TitleAtom type="h1" style={{ fontSize: 32 }}>
+        <TitleAtom type="h1" style={{ fontSize: 32, textAlign: 'center' }}>
           Reserva efetuada com sucesso!
         </TitleAtom>
         <ButtonAtom

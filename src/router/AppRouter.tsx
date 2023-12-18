@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import { BookingResult, CheckOut, ComparatorResultPage, Home } from "../pages";
 import { Comparador } from "../pages/comparador";
 import { GridExample } from "../pages/GridExample";
 import { getData } from "../pages/GridExample/data";
-import { ColDef } from "ag-grid-community";
 import { BookingPage } from "../pages/Booking/BookingPage";
 import { useAtom } from "jotai";
 import { placeholderAtom } from "../store/distribution";
@@ -14,14 +13,14 @@ const RouteLists = () => {
   const [, setPlaceholderAtom] = useAtom(placeholderAtom);
   const location = useLocation();
 
-  const [columnDefs] = useState<ColDef[]>([
+  const columnDefs = useMemo(() => [
     { field: "name" },
     { field: "continent" },
     { field: "language" },
     { field: "code" },
     { field: "population" },
     { field: "summary" },
-  ]);
+  ], []);
   const [layoutType, setLayoutType] = useState({
     type: 1, // 1 is a general layaout, 2 in onli for ChechOut
     sideBar: undefined,
@@ -79,5 +78,3 @@ export const AppRouter: React.FC = () => {
     </HashRouter>
   );
 };
-
-// export default AppRouter;
