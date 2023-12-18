@@ -1,9 +1,9 @@
 import GridAtom from "../../atoms/grid"
 import TitleAtom from "../../atoms/title"
-import SearchDetailsMolecule from "../../molecules/searchDetails"
 import DividingLineAtom from "../../atoms/dividingLine"
 import OperatorRecommendsMolecule from "../../molecules/operatorRecommends"
 import ContainerAtom from "../../atoms/container"
+import SearchRecapMolecule from "../../molecules/searchRecap"
 
 const SearchResultsOrganisms = () => {
     return (
@@ -12,7 +12,7 @@ const SearchResultsOrganisms = () => {
                 <TitleAtom type="h1">
                     Resultados da Pesquisa
                 </TitleAtom>
-                <SearchDetailsMolecule />
+                <SearchRecapMolecule />
                 <DividingLineAtom orientation="h"/> 
                 <OperatorRecommendsMolecule />  
             </GridAtom>

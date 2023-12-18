@@ -53,7 +53,7 @@ const OpetarorCardResultMolecule = () => {
                         style={{
                             padding: "4px 32px 4px 16px"
                         }}
-                        onClick={()=>{navigateTo('/check_out')}} endIcon={<ArrowForwardIosRoundedIcon style={{color: '#ffffff', width: '15px'}}/>}>Ver quarto</ButtonAtom>
+                        onClick={()=>{navigateTo('/result/detail')}} endIcon={<ArrowForwardIosRoundedIcon style={{color: '#ffffff', width: '15px'}}/>}>Ver quarto</ButtonAtom>
                 </GridAtom>
             </GridAtom>
         </GridAtom>

@@ -1,6 +1,6 @@
 import CheckoutOrganism, { CheckoutOrganismType } from "../../components/organisms/checkOut"
 
-export const CheckOut = ({
+export const CheckOutPage = ({
     setLayoutType, 
     setStepper,
     stepper

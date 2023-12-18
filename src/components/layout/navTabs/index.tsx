@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import windmillLogo from "../../../assets/Orbita-logo.png";
 import GridAtom from "../../atoms/grid";
 import StepperAtom, { StepperAtomType } from "../../atoms/stepper";
-import './style.css'
+import "./style.css";
 
 const TabContainer = styled.div`
   display: flex;
@@ -111,18 +111,20 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
       direction="row"
       justifyContent="space-between"
       p={5}
-      nameClass={`navBarMolecule ${layoutType===2 ? "sibarActive stepperActive" : ""}`}
+      nameClass={`navBarMolecule ${
+        layoutType === 2 ? "sibarActive stepperActive" : ""
+      }`}
     >
-      <img
-        src={windmillLogo}
-        width={248}
-        height={28}
-        className="logo windmill"
-        alt="Windmill logo"
-      />
-      {
-        navBarType()
-      }
+      <button onClick={()=>{navigateTo('/')}}>
+        <img
+          src={windmillLogo}
+          width={248}
+          height={28}
+          className="logo windmill"
+          alt="Windmill logo"
+        />
+      </button>
+      {navBarType()}
     </GridAtom>
   );
 };

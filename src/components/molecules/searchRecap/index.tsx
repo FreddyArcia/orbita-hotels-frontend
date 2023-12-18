@@ -3,7 +3,7 @@ import GridAtom from "../../atoms/grid"
 import TitleAtom from "../../atoms/title"
 import './style.css'
 
-const SearchDetailsMolecule = () => {
+const SearchRecapMolecule = () => {
     return (
         <GridAtom gap={3}>
             <TitleAtom type="h2">
@@ -63,4 +63,4 @@ const SearchDetailsMolecule = () => {
     )
 }
 
-export default SearchDetailsMolecule
+export default SearchRecapMolecule

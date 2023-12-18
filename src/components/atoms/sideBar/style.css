@@ -11,6 +11,13 @@
 }
 @media screen and (max-width: 1300px) {
     .MuiGrid-root.sideBarAtom{
-        padding: 91px calc(48px * 0) 91px 48px;
+        padding: 91px 32px;
+    }
+}
+@media screen and (max-width: 1024px) {
+    .MuiGrid-root.sideBarAtom{
+        display: none;
+        width: 0px !important;
+        overflow: hidden;
     }
 }

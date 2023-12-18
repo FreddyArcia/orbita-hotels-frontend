@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { BookingResult, CheckOut, ComparatorResultPage, Home } from "../pages";
+import { BookingResultPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
 import { Comparador } from "../pages/comparador";
 import { GridExample } from "../pages/GridExample";
 import { getData } from "../pages/GridExample/data";
@@ -41,10 +41,11 @@ const RouteLists = () => {
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="result" element={<ComparatorResultPage />} />
+        <Route path="result/detail" element={<ComparatorDetailPage />} />
         <Route
           path="check_out"
           element={
-            <CheckOut
+            <CheckOutPage
               setStepper={setStepper}
               setLayoutType={setLayoutType}
               stepper={stepper}
@@ -52,7 +53,7 @@ const RouteLists = () => {
           }
         />
         <Route path="booking/:rate_key" element={<BookingPage />} />
-        <Route path="booking/result" element={<BookingResult />} />
+        <Route path="booking/result" element={<BookingResultPage />} />
         <Route
           path="grid"
           element={
