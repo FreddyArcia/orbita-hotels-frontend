@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { BookingResultPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
+import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
 import { Comparador } from "../pages/comparador";
 import { GridExample } from "../pages/GridExample";
 import { getData } from "../pages/GridExample/data";
@@ -53,6 +53,7 @@ const RouteLists = () => {
           }
         />
         <Route path="booking/:rate_key" element={<BookingPage />} />
+        <Route path="bookings" element={<BookingsPage />} />
         <Route path="booking/result" element={<BookingResultPage />} />
         <Route
           path="grid"

@@ -1,0 +1,16 @@
+.ag-full-width-container > div.ag-row-selected::before {
+    content: none !important;
+    z-index: -1;
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+.full-width-summary {
+  display: flex;
+  padding: 24px 48px;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #F6F6F6;
+}
