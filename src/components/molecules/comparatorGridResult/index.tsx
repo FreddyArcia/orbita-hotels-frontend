@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AgGridReact } from "ag-grid-react";
 
@@ -15,28 +15,63 @@ import { navigateTo } from "../../../utils";
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import { apiQueryResearch } from "../../../api/apiQuery";
 
 const ComparatorGridResultMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
 
-  // function repeatFunction(fn, interval) {
-  //   if (typeof fn !== 'function') {
-  //     throw new Error('First argument must be a function');
-  //   }
-  //   if (typeof interval !== 'number' || interval <= 0) {
-  //     throw new Error('Second argument must be a positive number');
-  //   }
-  
-  //   const intervalInMilliseconds = interval * 1000;
-  
-  //   // Setting up an interval to call the function repeatedly
-  //   const intervalId = setInterval(fn, intervalInMilliseconds);
-  
-  //   // Returning the interval ID so that it can be cleared later if needed
-  //   return intervalId;
-  // }
+  function repeatFunction(fn: any, interval: number, onChange: any) {
+    let lastResult: any;
+    const intervalInMilliseconds = interval * 1000;
 
+    const executeFunction = () => {
+      const result = fn();
 
+      // Si la promesa se resuelve o rechaza
+      Promise.resolve(result)
+        .then((newResult) => {
+          if (lastResult !== undefined && newResult !== lastResult) {
+            onChange(newResult);
+          } else {
+            lastResult = newResult;
+            setTimeout(executeFunction, intervalInMilliseconds);
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+          setTimeout(executeFunction, intervalInMilliseconds);
+        });
+    };
+
+    executeFunction();
+  }
+
+  useEffect(() => {
+    let isStopped = false;
+
+    const onChange = (newResult: any) => {
+      console.log("[apiQueryResearch] Response changed", newResult);
+      isStopped = true;
+    };
+
+    repeatFunction(
+      () =>
+        apiQueryResearch()
+          .then((result) => {
+            console.log("[apiQueryResearch]", result);
+            return result;
+          })
+          .catch((error) => {
+            console.error(error);
+            return error;
+          }),
+      2,
+      onChange
+    );
+    if(isStopped) {
+      return () => {};
+    }
+  }, []);
 
   const containerStyle = useMemo(
     () => ({

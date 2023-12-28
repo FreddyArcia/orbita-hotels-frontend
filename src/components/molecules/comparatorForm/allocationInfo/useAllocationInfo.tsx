@@ -16,7 +16,7 @@ const AllocationInfoModule = ({
                 guestlist: [{
                     guestid: 1, 
                     type: 'adult', 
-                    age: 0
+                    age: 30
                 }],
                 childCount: 0
             }]
@@ -164,7 +164,7 @@ const AllocationInfoModule = ({
                     guestlist: [{
                         guestid: 1, 
                         type: 'adult', 
-                        age: 0
+                        age: 30
                     }],
                     childCount: 0
                 }]

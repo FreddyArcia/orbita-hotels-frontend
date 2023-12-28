@@ -1,3 +1,9 @@
+.customTextField .MuiInputBase-root input:-internal-autofill-selected {
+  appearance: menulist-button;
+  background-image: none !important;
+  background-color: transparent !important;
+  color: var(--fieldColorText) !important;
+}
 .customTextField {
   border-radius: 0;
   width: 100%;
@@ -8,11 +14,17 @@
   border-radius: 8px;
   background: #ffffff;
   box-sizing: border-box;
-  border: 1px solid #a3abb0;
-}
-
-.customTextField .MuiInputBase-root input {
   border: none;
+}
+input:focus, input:focus-visible {
+  box-shadow: none;
+  outline-offset: initial;
+  outline: none;
+}
+.customTextField .MuiInputBase-root input,
+.customTextField .MuiInputBase-root input:focus,
+.customTextField .MuiInputBase-root input:focus-visible {
+  border: 1px solid #a3abb0;
   background: transparent;
   color: var(--fieldColorText);
   opacity: 1;
@@ -25,6 +37,9 @@
   box-sizing: border-box;
   border-radius: 8px;
   padding: 0 16px;
+  box-shadow: none;
+  outline-offset: initial;
+  outline: none;
 }
 .MuiOutlinedInput-notchedOutline {
   border: none !important;

@@ -2,9 +2,9 @@ import ComparatorFormMolecule from "../../molecules/comparatorForm";
 import TitleAtom from "../../atoms/title";
 import GridAtom from "../../atoms/grid";
 import { createContext, useEffect, useMemo, useState } from "react";
-import { executeWorkspaceScript, username } from "../../../utils";
 import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
 import ContainerAtom from "../../atoms/container";
+import { apiQueryComparator } from "../../../api/apiQuery";
 
 export type ComparatorFormData = {
   level?: string;
@@ -18,7 +18,7 @@ export type ComparatorFormData = {
   distribution?: Array<any>;
 };
 
-type ComparatorFormContextType = {
+export type ComparatorFormContextType = {
   formData: ComparatorFormData | undefined;
   upDateFormData: (newFormData: ComparatorFormData) => void;
 };
@@ -26,40 +26,6 @@ type ComparatorFormContextType = {
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
   undefined
 );
-
-const apiQuery = async (data: ComparatorFormData) => {
-  const {
-    hotel,
-    region,
-    country,
-    pensionType,
-    checkInDate,
-    checkOutDate,
-    distribution,
-    roomType,
-    level,
-  } = data;
-
-  const response_result = await executeWorkspaceScript(
-    "f/orbita/orbita_backendsearch",
-    {
-      hotel: hotel,
-      region: region,
-      country: country,
-      check_in: checkInDate,
-      check_out: checkOutDate,
-      room_type: roomType,
-      pension_type: pensionType,
-      distribution: distribution,
-      booking_type: level,
-      user_id: username,
-    }
-  );
-
-  console.info("[response_result]", response_result);
-
-  return response_result;
-};
 
 const ComparatorFormOrganism: React.FC = () => {
   const [formData, setFormData] = useState<ComparatorFormData | undefined>(
@@ -72,7 +38,7 @@ const ComparatorFormOrganism: React.FC = () => {
   useEffect(() => {
     if (formData) {
       console.log("[Inicio de solicitud] ->", formData);
-      apiQuery(formData)
+      apiQueryComparator(formData)
         .then((response) => {
           console.log(
             "[executeWorkspaceScript apiQuery response] ->",
