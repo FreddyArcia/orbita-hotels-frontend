@@ -1,8 +1,9 @@
 .customTextField .MuiInputBase-root input:-internal-autofill-selected {
-  appearance: menulist-button;
-  background-image: none !important;
-  background-color: transparent !important;
-  color: var(--fieldColorText) !important;
+  appearance: none;
+  background-image: none;
+  background-color: #ffffff;
+  color: var(--fieldColorText);
+  color-scheme: none;
 }
 .customTextField {
   border-radius: 0;

@@ -37,10 +37,9 @@ export const apiQueryResearch = async () => {
     const response_result = await executeWorkspaceScript(
       "f/orbita/getSearchesInTimeInterval",
       {
-        database: 'orbitaDB',
+        database: '$res:u/automacao/OrbitaDB',
         user_id: username,
       }
     );
-
     return response_result;
   };
