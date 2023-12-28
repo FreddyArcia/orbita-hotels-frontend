@@ -19,6 +19,25 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 const ComparatorGridResultMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
 
+  // function repeatFunction(fn, interval) {
+  //   if (typeof fn !== 'function') {
+  //     throw new Error('First argument must be a function');
+  //   }
+  //   if (typeof interval !== 'number' || interval <= 0) {
+  //     throw new Error('Second argument must be a positive number');
+  //   }
+  
+  //   const intervalInMilliseconds = interval * 1000;
+  
+  //   // Setting up an interval to call the function repeatedly
+  //   const intervalId = setInterval(fn, intervalInMilliseconds);
+  
+  //   // Returning the interval ID so that it can be cleared later if needed
+  //   return intervalId;
+  // }
+
+
+
   const containerStyle = useMemo(
     () => ({
       width: "100%",

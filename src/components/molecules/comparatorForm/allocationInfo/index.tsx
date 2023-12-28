@@ -25,7 +25,7 @@ const AllocationInfoModule = ({
                 </TitleAtom>
             </GridAtom>
             <GridAtom direction="row" gap={3}>
-                <AddSubtractControlAtom position={1} label="Quartos" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
+                <AddSubtractControlAtom position={1} label="Quartos" value="rooms" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
                 <GridAtom direction="row" lg={12} gap={2}>
                     {roomsCard()}
                 </GridAtom>

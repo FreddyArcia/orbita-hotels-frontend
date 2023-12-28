@@ -13,12 +13,14 @@ type AddSubtractControlAtomType = {
     defaultStart?: number,
     setFunction: any,
     label: string,
+    value: string,
     
 }
 const AddSubtractControlAtom = ({
     defaultStart,
     setFunction,
     label,
+    value,
     max,
     min,
     position
@@ -32,13 +34,13 @@ const AddSubtractControlAtom = ({
     const handleCallback = (n: number) => {
 
         if (n === 1 && quantity < (max ?? 100)) {
-            console.log(quantity)
+            //console.log(quantity)
             setQuantity(quantity += 1)
-            setFunction({position:position, quantity: quantity, label: label, isAdding: true});
+            setFunction({position:position, quantity: quantity, label: label, value: value, isAdding: true});
         } else if (n === 0 && quantity > (min ?? 0)) {
-            console.log(quantity)
+            //console.log(quantity)
             setQuantity(quantity -= 1)
-            setFunction({position:position, quantity: quantity, label: label, isAdding: false});
+            setFunction({position:position, quantity: quantity, label: label, value: value, isAdding: false});
         }
     }
 

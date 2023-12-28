@@ -15,7 +15,7 @@ const AllocationInfoModule = ({
                 room: 1,
                 guestlist: [{
                     guestid: 1, 
-                    type: 'Adultos', 
+                    type: 'adult', 
                     age: 0
                 }],
                 childCount: 0
@@ -41,7 +41,7 @@ const AllocationInfoModule = ({
                 while (newDistribution.length < quantity) {
                     newDistribution.push({
                         room: newDistribution.length + 1,
-                        guestlist: [{ guestid: 1, type: 'Adultos', age: 0 }],
+                        guestlist: [{ guestid: 1, type: 'adult', age: 30 }],
                         childCount: 0,
                     });
                 }
@@ -52,29 +52,29 @@ const AllocationInfoModule = ({
     }
 
     const handleAllocationPerRoom = (data:any) => {
-        const {label, quantity, position, isAdding} = data;
+        const {quantity, position, isAdding, value} = data;
     
         setGuestDistribution(prevAllocation => {
             let newGuestList = [...prevAllocation.distribution[position].guestlist];
             let newChildCount = prevAllocation.distribution[position].childCount;
             
-            if (label === 'Crianças') {
+            if (value === 'child') {
                 newChildCount = quantity;
             }
-                const currentCount = newGuestList.filter(guest => guest.type === label).length;
+                const currentCount = newGuestList.filter(guest => guest.type === value).length;
                 let remaining = quantity;
     
                 if (isAdding) {
                     for (let i = currentCount; i < quantity; i++) {
-                        newGuestList.push({ guestid: newGuestList.length + 1, type: label, age: 0 });
+                        newGuestList.push({ guestid: newGuestList.length + 1, type: value, age: 0 });
                     }
                 } else {
                     newGuestList = newGuestList.filter(guest => {
-                        if (guest.type === label && remaining > 0) {
+                        if (guest.type === value && remaining > 0) {
                             remaining--;
                             return true;
                         }
-                        return guest.type !== label;
+                        return guest.type !== value;
                     });
                 }
         
@@ -91,7 +91,7 @@ const AllocationInfoModule = ({
             let childCounter = 0;
     
             for (const guest of newGuestlist) {
-                if (guest.type === 'Crianças') {
+                if (guest.type === 'child') {
                     if (childCounter === childIndex) {
                         guest.age = parseInt(`${age}`);
                         break;
@@ -140,8 +140,8 @@ const AllocationInfoModule = ({
                             Quarto {i + 1}
                     </TitleAtom>
                     <GridAtom gap={3}>
-                        <AddSubtractControlAtom position={i} label="Adultos" setFunction={handleAllocationPerRoom} max={8} min={0} defaultStart={1} />
-                        <AddSubtractControlAtom position={i} label="Crianças" setFunction={handleAllocationPerRoom} max={3} min={0} defaultStart={0} />
+                        <AddSubtractControlAtom position={i} label="Adultos" value='adult' setFunction={handleAllocationPerRoom} max={8} min={0} defaultStart={1} />
+                        <AddSubtractControlAtom position={i} label="Crianças" value='child' setFunction={handleAllocationPerRoom} max={3} min={0} defaultStart={0} />
                         <GridAtom lg={12} direction="row" gap={1}>
                             {addChildsAge(i)}
                         </GridAtom>
@@ -163,7 +163,7 @@ const AllocationInfoModule = ({
                     room: 1,
                     guestlist: [{
                         guestid: 1, 
-                        type: 'Adultos', 
+                        type: 'adult', 
                         age: 0
                     }],
                     childCount: 0

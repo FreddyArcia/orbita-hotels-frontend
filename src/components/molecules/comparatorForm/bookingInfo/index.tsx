@@ -10,7 +10,7 @@ const BookingInfoMolecule = ({
     }:InputRadioAtomType ) => {
 
     const reservation_type_options = [
-        {option: 'Económico', value: 'economico'},
+        {option: 'Económico', value: 'economic'},
         {option: 'Premium', value: 'premium'},
     ]
 

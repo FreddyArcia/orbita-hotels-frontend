@@ -29,8 +29,9 @@ const SelectAtom = ({
     const [otionList, setOtionList] = useState('NA');
 
     const handleChange = (event: SelectChangeEvent) => {
+        console.log(event)
         setOtionList(event.target.value)
-        onChangeCallback ?? onChangeCallback(event.target.value)
+        onChangeCallback(event.target.value)
     };
 
     useEffect(()=>{

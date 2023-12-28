@@ -28,11 +28,11 @@ const HotelInfoMolecule = ({
   setCheckOutDate,
 }: HousingInfoMoleculeType) => {
   const pension_type_options = [
-    { option: "Pequeno-almoço", value: "DE" },
-    { option: "Meia pensão", value: "MP" },
-    { option: "Só alojamento", value: "SA" },
-    { option: "Pensão completa", value: "PC" },
-    { option: "Tudo incluído", value: "TI" },
+    { option: "Pequeno-almoço", value: "BB" },
+    { option: "Meia pensão", value: "HB" },
+    { option: "Só alojamento", value: "RO" },
+    { option: "Pensão completa", value: "FB" },
+    { option: "Tudo incluído", value: "AI" },
   ];
 
   return (
@@ -118,8 +118,8 @@ const HotelInfoMolecule = ({
             id="pension_type_select"
             placeholder="Nenhum"
             options={pension_type_options}
-            onChangeCallback={(data: string) =>
-              setFormData({ ...formData, pensionType: data })
+            onChangeCallback={(value: string) =>
+              setFormData({ ...formData, pensionType: value })
             }
           />
         </GridAtom>

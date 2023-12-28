@@ -1,8 +1,8 @@
 import ComparatorFormMolecule from "../../molecules/comparatorForm";
 import TitleAtom from "../../atoms/title";
 import GridAtom from "../../atoms/grid";
-import { createContext, useMemo, useState } from "react";
-import { executeWorkspaceScript } from "../../../utils";
+import { createContext, useEffect, useMemo, useState } from "react";
+import { executeWorkspaceScript, username } from "../../../utils";
 import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
 import ContainerAtom from "../../atoms/container";
 
@@ -36,20 +36,27 @@ const apiQuery = async (data: ComparatorFormData) => {
     checkInDate,
     checkOutDate,
     distribution,
+    roomType,
+    level,
   } = data;
 
   const response_result = await executeWorkspaceScript(
-    "f/hotelbeds/HotelBedsRequest",
+    "f/orbita/orbita_backendsearch",
     {
-      Search_Term: hotel,
+      hotel: hotel,
       region: region,
       country: country,
-      mealPlan: pensionType,
-      checkInDate: checkInDate,
-      checkOutDate: checkOutDate,
-      rooms: distribution,
+      check_in: checkInDate,
+      check_out: checkOutDate,
+      room_type: roomType,
+      pension_type: pensionType,
+      distribution: distribution,
+      booking_type: level,
+      user_id: username,
     }
   );
+
+  console.info("[response_result]", response_result);
 
   return response_result;
 };
@@ -60,16 +67,25 @@ const ComparatorFormOrganism: React.FC = () => {
   );
   const upDateFormData = (newFormData: ComparatorFormData) => {
     setFormData(newFormData);
-    apiQuery(formData!)
-      .then((response) => {
-        console.log("[executeWorkspaceScript apiQuery response] ->", response);
-      })
-      .catch((err) => {
-        console.error("ComparatorOrganism -> apiQuery", err);
-      });
-
-    console.log("[ComparatorOrganism] dataForm ->", newFormData);
   };
+
+  useEffect(() => {
+    if (formData) {
+      console.log("[Inicio de solicitud] ->", formData);
+      apiQuery(formData)
+        .then((response) => {
+          console.log(
+            "[executeWorkspaceScript apiQuery response] ->",
+            response
+          );
+        })
+        .catch((err) => {
+          console.error("ComparatorOrganism -> apiQuery", err);
+        });
+    } else {
+      console.log("[formData es indefinido] ->", formData);
+    }
+  }, [formData]);
 
   const obj = useMemo(() => ({ formData, upDateFormData }), []);
 

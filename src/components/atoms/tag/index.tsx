@@ -1,4 +1,4 @@
-import './stele.css'
+import './style.css'
 
 type TagAtomType = {
     children: React.ReactNode;

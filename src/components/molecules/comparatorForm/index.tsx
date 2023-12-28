@@ -19,8 +19,8 @@ const ComparatorFormMolecule = () => {
         hotel: '',
         country: '',
         region: '',
-        pensionType: 'NA',  
-        level: 'economico',
+        pensionType: '',  
+        level: 'economic',
         distribution: [{
             room: 1,
             guestlist: [{
