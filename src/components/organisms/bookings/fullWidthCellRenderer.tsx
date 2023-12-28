@@ -1,13 +1,15 @@
-// import React from 'react';
 import styled from "styled-components";
 import { ICellRendererParams } from "ag-grid-community";
 import CreateRoundedIcon from "@mui/icons-material/CreateRounded";
 import "./style.css";
 import TitleAtom from "../../atoms/title";
+import GridAtom from "../../atoms/grid";
+import RoomDistributionAndPensionAtom from "../../atoms/roomDistributionAndPension";
 
 // Styled-components definitions
 const FullWidthPanel = styled.div`
-  height: var(--ag-line-height);
+  --ag-line-height: 60px;
+  height: 100%;
   width: 100%;
 `;
 
@@ -16,7 +18,7 @@ const FlexContainer = styled.div`
   justify-content: space-between;
   flex-direction: row;
   align-items: center;
-  height: 100%;
+  height: var(--ag-line-height);
   width: 100%;
   overflow: hidden;
   padding: 5px 0px;
@@ -43,13 +45,15 @@ const SummaryContainer = styled.div<SummaryContainerProps>`
   max-height: ${({ isOpen }) => (isOpen ? "1000px" : "0")};
   overflow: hidden;
   transition: max-height 0.3s ease-in-out;
+  background-color: #f6f6f6;
+  padding: 24px 48px;
+  height: calc(100% - var(--ag-line-height));
 `;
 
 export default ({ context, node }: ICellRendererParams) => {
   const actionIcon = () => <CreateRoundedIcon style={{ color: "#4992B1" }} />;
 
   const toggleSummary = () => {
-    console.log("0 => FullWidthCellRenderer", context, node, node.id);
     context.toggleRowSummary(node.id);
   };
 
@@ -59,7 +63,7 @@ export default ({ context, node }: ICellRendererParams) => {
     <FullWidthPanel>
       <FlexContainer>
         <Item
-          style={{ cursor: "pointer", maxWidth: 90 }}
+          style={{ cursor: "pointer", maxWidth: 55 }}
           onClick={toggleSummary}
         >
           {actionIcon()}
@@ -73,11 +77,32 @@ export default ({ context, node }: ICellRendererParams) => {
         <Item>{node.data.cancellationDate}</Item>
       </FlexContainer>
       <SummaryContainer isOpen={isSummaryVisible}>
-        <div className="full-width-summary">
-          <TitleAtom type={"h3"}>Quartos</TitleAtom>
-          <TitleAtom type={"h3"}>Tipo de Alojamento</TitleAtom>
-          <TitleAtom type={"h3"}>Pensão</TitleAtom>
-        </div>
+        <GridAtom direction="row" nameClass="extraRowCustom" gap={3}>
+          <GridAtom xs={5} gap={1} nameClass="internalCart">
+            <TitleAtom type={"h3"}>Quartos</TitleAtom>
+            <GridAtom nameClass="contentData" direction="row">
+              <RoomDistributionAndPensionAtom styleType={2} />
+            </GridAtom>
+          </GridAtom>
+          <GridAtom xs={3} gap={1} nameClass="internalCart">
+            <TitleAtom type={"h3"}>Tipo de Alojamento</TitleAtom>
+            <GridAtom nameClass="contentData" direction="row">
+              <p>Descrição do tipo de alojamento pesquisado</p>
+            </GridAtom>
+          </GridAtom>
+          <GridAtom xs={2} gap={1} nameClass="internalCart">
+            <TitleAtom type={"h3"}>Pensão</TitleAtom>
+            <GridAtom nameClass="contentData" direction="row">
+              <p>{node.data.pen}</p>
+            </GridAtom>
+          </GridAtom>
+          <GridAtom xs={2} gap={1} nameClass="internalCart">
+            <TitleAtom type={"h3"}>Tipo de reserva</TitleAtom>
+            <GridAtom nameClass="contentData" direction="row">
+              <p>Económica</p>
+            </GridAtom>
+          </GridAtom>
+        </GridAtom>
       </SummaryContainer>
     </FullWidthPanel>
   );

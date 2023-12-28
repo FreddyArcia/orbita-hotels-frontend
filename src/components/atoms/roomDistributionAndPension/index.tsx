@@ -5,24 +5,23 @@ import PersonIcon from "@mui/icons-material/Person";
 import IconTextAtom from "../iconText";
 import "./style.css";
 import TitleAtom from "../title";
+import DividingLine from "../dividingLine";
 
 type RoomDistribution = {
   data?: Array<any>;
   showResume?: boolean;
   nameClass?: string;
+  styleType?: number;
 };
 
-const RoomDistributionAndPensionAtom = ({
-  data,
-  showResume,
-  nameClass,
-}: RoomDistribution) => {
-  const renderRoomDistribution = () => {
-    if (data) {
-      return <TitleAtom type="h1">Tengo data</TitleAtom>;
-    } else {
-      return (
-        <GridAtom direction="row" gap={2} nameClass={nameClass}>
+type StyleType = {
+  nameClass?: string;
+}
+
+
+const StyleOne = ({nameClass}:StyleType) => {
+  return (
+    <GridAtom direction="row" gap={2} nameClass={nameClass}>
           <GridAtom nameClass="columnRoomDistribution">
             <IconTextAtom icon={bedIcon} label="Doble Room" bold={true} />
             <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
@@ -48,19 +47,70 @@ const RoomDistributionAndPensionAtom = ({
             </GridAtom>
           </GridAtom>
         </GridAtom>
-      );
+  )
+}
+
+const StyleTow = ({nameClass}:StyleType) => {
+  return (
+    <GridAtom direction="row" gap={2} nameClass={`styleTow ${nameClass}`}>
+          <GridAtom nameClass="columnRoomDistribution" gap={1}>
+            <TitleAtom type="h3">
+              Nome do Quarto
+            </TitleAtom>
+            <GridAtom gap={0.3}>
+              <span>2 Adultos</span>
+              <span>2 Crianças</span>
+            </GridAtom>
+          </GridAtom>
+          <DividingLine />
+          <GridAtom nameClass="columnRoomDistribution" gap={1}>
+            <TitleAtom type="h3">
+              Nome do Quarto
+            </TitleAtom>
+            <GridAtom>
+              <span>1 Adultos</span>
+            </GridAtom>
+          </GridAtom>
+          <DividingLine />
+          <GridAtom nameClass="columnRoomDistribution" gap={1}>
+            <TitleAtom type="h3">
+              Nome do Quarto
+            </TitleAtom>
+            <GridAtom>
+              <span>1 Adultos</span>
+            </GridAtom>
+          </GridAtom>
+        </GridAtom>
+  )
+}
+
+const RoomDistributionAndPensionAtom = ({
+  data,
+  showResume,
+  nameClass,
+  styleType,
+}: RoomDistribution) => {
+
+  const renderRoomDistribution = (styleType:number) => {
+    if (data) {
+      return <TitleAtom type="h1">Tengo data</TitleAtom>;
+    } else if (styleType && styleType === 2){
+      return <StyleTow nameClass={nameClass}/>;
+    } else {
+      return <StyleOne nameClass={nameClass}/>;
     }
   };
+
   return (
     <GridAtom gap={2}>
-      <IconTextAtom icon={coffeeCupIcon} label="Pequeno-almoço" />
+      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label="Pequeno-almoço" />}
       {showResume && (
         <IconTextAtom
           icon={PersonIcon}
           label="3 quartos, 4  adultos, 2 crianças"
         />
       )}
-      {renderRoomDistribution()}
+      {renderRoomDistribution(styleType!)}
     </GridAtom>
   );
 };

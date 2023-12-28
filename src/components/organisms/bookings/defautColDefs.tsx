@@ -3,7 +3,7 @@ export const defautColDefs = [
     field: "action",
     sortable: true,
     headerName: "",
-    maxWidth: 90,
+    maxWidth: 55,
   },
   {
     field: "date",
