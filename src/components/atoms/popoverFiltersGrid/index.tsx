@@ -11,7 +11,7 @@ type PopoverFiltersGrigAtomType = {
     id: string
 }
 
-const PopoverFiltersGrigAtom = ({
+export const PopoverFiltersGrigAtom = ({
     anchorEl,
     setAnchorEl,
     id,

@@ -14,7 +14,7 @@ export type ButtonAtomProps = {
   endIcon?: any,
   className?: string,
 };
-const ButtonAtom = ({
+export const ButtonAtom = ({
   type,
   children,
   style,

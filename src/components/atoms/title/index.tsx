@@ -30,7 +30,7 @@ const TypeTitle = ({
     }
 }
 
-const TitleAtom = ({
+export const TitleAtom = ({
     children,
     type,
     style

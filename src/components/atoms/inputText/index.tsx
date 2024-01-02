@@ -14,7 +14,7 @@ export type InputAtomProps = {
   erroForm?: boolean,
   defaultValue?: any,
 };
-const InputTextAtom = ({
+export const InputTextAtom = ({
   cleanValue,
   id,
   type,
@@ -25,12 +25,14 @@ const InputTextAtom = ({
   onChangeCallback,
   erroForm,
   defaultValue
-
 }: InputAtomProps): ReactElement => {
 
   const [error, setError] = useState(false);
   const [value, setValue] = useState(defaultValue ?? "");
- 
+
+  useEffect(()=> {
+    setValue(defaultValue)
+  }, [defaultValue])
 
   useEffect(()=>{
     important && erroForm ? setError(true) : setError(false)

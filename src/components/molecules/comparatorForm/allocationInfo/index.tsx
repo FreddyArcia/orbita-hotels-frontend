@@ -6,11 +6,12 @@ import useAllocationInfo from "./useAllocationInfo"
 export type AllocationInfoModuleType = {
     onChangeCallback: (distribution: Array<any>) => void | undefined;
     cleanValue: boolean;
+    
 }
 
 const AllocationInfoModule = ({
     onChangeCallback,
-    cleanValue
+    cleanValue,
 }:AllocationInfoModuleType) => {
     const {
         roomsCard,

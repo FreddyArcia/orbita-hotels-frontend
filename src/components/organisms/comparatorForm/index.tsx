@@ -5,6 +5,7 @@ import { createContext, useEffect, useMemo, useState } from "react";
 import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
 import ContainerAtom from "../../atoms/container";
 import { apiQueryComparator } from "../../../api/apiQuery";
+import { defaultDataForm } from "../../molecules/comparatorForm/defaultData";
 
 export type ComparatorFormData = {
   level?: string;
@@ -22,14 +23,16 @@ export type ComparatorFormContextType = {
   formData: ComparatorFormData | undefined;
   upDateFormData: (newFormData: ComparatorFormData) => void;
 };
-
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
   undefined
 );
 
 const ComparatorFormOrganism: React.FC = () => {
+
+  const [fieldsData, setFieldsData] = useState<ComparatorFormData>(defaultDataForm);
+
   const [formData, setFormData] = useState<ComparatorFormData | undefined>(
-    undefined
+    defaultDataForm
   );
   const upDateFormData = (newFormData: ComparatorFormData) => {
     setFormData(newFormData);
@@ -37,19 +40,18 @@ const ComparatorFormOrganism: React.FC = () => {
 
   useEffect(() => {
     if (formData) {
-      console.log("[Inicio de solicitud] ->", formData);
       apiQueryComparator(formData)
         .then((response) => {
           console.log(
-            "[executeWorkspaceScript apiQuery response] ->",
+            "[Response] ->",
             response
           );
         })
         .catch((err) => {
-          console.error("ComparatorOrganism -> apiQuery", err);
+          console.error("[Error -> apiQueryComparator]", err);
         });
     } else {
-      console.log("[formData es indefinido] ->", formData);
+      console.error("[Error formData es indefinido]");
     }
   }, [formData]);
 
@@ -62,8 +64,8 @@ const ComparatorFormOrganism: React.FC = () => {
           <TitleAtom type="h1">Comparador</TitleAtom>
         </GridAtom>
         <MainContext.Provider value={obj}>
-          <ComparatorFormMolecule />
-          <ComparatorGridResultMolecule />
+          <ComparatorFormMolecule fieldsData={fieldsData} setFieldsData={setFieldsData}/>
+          <ComparatorGridResultMolecule fieldsData={fieldsData} setFieldsData={setFieldsData}/>
         </MainContext.Provider>
       </GridAtom>
     </ContainerAtom>

@@ -2,20 +2,20 @@
   --mainBtnColor: #397189;
   --hoverBtnColor: #2B5769;
   --fieldColorText: #6A6C72;
-  font-family: 'Roboto', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.2;
-  font-weight: 400;
-  font-size: 12px;
-  color-scheme: light dark;
-  background-color: #F6F6F6;
 
+  
+}
+body {
+  font-family: 'Roboto', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  background: #f6f6f6;
+  line-height: 1.2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
 }
-
 span {
   font-family: 'Roboto', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 }

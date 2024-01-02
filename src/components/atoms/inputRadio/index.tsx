@@ -20,6 +20,7 @@ const InputRadioAtom = ({
     onChangeCallback,
 }:InputRadioAtomType) => {
 
+
     const [defaultSelection, setDefaultSelection] = useState(options ? options[defaultValue].value : '')
     
     const handleChange = (event: SelectChangeEvent) => {
@@ -27,6 +28,9 @@ const InputRadioAtom = ({
         onChangeCallback(event.target.value)
     };
 
+    useEffect(()=>{
+        setDefaultSelection(options ? options[defaultValue].value : '')
+    }, [defaultValue])
     useEffect(()=>{
         if(cleanValue){
             setDefaultSelection(options ? options[defaultValue].value : '')

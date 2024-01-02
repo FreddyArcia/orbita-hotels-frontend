@@ -26,7 +26,7 @@ input:focus, input:focus-visible {
 .customTextField .MuiInputBase-root input:focus,
 .customTextField .MuiInputBase-root input:focus-visible {
   border: 1px solid #a3abb0;
-  background: transparent;
+  background-color: #ffffff;
   color: var(--fieldColorText);
   opacity: 1;
   font-family: "Roboto", sans-serif;

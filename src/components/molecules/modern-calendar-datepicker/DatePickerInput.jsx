@@ -24,7 +24,7 @@ const DatePickerInput = React.forwardRef(
       const year = getLanguageDigits(value.year);
       const month = getLanguageDigits(putZero(value.month));
       const day = getLanguageDigits(putZero(value.day));
-      return `${year}/${month}/${day}`;
+      return `${day}/${month}/${year}`;
     };
 
     const getDayRangeValue = () => {

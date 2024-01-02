@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
 import { AgGridReact } from "ag-grid-react";
 
-import PopoverFiltersGrigAtom from "../../atoms/popoverFiltersGrid";
-import SelectCheckmarksAtom from "../../atoms/selectCheckmarks";
-import InputText from "../../atoms/inputText";
-import ButtonAtom from "../../atoms/button";
-import TitleAtom from "../../atoms/title";
-import GridAtom from "../../atoms/grid";
+import {
+  ButtonAtom,
+  TitleAtom,
+  GridAtom,
+  InputTextAtom,
+  SelectCheckmarksAtom,
+  PopoverFiltersGrigAtom,
+} from "../../atoms";
 
-import "./style.css";
 import { navigateTo } from "../../../utils";
 
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
@@ -17,58 +17,84 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { apiQueryResearch } from "../../../api/apiQuery";
 
-const ComparatorGridResultMolecule = () => {
+import { defautColDefs, testData } from "./defaultData";
+import { CronJobResearch, TransformData } from "./hooks";
+
+import "./style.css";
+import { ApiResponse } from "./type";
+import { defaultResultApi } from "./defaultData/defaultResultApi";
+
+type ComparatorGridResultMoleculeType = {
+  fieldsData: any;
+  setFieldsData: any;
+};
+const repitFormData = (newDataFilds: ApiResponse) => {
+  return {
+    hotel: newDataFilds.hotel,
+    country: newDataFilds.country,
+    region: newDataFilds.region,
+    pensionType: newDataFilds.pension_type,
+    level: newDataFilds.booking_type,
+    distribution: newDataFilds.distribution,
+    checkInDate: newDataFilds.check_in,
+    checkOutDate: newDataFilds.check_out,
+    roomType: newDataFilds.room_type,
+  };
+};
+const ComparatorGridResultMolecule = ({
+  fieldsData,
+  setFieldsData,
+}: ComparatorGridResultMoleculeType) => {
   const gridRef = useRef<AgGridReact>(null);
 
-  function repeatFunction(fn: any, interval: number, onChange: any) {
-    let lastResult: any;
-    const intervalInMilliseconds = interval * 1000;
+  const [rowData, setRowData] = useState(testData);
+  const [colDefs, setColDefs] = useState(defautColDefs);
+  const [fullData, setFullData] = useState(defaultResultApi);
 
-    const executeFunction = () => {
-      const result = fn();
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth", // para un efecto de desplazamiento suave
+    });
+  };
 
-      // Si la promesa se resuelve o rechaza
-      Promise.resolve(result)
-        .then((newResult) => {
-          if (lastResult !== undefined && newResult !== lastResult) {
-            onChange(newResult);
-          } else {
-            lastResult = newResult;
-            setTimeout(executeFunction, intervalInMilliseconds);
-          }
-        })
-        .catch((error) => {
-          console.error(error);
-          setTimeout(executeFunction, intervalInMilliseconds);
-        });
-    };
-
-    executeFunction();
-  }
+  const handleRepit = (idRow: number) => {
+    console.log("handleRepit", fieldsData, idRow);
+    const repitData = fullData.find((item: any) => {
+      if (item.id === idRow) {
+        return item;
+      }
+    });
+    if(repitData) {
+      setFieldsData(repitFormData(repitData));
+      scrollToTop();
+    }
+  };
 
   useEffect(() => {
     let isStopped = false;
-
-    const onChange = (newResult: any) => {
-      console.log("[apiQueryResearch] Response changed", newResult);
+    const onChange = () => {
       isStopped = true;
     };
 
-    repeatFunction(
+    CronJobResearch(
       () =>
         apiQueryResearch()
           .then((result) => {
-            console.log("[apiQueryResearch]", result);
+            console.log("[Result apiQueryResearch]", result);
+            setFullData(result);
+            setRowData(TransformData(result));
             return result;
           })
           .catch((error) => {
-            console.error(error);
+            setRowData(TransformData(fullData));
+            console.error("[Error apiQueryResearch]", error);
             return error;
           }),
       2,
       onChange
     );
-    if(isStopped) {
+    if (isStopped) {
       return () => {};
     }
   }, []);
@@ -80,148 +106,6 @@ const ComparatorGridResultMolecule = () => {
     }),
     []
   );
-
-  const testData = useMemo(
-    () => [
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Completado",
-        hotel: "Tu Casa",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Completado",
-        hotel: "Mi casa",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Completado",
-        hotel: "La casa de Juan",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Sem Resultados",
-        hotel: "En otro lugar",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Sem Resultados",
-        hotel: "Aquí no es",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-      {
-        action: "Repetir",
-        time: "---",
-        estado: "Sem Resultados",
-        hotel: "Acá tampoco es",
-        local: "Região, País",
-        pensao: "Pequeno-almoço",
-        reserva: "Económico",
-        checkinCheckout: "09/09/23 - 13/09/23",
-        distribuicao: "2 Quartos; 2 Adultos; 1 Criança",
-      },
-    ],
-    []
-  );
-
-  const rowData = useMemo(() => testData, []);
-
-  const defautColDefs = useMemo(
-    () => [
-      {
-        field: "action",
-        maxWidth: 90,
-        sortable: true,
-        headerName: "",
-      },
-      {
-        field: "time",
-        maxWidth: 90,
-        sortable: true,
-        headerName: "",
-      },
-      {
-        field: "estado",
-        maxWidth: 150,
-        sortable: true,
-        headerName: "Estado",
-      },
-      {
-        field: "hotel",
-        maxWidth: 200,
-        sortable: true,
-        headerName: "Hotel",
-      },
-      {
-        field: "local",
-        maxWidth: 180,
-        sortable: true,
-        headerName: "Local",
-      },
-      {
-        field: "pensao",
-        maxWidth: 180,
-        sortable: true,
-        headerName: "Pensāo",
-      },
-      {
-        field: "reserva",
-        maxWidth: 140,
-        sortable: true,
-        headerName: "Reserva",
-      },
-      {
-        field: "checkinCheckout",
-        sortable: true,
-        headerName: "Check-in / Check-out",
-      },
-      {
-        field: "distribuicao",
-        sortable: true,
-        headerName: "Distribuição",
-      },
-    ],
-    []
-  );
-
-  const [colDefs, setColDefs] = useState(defautColDefs);
-
-  const handlePaginationChanged = () => {
-    if (gridRef.current?.api) {
-      gridRef.current.api.redrawRows();
-    }
-
-    navigateTo("/result");
-  };
 
   const handleChangeColumns = (e: Array<any>) => {
     const newColDefs = defautColDefs.filter((item) => e.includes(item.field));
@@ -241,13 +125,20 @@ const ComparatorGridResultMolecule = () => {
     setAnchorEl(event.currentTarget);
   };
 
+  const onCellClicked = (params: any) => {
+    if (params.colDef.field !== "action") {
+      navigateTo("/result");
+    } else {
+      handleRepit(params.data.action);
+    }
+  };
   return (
-    <GridAtom gap={4}>
+    <GridAtom gap={4} nameClass="comparatorGridResultMolecule">
       <TitleAtom type="h2">Histórico de Pesquisas</TitleAtom>
       <GridAtom gap={3}>
         <GridAtom direction="row" gap={2}>
           <GridAtom lg={2.6} md={3} sm={3}>
-            <InputText
+            <InputTextAtom
               id="filter-text-box"
               type="text"
               onChangeCallback={onFilterTextBoxChanged}
@@ -256,18 +147,7 @@ const ComparatorGridResultMolecule = () => {
           </GridAtom>
           <GridAtom lg={1.2} md={2} sm={2}>
             <ButtonAtom
-              style={{
-                background: "#ffffff",
-                width: "100%",
-                height: "40px",
-                borderRadius: "8px",
-                margin: 0,
-                color: "#6A6C72",
-                borderColor: "#A3ABB0",
-                fontWeight: 400,
-                padding: "4px 12px 3px",
-                justifyContent: "flex-start",
-              }}
+              className="customBtnStyles"
               startIcon={<FilterAltIcon />}
               endIcon={<KeyboardArrowDownIcon />}
               onClick={handleClick}
@@ -293,13 +173,13 @@ const ComparatorGridResultMolecule = () => {
         </GridAtom>
         <AgGridReact
           ref={gridRef}
-          className={"ag-theme-alpine comparatorGridResultMolecule"}
+          className={"ag-theme-alpine customGridStyles"}
           rowHeight={60}
           headerHeight={44}
           containerStyle={containerStyle}
           rowData={rowData}
           columnDefs={colDefs}
-          onSelectionChanged={handlePaginationChanged}
+          onCellClicked={onCellClicked}
           rowSelection="single"
           pagination={rowData.length >= 5 && rowData.length > 5}
           paginationAutoPageSize={true}

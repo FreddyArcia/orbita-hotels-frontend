@@ -15,7 +15,7 @@ type SelectAtomCheckmarksType = {
     IconComponent?: any;
 }
 
-const SelectCheckmarksAtom = ({
+export const SelectCheckmarksAtom = ({
     cleanValue,
     id,
     name,

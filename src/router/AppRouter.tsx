@@ -9,6 +9,17 @@ import { useAtom } from "jotai";
 import { placeholderAtom } from "../store/distribution";
 import Layout from "../components/layout";
 
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 const RouteLists = () => {
   const [, setPlaceholderAtom] = useAtom(placeholderAtom);
   const location = useLocation();
@@ -38,6 +49,7 @@ const RouteLists = () => {
 
   return (
     <Layout stepper={stepper} layoutType={layoutType}>
+    <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="result" element={<ComparatorResultPage />} />

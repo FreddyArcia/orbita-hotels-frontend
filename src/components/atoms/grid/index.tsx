@@ -15,7 +15,7 @@ export type GridAtomProps = {
     gap?: number
     nameClass?: string
 }
-const GridAtom = ({
+export const GridAtom = ({
     children, 
     xs,
     sm,

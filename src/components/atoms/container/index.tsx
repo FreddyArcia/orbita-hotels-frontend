@@ -4,10 +4,11 @@ import './style.css'
 
 type ContainerAtomType = {
     children: React.ReactNode
+    ref?: any
 }
-const ContainerAtom = ({children}:ContainerAtomType) => {
+const ContainerAtom = ({children, ref}:ContainerAtomType) => {
     return (
-        <Container className="containerAtom">
+        <Container className="containerAtom" ref={ref}>
             {children}
         </Container>
     )

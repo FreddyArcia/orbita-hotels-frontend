@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import GridAtom from "../../../atoms/grid"
 import InputRadioAtom, { InputRadioAtomType } from "../../../atoms/inputRadio"
 import LabelAtom from "../../../atoms/label"
@@ -8,7 +9,12 @@ const BookingInfoMolecule = ({
         defaultValue,
         onChangeCallback,
     }:InputRadioAtomType ) => {
-
+        const [newDefault, setNewDefault] = useState(defaultValue)
+    
+    useEffect(()=>{
+        setNewDefault(defaultValue)
+    }, [defaultValue])
+    
     const reservation_type_options = [
         {option: 'Económico', value: 'economic'},
         {option: 'Premium', value: 'premium'},
@@ -33,7 +39,7 @@ const BookingInfoMolecule = ({
                         cleanValue={cleanValue}
                         options={reservation_type_options} 
                         name="reservation_type" 
-                        defaultValue={defaultValue ?? 0}//0 is the first element
+                        defaultValue={newDefault ?? 0}//0 is the first element
                         onChangeCallback={(data)=>{handleCallback(data)}}
                         /> 
                 </GridAtom>
