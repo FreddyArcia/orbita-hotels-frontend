@@ -1,11 +1,9 @@
-import ComparatorFormMolecule from "../../molecules/comparatorForm";
-import TitleAtom from "../../atoms/title";
-import GridAtom from "../../atoms/grid";
 import { createContext, useEffect, useMemo, useState } from "react";
+import {TitleAtom, GridAtom, ContainerAtom} from "../../atoms";
+import ComparatorFormMolecule from "../../molecules/comparatorForm";
 import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
-import ContainerAtom from "../../atoms/container";
-import { apiQueryComparator } from "../../../api/apiQuery";
 import { defaultDataForm } from "../../molecules/comparatorForm/defaultData";
+import { apiQueryComparator } from "../../../api/apiQuery";
 
 export type ComparatorFormData = {
   level?: string;
@@ -16,11 +14,13 @@ export type ComparatorFormData = {
   checkOutDate?: string;
   roomType?: string;
   pensionType?: string;
-  distribution?: Array<any>;
+  distribution: Array<any>;
 };
 
 export type ComparatorFormContextType = {
-  formData: ComparatorFormData | undefined;
+  repeatComparator: boolean;
+  setRepeatComparator: any; 
+  formData: ComparatorFormData;
   upDateFormData: (newFormData: ComparatorFormData) => void;
 };
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
@@ -31,12 +31,16 @@ const ComparatorFormOrganism: React.FC = () => {
 
   const [fieldsData, setFieldsData] = useState<ComparatorFormData>(defaultDataForm);
 
-  const [formData, setFormData] = useState<ComparatorFormData | undefined>(
-    defaultDataForm
-  );
+  const [repeatComparator, setRepeatComparator] = useState(false)
+
+  const [formData, setFormData] = useState<ComparatorFormData>(defaultDataForm);
+
   const upDateFormData = (newFormData: ComparatorFormData) => {
     setFormData(newFormData);
   };
+  useEffect(()=>{
+    console.log('[repeatComparator]', repeatComparator)
+  }, [repeatComparator])
 
   useEffect(() => {
     if (formData) {
@@ -55,7 +59,12 @@ const ComparatorFormOrganism: React.FC = () => {
     }
   }, [formData]);
 
-  const obj = useMemo(() => ({ formData, upDateFormData }), []);
+  const obj = useMemo(() => ({ 
+    formData, 
+    upDateFormData, 
+    repeatComparator, 
+    setRepeatComparator 
+  }), []);
 
   return (
     <ContainerAtom>
@@ -64,7 +73,7 @@ const ComparatorFormOrganism: React.FC = () => {
           <TitleAtom type="h1">Comparador</TitleAtom>
         </GridAtom>
         <MainContext.Provider value={obj}>
-          <ComparatorFormMolecule fieldsData={fieldsData} setFieldsData={setFieldsData}/>
+          <ComparatorFormMolecule fieldsData={fieldsData} setFieldsData={setFieldsData} repeatComparator={repeatComparator}/>
           <ComparatorGridResultMolecule fieldsData={fieldsData} setFieldsData={setFieldsData}/>
         </MainContext.Provider>
       </GridAtom>

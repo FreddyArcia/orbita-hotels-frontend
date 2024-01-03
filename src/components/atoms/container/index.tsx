@@ -6,7 +6,7 @@ type ContainerAtomType = {
     children: React.ReactNode
     ref?: any
 }
-const ContainerAtom = ({children, ref}:ContainerAtomType) => {
+export const ContainerAtom = ({children, ref}:ContainerAtomType) => {
     return (
         <Container className="containerAtom" ref={ref}>
             {children}

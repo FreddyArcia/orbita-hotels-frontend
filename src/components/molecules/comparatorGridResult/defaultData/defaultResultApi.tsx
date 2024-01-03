@@ -17,20 +17,29 @@ export const defaultResultApi = [
                 "room": 1,
                 "guests": [
                     {
-                        "age": 0,
+                        "age": 30,
                         "type": "adult",
                         "guestId": 1
-                    }
+                    },{
+                        "age": 30,
+                        "type": "adult",
+                        "guestId": 2
+                    },
                 ]
             },
             {
                 "room": 2,
                 "guests": [
                     {
-                        "age": 30,
-                        "type": "adult",
+                        "age": 6,
+                        "type": "child",
+                        "guestId": 1
+                    }, {
+                        "age": 4,
+                        "type": "child",
                         "guestId": 1
                     }
+
                 ]
             },
             {
@@ -40,6 +49,10 @@ export const defaultResultApi = [
                         "age": 30,
                         "type": "adult",
                         "guestId": 1
+                    }, {
+                        "age": 4,
+                        "type": "child",
+                        "guestId": 2
                     }
                 ]
             }
@@ -65,12 +78,12 @@ export const defaultResultApi = [
                 "room": 1,
                 "guests": [
                     {
-                        "age": 0,
-                        "type": "child",
+                        "age": 30,
+                        "type": "adult",
                         "guestId": 1
                     },
                     {
-                        "age": 0,
+                        "age": 5,
                         "type": "child",
                         "guestId": 2
                     }
@@ -80,24 +93,19 @@ export const defaultResultApi = [
                 "room": 2,
                 "guests": [
                     {
-                        "age": 30,
+                        "age": 4,
                         "type": "child",
                         "guestId": 1
                     },
                     {
-                        "age": 0,
+                        "age": 7,
                         "type": "child",
                         "guestId": 2
                     },
                     {
-                        "age": 4,
+                        "age": 1,
                         "type": "child",
                         "guestId": 3
-                    },
-                    {
-                        "age": 8,
-                        "type": "child",
-                        "guestId": 4
                     }
                 ]
             }

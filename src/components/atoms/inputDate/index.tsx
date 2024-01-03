@@ -37,9 +37,6 @@ const DateInputsAtom: FC<DateInputsProps> = ({
     setDate: any,
     setDateStr: any,
   ) => {
-    // Formato anterior const dateString = `${String(value.day).padStart(2, "0")}-${String(
-    //   value.month
-    // ).padStart(2, "0")}-${value.year}`;
     const dateStringDBA = `${value.year}-${String(value.month).padStart(
       2,
       "0"

@@ -51,16 +51,6 @@ const HotelInfoMolecule = ({
         month: newCheckOutDate.getMonth() + 1,
         year: newCheckOutDate.getFullYear(),
       };
-      console.log(
-        " check_in",
-        fieldsData.checkInDate,
-        newCheckInDate,
-        newCheckInDateSrt,
-        "\ncheck_out",
-        fieldsData.checkOutDate,
-        newCheckOutDate,
-        newCheckOutDateSrt
-      );
       setCheckInDate(newCheckInDateSrt);
       setCheckOutDate(newCheckOutDateSrt);
     }

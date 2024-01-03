@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 
 import {
@@ -23,11 +23,13 @@ import { CronJobResearch, TransformData } from "./hooks";
 import "./style.css";
 import { ApiResponse } from "./type";
 import { defaultResultApi } from "./defaultData/defaultResultApi";
+import { ComparatorFormData, MainContext } from "../../organisms/comparatorForm";
 
 type ComparatorGridResultMoleculeType = {
-  fieldsData: any;
+  fieldsData: ComparatorFormData;
   setFieldsData: any;
 };
+
 const repitFormData = (newDataFilds: ApiResponse) => {
   return {
     hotel: newDataFilds.hotel,
@@ -41,10 +43,13 @@ const repitFormData = (newDataFilds: ApiResponse) => {
     roomType: newDataFilds.room_type,
   };
 };
+
 const ComparatorGridResultMolecule = ({
   fieldsData,
   setFieldsData,
 }: ComparatorGridResultMoleculeType) => {
+  const propsContext = useContext(MainContext);
+
   const gridRef = useRef<AgGridReact>(null);
 
   const [rowData, setRowData] = useState(testData);
@@ -68,9 +73,9 @@ const ComparatorGridResultMolecule = ({
     if(repitData) {
       setFieldsData(repitFormData(repitData));
       scrollToTop();
+      propsContext?.setRepeatComparator(true)
     }
   };
-
   useEffect(() => {
     let isStopped = false;
     const onChange = () => {

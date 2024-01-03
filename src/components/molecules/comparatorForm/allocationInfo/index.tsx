@@ -2,21 +2,35 @@ import GridAtom from "../../../atoms/grid"
 import TitleAtom from "../../../atoms/title"
 import AddSubtractControlAtom from "../../../atoms/addSubtractControl"
 import useAllocationInfo from "./useAllocationInfo"
+import { useEffect, useState } from "react"
+import { ComparatorFormData } from "../../../organisms/comparatorForm"
 
 export type AllocationInfoModuleType = {
     onChangeCallback: (distribution: Array<any>) => void | undefined;
     cleanValue: boolean;
-    
+    fieldsData: ComparatorFormData
+    repeatComparator: boolean
 }
 
 const AllocationInfoModule = ({
     onChangeCallback,
     cleanValue,
+    fieldsData,
+    repeatComparator
 }:AllocationInfoModuleType) => {
+
+    const [quantityRooms, setQuantityRooms] = useState(1)
+
     const {
         roomsCard,
         handleRoom,
-      } = useAllocationInfo({onChangeCallback, cleanValue});
+      } = useAllocationInfo({onChangeCallback, cleanValue, fieldsData, repeatComparator});
+      
+      useEffect(()=>{
+        if(repeatComparator) {
+            setQuantityRooms(fieldsData?.distribution?.length ?? quantityRooms)
+        }
+      }, [repeatComparator])
     
     return (
         <GridAtom gap={3}>
@@ -26,7 +40,7 @@ const AllocationInfoModule = ({
                 </TitleAtom>
             </GridAtom>
             <GridAtom direction="row" gap={3}>
-                <AddSubtractControlAtom position={1} label="Quartos" value="rooms" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
+                <AddSubtractControlAtom resetValue={quantityRooms} position={1} label="Quartos" value="rooms" setFunction={handleRoom} max={3} min={1} defaultStart={1}  />
                 <GridAtom direction="row" lg={12} gap={2}>
                     {roomsCard()}
                 </GridAtom>

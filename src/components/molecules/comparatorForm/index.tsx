@@ -8,14 +8,18 @@ import BookingInfoMolecule from "./bookingInfo";
 import HotelInfoMolecule from "./hotelDetails";
 import AllocationInfoModule from "./allocationInfo";
 import { defaultDataForm } from "./defaultData";
+
 type ComparatorFormMoleculeType = {
   fieldsData: any;
   setFieldsData: any;
+  repeatComparator: boolean;
 };
 const ComparatorFormMolecule = ({
   fieldsData,
   setFieldsData,
+  repeatComparator,
 }: ComparatorFormMoleculeType) => {
+
   const propsContext = useContext(MainContext);
 
   const [checkInDate, setCheckInDate] = useState<DayValue>(null);
@@ -108,7 +112,9 @@ const ComparatorFormMolecule = ({
         </GridAtom>
         <GridAtom>
           <AllocationInfoModule
+            fieldsData={fieldsData}
             cleanValue={cleanValue}
+            repeatComparator={repeatComparator}
             onChangeCallback={(data: Array<any>) =>
               setFieldsData({ ...fieldsData, distribution: data })
             }
