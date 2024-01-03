@@ -52,15 +52,18 @@ const ComparatorFormMolecule = ({
   };
 
   const refreshPage = () => {
+    setCleanValue(true);
+
     setCheckInDate(null);
     setCheckOutDate(null);
-
-    setCleanValue(true);
+    
     setFieldsData(defaultDataForm);
+
+    propsContext?.upDateFormData(defaultDataForm);
+
     setInterval(() => {
       setCleanValue(false);
     }, 1000);
-    propsContext?.upDateFormData(fieldsData);
   };
 
   return (

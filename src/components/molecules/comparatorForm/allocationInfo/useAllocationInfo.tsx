@@ -6,6 +6,7 @@ import InputTextAtom from "../../../atoms/inputText";
 import { AllocationInfoModuleType } from ".";
 import { defaultDistributionData } from "../defaultData";
 import { MainContext } from "../../../organisms/comparatorForm";
+import "./style.css";
 
 const AllocationInfoModule = ({
   onChangeCallback,
@@ -158,20 +159,7 @@ const AllocationInfoModule = ({
       ).length;
 
       rooms.push(
-        <GridAtom
-          gap={4}
-          p={3}
-          key={i}
-          md={3}
-          sm={4}
-          style={{
-            background: "#fff",
-            borderRadius: "12px",
-            border: "1px solid #A3ABB0",
-            minWidth: 250,
-            maxWidth: 250,
-          }}
-        >
+        <GridAtom nameClass="roomsCard" key={i} md={3} sm={4} style={{}}>
           <TitleAtom type="h3"> Quarto {i + 1} </TitleAtom>
           <GridAtom gap={3}>
             <AddSubtractControlAtom

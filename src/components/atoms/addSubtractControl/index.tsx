@@ -28,9 +28,12 @@ const AddSubtractControlAtom = ({
 }:AddSubtractControlAtomType ) => {
 
     const [higherValue, setHigherValue] = useState(false)
+
     const [lessValue, setLessValue] = useState(false)
 
     let [quantity, setQuantity] = useState((defaultStart ?? min ?? 0))
+
+    const [resetRoomValue, setResetRoomValue] = useState(resetValue)
 
     const handleCallback = (n: number) => {
         if (n === 1 && quantity < (max ?? 100)) {
@@ -70,11 +73,12 @@ const AddSubtractControlAtom = ({
 
     useEffect(() => {
 
+        console.log('[resetValue]', resetValue, quantity)
         if(resetValue && resetValue != quantity) {
-            setQuantity(resetValue ?? 0)
+            setQuantity(resetValue ?? 1)
         }
 
-    }, [resetValue])
+    }, [resetRoomValue])
 
     return (
         <GridAtom direction="row" lg={12} p={0} alignItems="center" justifyContent="center" nameClass='addSubtractControlAtom' >
