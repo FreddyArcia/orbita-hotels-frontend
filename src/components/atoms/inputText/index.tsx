@@ -31,7 +31,7 @@ export const InputTextAtom = ({
   const [value, setValue] = useState(defaultValue ?? "");
 
   useEffect(()=> {
-    setValue(defaultValue)
+    setValue(defaultValue ?? "")
   }, [defaultValue])
 
   useEffect(()=>{

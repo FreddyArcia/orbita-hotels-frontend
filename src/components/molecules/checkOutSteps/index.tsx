@@ -22,7 +22,7 @@ export type DataFormType = {
     address?: string;
     zipCode?: string;
   };
-  guestsInfo?: Array<{
+  guests?: Array<{
     name?: string;
     lastName?: string;
     birthDate?: string;
@@ -56,7 +56,7 @@ const defaultDataForm = {
     address: "",
     zipCode: "",
   },
-  guestsInfo: [
+  guests: [
     {
       name: "",
       lastName: "",

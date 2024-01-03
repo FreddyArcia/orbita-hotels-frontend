@@ -7,7 +7,7 @@ import { MainContext } from "../../organisms/comparatorForm";
 import BookingInfoMolecule from "./bookingInfo";
 import HotelInfoMolecule from "./hotelDetails";
 import AllocationInfoModule from "./allocationInfo";
-import { defaultDataForm } from "./defaultData";
+import { defaultDataForm, mandatoryFields } from "./defaultData";
 
 type ComparatorFormMoleculeType = {
   fieldsData: any;
@@ -29,26 +29,19 @@ const ComparatorFormMolecule = ({
   const [error, setError] = useState(false);
 
   const handlePesquisarClick = () => {
-    console.log(fieldsData)
     setFieldsData({
-      level: fieldsData.level ?? "",
-      hotel: fieldsData.hotel ?? "",
-      country: fieldsData.country ?? "",
-      region: fieldsData.region ?? "",
-      checkInDate: fieldsData.checkInDate ?? "",
-      checkOutDate: fieldsData.checkOutDate ?? "",
+      level: fieldsData.level,
+      hotel: fieldsData.hotel,
+      country: fieldsData.country,
+      region: fieldsData.region,
+      checkInDate: fieldsData.checkInDate,
+      checkOutDate: fieldsData.checkOutDate,
       roomType: fieldsData.roomType ?? "",
       pensionType: fieldsData.pensionType,
       distribution: fieldsData.distribution,
     });
 
-    if (
-      !fieldsData.hotel ||
-      !fieldsData.country ||
-      !fieldsData.region ||
-      !fieldsData.checkInDate ||
-      !fieldsData.checkOutDate
-    ) {
+    if (!mandatoryFields(fieldsData)) {
       setError(true);
       console.warn("Preencher os campos importantes.");
       return;

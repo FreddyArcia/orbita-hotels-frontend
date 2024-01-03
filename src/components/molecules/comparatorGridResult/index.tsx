@@ -77,10 +77,6 @@ const ComparatorGridResultMolecule = ({
     }
   };
   useEffect(() => {
-    let isStopped = false;
-    const onChange = () => {
-      isStopped = true;
-    };
 
     CronJobResearch(
       () =>
@@ -93,15 +89,11 @@ const ComparatorGridResultMolecule = ({
           })
           .catch((error) => {
             setRowData(TransformData(fullData));
-            console.error("[Error apiQueryResearch]", error);
             return error;
           }),
       2,
-      onChange
     );
-    if (isStopped) {
-      return () => {};
-    }
+
   }, []);
 
   const containerStyle = useMemo(
