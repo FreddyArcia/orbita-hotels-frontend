@@ -1,6 +1,7 @@
 import { ComparatorFormData } from "../components/organisms/comparatorForm";
 import { executeWorkspaceScript, username } from "../utils";
 
+// []
 export const apiQueryComparator = async (data: ComparatorFormData) => {
   const {
     hotel,
@@ -32,12 +33,23 @@ export const apiQueryComparator = async (data: ComparatorFormData) => {
 };
 
 export const apiQueryResearch = async () => {
-    const response_result = await executeWorkspaceScript(
-      "f/orbita/getSearchesInTimeInterval",
-      {
-        database: '$res:u/automacao/OrbitaDB',
-        user_id: username,
-      }
-    );
-    return response_result;
-  };
+  const response_result = await executeWorkspaceScript(
+    "f/orbita/getSearchesInTimeInterval",
+    {
+      database: "$res:u/automacao/OrbitaDB",
+      user_id: username,
+    }
+  );
+  return response_result;
+};
+
+export const apiQueryReservationList = async () => {
+  const response_result = await executeWorkspaceScript(
+    "f/orbita/ReservationList",
+    {
+      database: "$res:u/automacao/OrbitaDB",
+      user_id: username,
+    }
+  );
+  return response_result;
+};

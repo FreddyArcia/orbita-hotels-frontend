@@ -17,7 +17,7 @@ import {
   PopoverFiltersGrigAtom,
 } from "../../atoms";
 
-import { navigateTo } from "../../../utils";
+// para luego import { navigateTo } from "../../../utils";
 
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -59,6 +59,7 @@ const ComparatorGridResultMolecule = ({
   const [rowData, setRowData] = useState(testData);
   const [colDefs, setColDefs] = useState(defautColDefs);
   const [fullData, setFullData] = useState(defaultResultApi);
+  const [isCronJob, setIsCronJob] = useState(true);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -79,7 +80,17 @@ const ComparatorGridResultMolecule = ({
       propsContext?.setRepeatComparator(true);
     }
   };
-  const [isCronJob, setIsCronJob] = useState(true);
+
+  const handleGotoResult = (idRow: number) => {
+    const itemData = fullData.find((item: any) => {
+      if (item.id === idRow) {
+        return item;
+      }
+    });
+    if (itemData) {
+      console.log('[handleGotoResult]', itemData)
+    }
+  }
 
   useEffect(() => {
     let intervalId: any;
@@ -137,7 +148,9 @@ const ComparatorGridResultMolecule = ({
 
   const onCellClicked = (params: any) => {
     if (params.colDef.field !== "action") {
-      navigateTo("/result");
+      console.log('[onCellClicked]', params)
+      handleGotoResult(params.data.action)
+      // para luego navigateTo("/result");
     } else {
       handleRepit(params.data.action);
     }
