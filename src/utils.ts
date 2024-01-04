@@ -83,7 +83,6 @@ export async function getResult(uuid: string): Promise<any> {
 
 export async function whoami() {
   const res = await UserService.whoami({workspace:WORKSPACE});
-  console.log("res", res);
   return res;
 }
 

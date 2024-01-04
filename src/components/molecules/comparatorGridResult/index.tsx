@@ -1,4 +1,11 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { AgGridReact } from "ag-grid-react";
 
 import {
@@ -18,15 +25,14 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { apiQueryResearch } from "../../../api/apiQuery";
 
 import { defautColDefs, testData } from "./defaultData";
-import { CronJobResearch, TransformData } from "./hooks";
+import { TransformData } from "./hooks";
 
 import "./style.css";
 import { ApiResponse } from "./type";
 import { defaultResultApi } from "./defaultData/defaultResultApi";
-import { ComparatorFormData, MainContext } from "../../organisms/comparatorForm";
+import { MainContext } from "../../organisms/comparatorForm";
 
 type ComparatorGridResultMoleculeType = {
-  fieldsData: ComparatorFormData;
   setFieldsData: any;
 };
 
@@ -44,7 +50,6 @@ const repitFormData = (newDataFilds: ApiResponse) => {
 };
 
 const ComparatorGridResultMolecule = ({
-  fieldsData,
   setFieldsData,
 }: ComparatorGridResultMoleculeType) => {
   const propsContext = useContext(MainContext);
@@ -63,37 +68,46 @@ const ComparatorGridResultMolecule = ({
   };
 
   const handleRepit = (idRow: number) => {
-    console.log("handleRepit", fieldsData, idRow);
     const repitData = fullData.find((item: any) => {
       if (item.id === idRow) {
         return item;
       }
     });
-    if(repitData) {
+    if (repitData) {
       setFieldsData(repitFormData(repitData));
       scrollToTop();
-      propsContext?.setRepeatComparator(true)
+      propsContext?.setRepeatComparator(true);
     }
   };
-  useEffect(() => {
+  const [isCronJob, setIsCronJob] = useState(true);
 
-    CronJobResearch(
-      () =>
+  useEffect(() => {
+    let intervalId: any;
+  
+    const handleResearch = () => {
+      if (isCronJob) {
         apiQueryResearch()
           .then((result) => {
-            console.log("[Result apiQueryResearch]", result);
+            console.log("IsCronJob is running");
             setFullData(result);
             setRowData(TransformData(result));
-            return result;
           })
-          .catch((error) => {
+          .catch(() => {
+            console.log("IsCronJob is not running");
+            setIsCronJob(false);
             setRowData(TransformData(fullData));
-            return error;
-          }),
-      2,
-    );
-
-  }, []);
+          });
+      }
+    };
+  
+    if (isCronJob) {
+      intervalId = setInterval(handleResearch, 2000);
+    }
+  
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [isCronJob]);
 
   const containerStyle = useMemo(
     () => ({

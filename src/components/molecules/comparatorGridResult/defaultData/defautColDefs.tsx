@@ -14,7 +14,7 @@ export const defautColDefs = [
         </ButtonAtom>
       );
     },
-    maxWidth: 90,
+    maxWidth: 85,
     sortable: true,
     headerName: "",
   },
@@ -26,13 +26,24 @@ export const defautColDefs = [
   },
   {
     field: "estado",
-    maxWidth: 119,
+    maxWidth: 144,
     sortable: true,
     headerName: "Estado",
+    cellStyle: (params: any) => {
+      if (params.value === "Em processo") {
+        return { color: "#8C763E" };
+      } else if (params.value === "Completo") {
+        return { color: "#4992B1" };
+      } else if (params.value === "Error") {
+        return { color: "#ff0000" };
+      } else {
+        return { color: "#5E6D76" };
+      }
+    },
   },
   {
     field: "hotel",
-    maxWidth: 200,
+    maxWidth: 180,
     sortable: true,
     headerName: "Hotel",
   },

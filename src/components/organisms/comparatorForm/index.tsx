@@ -75,7 +75,6 @@ const ComparatorFormOrganism: React.FC = () => {
             repeatComparator={repeatComparator}
           />
           <ComparatorGridResultMolecule
-            fieldsData={fieldsData}
             setFieldsData={setFieldsData}
           />
         </MainContext.Provider>

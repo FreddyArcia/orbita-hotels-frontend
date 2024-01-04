@@ -1,22 +1,27 @@
-export const CronJobResearch = (fn: any, onChange: any) => {
+export const CronJobResearch = (
+  fn: () => Promise<any>
+): (() => void) => {
   let lastResult: any;
+  let interval: boolean = true;
 
-  const executeFunction = () => {
-    const result = fn();
-
-    // Si la promesa se resuelve o rechaza
-    Promise.resolve(result)
-      .then((newResult) => {
-        if (lastResult !== undefined && newResult !== lastResult) {
-          onChange(newResult);
-        } else {
-          lastResult = newResult;
-        }
-      })
-      .catch((error) => {
-        console.error('[Error CronJobResearch fallo]', error);
-      });
+  const executeFunction = async () => {
+    try {
+      const newResult = await fn();
+      if (lastResult !== undefined && newResult !== lastResult) {
+        return newResult
+      }
+      lastResult = newResult;
+    } catch (error) {
+      console.error("[Error] [CronJobResearch]", error);
+      if (interval) interval = false;
+      return error
+    }
   };
-
-  executeFunction();
+  return () => {
+    if (interval) {
+      setInterval(() => {
+        executeFunction();
+      }, 2000);
+    }
+  };
 };

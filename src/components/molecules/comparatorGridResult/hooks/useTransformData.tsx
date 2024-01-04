@@ -20,14 +20,44 @@ const countAdultsAndChildren = (
   return { adultCount, childCount };
 };
 
+const decoderStatus = (status: string) => {
+  let statusDecoded = "";
+  if (status === "finished") {
+    statusDecoded = "Completo";
+  } else if (status === "processing") {
+    statusDecoded = "Em processo";
+  } else if (status === "error") {
+    statusDecoded = "Error";
+  } else {
+    statusDecoded = "Sem Resultados";
+  }
+
+  return { statusDecoded };
+};
+
+const decoderBookingType = (bookingType: string) => {
+  let bookingTypeDecoded = "";
+  if (bookingType === "economic") {
+    bookingTypeDecoded = "Económico";
+  } else if (bookingType === "premium") {
+    bookingTypeDecoded = "Premium";
+  } else {
+    bookingTypeDecoded = " ";
+  }
+
+  return { bookingTypeDecoded };
+};
+
 const decoderPensionType = (pensionType: string) => {
-  let pensionTypeDecoded = '';
+  let pensionTypeDecoded = "";
 
   pension_type_options.forEach((item) => {
-    if(item.value === pensionType){pensionTypeDecoded = item.option};
+    if (item.value === pensionType) {
+      pensionTypeDecoded = item.option;
+    }
   });
 
-  return { pensionTypeDecoded }
+  return { pensionTypeDecoded };
 };
 
 export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
@@ -37,18 +67,18 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
     const { adultCount, childCount } = countAdultsAndChildren(
       item.distribution
     );
-    const { pensionTypeDecoded } = decoderPensionType(
-        item.pension_type ?? ''
-    );
+    const { statusDecoded } = decoderStatus(item.status ?? "");
+    const { bookingTypeDecoded } = decoderBookingType(item.booking_type ?? "");
+    const { pensionTypeDecoded } = decoderPensionType(item.pension_type ?? "");
     // Asegúrate de que todas las propiedades de TransformedData estén aquí
     return {
       action: item.id,
       time: formattedTime,
-      estado: item.status,
+      estado: statusDecoded,
       hotel: item.hotel,
       local: `${item.region}, ${item.country}`,
-      pensao: `${pensionTypeDecoded ?? ''}`,
-      reserva: item.booking_type,
+      pensao: `${pensionTypeDecoded ?? ""}`,
+      reserva: bookingTypeDecoded,
       checkinCheckout: `${item.check_in} - ${item.check_out}`,
       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
     };
