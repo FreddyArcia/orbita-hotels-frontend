@@ -88,15 +88,15 @@ const ComparatorGridResultMolecule = ({
       }
     });
     if (itemData) {
-      console.log('[handleGotoResult]', itemData)
+      console.log("[handleGotoResult]", itemData);
     }
-  }
+  };
 
   useEffect(() => {
     let intervalId: any;
-  
+
     const handleResearch = () => {
-      if (isCronJob) {
+      if (isCronJob && import.meta.env.MODE !== "development") {
         apiQueryResearch()
           .then((result) => {
             console.log("IsCronJob is running");
@@ -106,15 +106,17 @@ const ComparatorGridResultMolecule = ({
           .catch(() => {
             console.log("IsCronJob is not running");
             setIsCronJob(false);
-            setRowData(TransformData(fullData));
           });
+      } else if (import.meta.env.MODE === "development") {
+        setIsCronJob(false);
+        setRowData(TransformData(fullData));
       }
     };
-  
+
     if (isCronJob) {
       intervalId = setInterval(handleResearch, 2000);
     }
-  
+
     return () => {
       if (intervalId) clearInterval(intervalId);
     };
@@ -148,8 +150,8 @@ const ComparatorGridResultMolecule = ({
 
   const onCellClicked = (params: any) => {
     if (params.colDef.field !== "action") {
-      console.log('[onCellClicked]', params)
-      handleGotoResult(params.data.action)
+      console.log("[onCellClicked]", params);
+      handleGotoResult(params.data.action);
       // para luego navigateTo("/result");
     } else {
       handleRepit(params.data.action);
