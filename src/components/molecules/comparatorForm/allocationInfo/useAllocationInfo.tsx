@@ -169,8 +169,9 @@ const AllocationInfoModule = ({
               setFunction={handleAllocationPerRoom}
               max={8}
               min={0}
-              defaultStart={0}
+              defaultStart={1}
               resetValue={adultCount}
+              cleanValue={cleanValue}
             />
             <AddSubtractControlAtom
               position={i}
@@ -181,6 +182,7 @@ const AllocationInfoModule = ({
               min={0}
               defaultStart={0}
               resetValue={childCount}
+              cleanValue={cleanValue}
             />
             <GridAtom lg={12} direction="row" gap={1}>
               {addChildsAge(i)}
@@ -210,6 +212,9 @@ const AllocationInfoModule = ({
         distribution: defaultDistributionData,
       });
       setRoomQuantity(1);
+      let data = {quantity:0, position:0, isAdding:false, value:'child'}
+      handleAllocationPerRoom(data)
+      addChildsAge(0)
     }
   }, [cleanValue]);
 

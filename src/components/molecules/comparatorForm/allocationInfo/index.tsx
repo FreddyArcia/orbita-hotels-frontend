@@ -37,7 +37,7 @@ const AllocationInfoModule = ({
 
   useEffect(() => {
     if (cleanValue) {
-      setQuantityRooms(1);
+      setQuantityRooms(0);
       console.log('[cleanValue]', quantityRooms)
     }
   }, [cleanValue]);
@@ -57,6 +57,7 @@ const AllocationInfoModule = ({
           max={3}
           min={1}
           defaultStart={1}
+          cleanValue={cleanValue}
         />
         <GridAtom direction="row" lg={12} gap={2}>
           {roomsCard()}
