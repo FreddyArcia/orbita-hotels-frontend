@@ -29,8 +29,6 @@ const AllocationInfoModule = ({
 
   useEffect(() => {
     if (repeatComparator && !cleanValue) {
-
-      console.log('[repeatComparator]', quantityRooms)
       setQuantityRooms(fieldsData?.distribution?.length ?? quantityRooms);
     }
   }, [repeatComparator]);
@@ -38,7 +36,6 @@ const AllocationInfoModule = ({
   useEffect(() => {
     if (cleanValue) {
       setQuantityRooms(0);
-      console.log('[cleanValue]', quantityRooms)
     }
   }, [cleanValue]);
 

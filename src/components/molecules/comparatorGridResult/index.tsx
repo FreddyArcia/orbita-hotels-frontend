@@ -40,7 +40,6 @@ const repitFormData = (newDataFilds: ApiResponse) => {
     distribution: newDataFilds.distribution,
     checkInDate: newDataFilds.check_in,
     checkOutDate: newDataFilds.check_out,
-    roomType: newDataFilds.room_type,
   };
 };
 

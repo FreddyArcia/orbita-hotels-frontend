@@ -9,7 +9,6 @@ export const defaultResultApi = [
         "user_id": "automacao",
         "check_in": "2023-11-15",
         "check_out": "2023-12-22",
-        "room_type": "standard",
         "search_uuid": "3aa77ea6-87dd-4926-8bc9-be11a279f9e5",
         "booking_type": "economic",
         "distribution": [
@@ -25,7 +24,8 @@ export const defaultResultApi = [
                         "type": "adult",
                         "guestId": 2
                     },
-                ]
+                ],
+                "room_type": "standard",
             },
             {
                 "room": 2,
@@ -40,7 +40,8 @@ export const defaultResultApi = [
                         "guestId": 1
                     }
 
-                ]
+                ],
+                "room_type": "standard",
             },
             {
                 "room": 3,
@@ -54,7 +55,8 @@ export const defaultResultApi = [
                         "type": "child",
                         "guestId": 2
                     }
-                ]
+                ],
+                "room_type": "standard",
             }
         ],
         "pension_type": "BB",
@@ -70,7 +72,6 @@ export const defaultResultApi = [
         "user_id": "automacao",
         "check_in": "2023-12-09",
         "check_out": "2024-01-21",
-        "room_type": "Un lugal bonito",
         "search_uuid": "2010b8d5-a1bc-4d35-a1a4-85f34ecce343",
         "booking_type": "premium",
         "distribution": [
@@ -87,7 +88,8 @@ export const defaultResultApi = [
                         "type": "child",
                         "guestId": 2
                     }
-                ]
+                ],
+                "room_type": "standard",
             },
             {
                 "room": 2,
@@ -107,7 +109,8 @@ export const defaultResultApi = [
                         "type": "child",
                         "guestId": 3
                     }
-                ]
+                ],
+                "room_type": "standard",
             }
         ],
         "pension_type": "HB",

@@ -38,7 +38,7 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       item.distribution
     );
     const { pensionTypeDecoded } = decoderPensionType(
-        item.pension_type
+        item.pension_type ?? ''
     );
     // Asegúrate de que todas las propiedades de TransformedData estén aquí
     return {
@@ -47,7 +47,7 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       estado: item.status,
       hotel: item.hotel,
       local: `${item.region}, ${item.country}`,
-      pensao: `${pensionTypeDecoded}`,
+      pensao: `${pensionTypeDecoded ?? ''}`,
       reserva: item.booking_type,
       checkinCheckout: `${item.check_in} - ${item.check_out}`,
       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,

@@ -25,7 +25,7 @@ const Span = styled.span`
   margin-left: 4px;
 `
 
-const LabelAtom = ({
+export const LabelAtom = ({
   htmlFor,
   children,
   important=false,

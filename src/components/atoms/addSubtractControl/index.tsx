@@ -17,7 +17,7 @@ type AddSubtractControlAtomType = {
   resetValue?: number;
   cleanValue?: boolean;
 };
-const AddSubtractControlAtom = ({
+export const AddSubtractControlAtom = ({
   defaultStart,
   setFunction,
   label,

@@ -5,6 +5,8 @@ export interface DistributionData {
     type: string;
     guestId: number;
   }>;
+  room_type: string,
+
 }
 
 export interface ApiResponse {
@@ -15,13 +17,10 @@ export interface ApiResponse {
   country: string;
   booking_type: string;
   search_timestamp: string;
-  room_type: string;
-  // ... otros campos
   distribution: DistributionData[];
   check_in: string;
   check_out: string;
   pension_type: string | null;
-  // ... otros campos
 }
 
 

@@ -5,6 +5,7 @@ import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
 import { defaultDataForm, mandatoryFields } from "../../molecules/comparatorForm/defaultData";
 import { apiQueryComparator } from "../../../api/apiQuery";
 
+
 export type ComparatorFormData = {
   level?: string;
   hotel: string;
@@ -12,7 +13,6 @@ export type ComparatorFormData = {
   region: string;
   checkInDate?: string;
   checkOutDate?: string;
-  roomType?: string;
   pensionType?: string;
   distribution: Array<any>;
 };
@@ -41,6 +41,7 @@ const ComparatorFormOrganism: React.FC = () => {
 
   useEffect(() => {
     if (mandatoryFields(formData)) {
+      console.log('[From Data]', formData)
       apiQueryComparator(formData)
         .then((response) => {
           console.log("[Response] ->", response);

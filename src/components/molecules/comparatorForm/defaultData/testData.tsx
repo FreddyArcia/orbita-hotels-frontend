@@ -5,7 +5,8 @@ export const defaultDistributionData = [{
           type: 'adult', 
           age: 30
       }],
-      childCount: 0
+      childCount: 0,
+      room_type: '',
   }]
 
 export const defaultDataForm = {

@@ -36,7 +36,6 @@ const ComparatorFormMolecule = ({
       region: fieldsData.region,
       checkInDate: fieldsData.checkInDate,
       checkOutDate: fieldsData.checkOutDate,
-      roomType: fieldsData.roomType ?? "",
       pensionType: fieldsData.pensionType,
       distribution: fieldsData.distribution,
     });

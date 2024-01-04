@@ -62,7 +62,7 @@ const HotelInfoMolecule = ({
         <TitleAtom type="h2">Detalhes da Acomomodaçāo</TitleAtom>
       </GridAtom>
       <GridAtom direction="row" gap={2}>
-        <GridAtom lg={3} md={4} sm={4}>
+        <GridAtom lg={2} md={5.8} sm={4}>
           <LabelAtom htmlFor="hotel_input" important={true}>
             Hotel
           </LabelAtom>
@@ -79,7 +79,7 @@ const HotelInfoMolecule = ({
           />
         </GridAtom>
 
-        <GridAtom lg={3} md={4} sm={4}>
+        <GridAtom lg={2} md={5.8} sm={4}>
           <LabelAtom htmlFor="country_input" important={true}>
             País
           </LabelAtom>
@@ -96,7 +96,7 @@ const HotelInfoMolecule = ({
           />
         </GridAtom>
 
-        <GridAtom lg={3} md={4} sm={4}>
+        <GridAtom lg={2} md={5.8} sm={4}>
           <LabelAtom htmlFor="region_input" important={true}>
             Regiāo
           </LabelAtom>
@@ -124,19 +124,7 @@ const HotelInfoMolecule = ({
             setFieldsData({ ...fieldsData, checkOutDate: data })
           }
         />
-        <GridAtom lg={6.15} md={4} sm={6}>
-          <LabelAtom htmlFor="room_type_input">Tipo de Alojamento</LabelAtom>
-          <InputTextAtom
-            cleanValue={cleanValue}
-            id="room_type_input"
-            placeholder="e.g. Portugal"
-            defaultValue={fieldsData?.roomType}
-            onChangeCallback={(value: string | number) =>
-              setFieldsData({ ...fieldsData, roomType: value })
-            }
-          />
-        </GridAtom>
-        <GridAtom lg={3} md={4} sm={6}>
+        <GridAtom lg={2} md={5.8} sm={6}>
           <LabelAtom htmlFor="pension_type_select">Regime Pensāo</LabelAtom>
           <SelectAtom
             cleanValue={cleanValue}

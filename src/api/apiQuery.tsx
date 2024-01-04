@@ -10,7 +10,6 @@ export const apiQueryComparator = async (data: ComparatorFormData) => {
     checkInDate,
     checkOutDate,
     distribution,
-    roomType,
     level,
   } = data;
 
@@ -22,7 +21,6 @@ export const apiQueryComparator = async (data: ComparatorFormData) => {
       country: country,
       check_in: checkInDate,
       check_out: checkOutDate,
-      room_type: roomType,
       pension_type: pensionType,
       distribution: distribution,
       booking_type: level,
