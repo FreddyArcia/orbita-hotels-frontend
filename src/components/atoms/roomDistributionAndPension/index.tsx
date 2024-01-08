@@ -16,10 +16,12 @@ type RoomDistribution = {
 
 type StyleType = {
   nameClass?: string;
+  data?: any;
 }
 
 
-const StyleOne = ({nameClass}:StyleType) => {
+const StyleOne = ({nameClass, data}:StyleType) => {
+  console.log('[StyleOne]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={nameClass}>
           <GridAtom nameClass="columnRoomDistribution">
@@ -50,7 +52,8 @@ const StyleOne = ({nameClass}:StyleType) => {
   )
 }
 
-const StyleTow = ({nameClass}:StyleType) => {
+const StyleTow = ({nameClass, data}:StyleType) => {
+  console.log('[StyleTow]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={`styleTow ${nameClass}`}>
           <GridAtom nameClass="columnRoomDistribution" gap={1}>
@@ -92,12 +95,10 @@ const RoomDistributionAndPensionAtom = ({
 }: RoomDistribution) => {
 
   const renderRoomDistribution = (styleType:number) => {
-    if (data) {
-      return <TitleAtom type="h1">Tengo data</TitleAtom>;
-    } else if (styleType && styleType === 2){
-      return <StyleTow nameClass={nameClass}/>;
+    if (styleType && styleType === 2){
+      return <StyleTow nameClass={nameClass} data={data}/>;
     } else {
-      return <StyleOne nameClass={nameClass}/>;
+      return <StyleOne nameClass={nameClass} data={data}/>;
     }
   };
 

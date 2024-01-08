@@ -17,7 +17,7 @@ import {
   PopoverFiltersGrigAtom,
 } from "../../atoms";
 
-// para luego import { navigateTo } from "../../../utils";
+import { navigateTo } from "../../../utils";
 
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -31,6 +31,8 @@ import "./style.css";
 import { ApiResponse } from "./type";
 import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { MainContext } from "../../organisms/comparatorForm";
+import { useAtom } from "jotai";
+import { comparatorIdAtom, comparatorDataAtom } from "../../../store/";
 
 type ComparatorGridResultMoleculeType = {
   setFieldsData: any;
@@ -52,6 +54,9 @@ const repitFormData = (newDataFilds: ApiResponse) => {
 const ComparatorGridResultMolecule = ({
   setFieldsData,
 }: ComparatorGridResultMoleculeType) => {
+  const [, setComparatorId] = useAtom(comparatorIdAtom)
+  const [, setComparatorResult] = useAtom(comparatorDataAtom);
+  
   const propsContext = useContext(MainContext);
 
   const gridRef = useRef<AgGridReact>(null);
@@ -81,14 +86,25 @@ const ComparatorGridResultMolecule = ({
     }
   };
 
-  const handleGotoResult = (idRow: number) => {
+  const handleGotoResult = (data: any) => {
+    let idRow = data.action
+
     const itemData = fullData.find((item: any) => {
       if (item.id === idRow) {
         return item;
       }
     });
+
     if (itemData) {
-      console.log("[handleGotoResult]", itemData);
+      let id = itemData.search_uuid
+
+      setComparatorResult(data);
+      localStorage.setItem('comparatorResult', JSON.stringify(data));
+
+      setComparatorId(id)
+      localStorage.setItem('comparatorId', id);
+
+      navigateTo("/result");
     }
   };
 
@@ -103,8 +119,8 @@ const ComparatorGridResultMolecule = ({
             setFullData(result);
             setRowData(TransformData(result));
           })
-          .catch(() => {
-            console.log("IsCronJob is not running");
+          .catch((err) => {
+            console.warn("IsCronJob is not running", err);
             setIsCronJob(false);
           });
       } else if (import.meta.env.MODE === "development") {
@@ -150,9 +166,7 @@ const ComparatorGridResultMolecule = ({
 
   const onCellClicked = (params: any) => {
     if (params.colDef.field !== "action") {
-      console.log("[onCellClicked]", params);
-      handleGotoResult(params.data.action);
-      // para luego navigateTo("/result");
+      handleGotoResult(params.data);
     } else {
       handleRepit(params.data.action);
     }

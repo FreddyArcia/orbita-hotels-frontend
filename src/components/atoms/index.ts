@@ -14,3 +14,4 @@ export * from './title';
 export * from './container';
 export * from './label';
 export * from './addSubtractControl'
+export * from './dividingLine'

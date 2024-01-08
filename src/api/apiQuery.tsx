@@ -53,3 +53,13 @@ export const apiQueryReservationList = async () => {
   );
   return response_result;
 };
+
+export const apiComparatorGetResults = async (search_uuid: string) => {
+  const response_result = await executeWorkspaceScript(
+    "f/orbita/search_results_script",
+    {
+      search_uuid: search_uuid,
+    }
+  );
+  return response_result;
+};

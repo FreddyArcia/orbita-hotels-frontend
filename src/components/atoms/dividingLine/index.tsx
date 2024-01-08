@@ -1,18 +1,24 @@
-import './style.css'
-
+import "./style.css";
 
 type DividingLineAtomType = {
-    orientation?: string
-    style?: any
-    className?: string
-}
+  orientation?: string;
+  style?: any;
+  className?: string;
+};
 
-const DividingLineAtom = ({orientation, style, className}:DividingLineAtomType) => {
-    return <span 
-                className={`dividingLineAtom ${orientation === 'h' ? "horizontalOrientation" : ''} ${className}`}
-                style={{...style}}
-                
-            ></span>
-}
+export const DividingLineAtom = ({
+  orientation,
+  style,
+  className,
+}: DividingLineAtomType) => {
+  return (
+    <span
+      className={`dividingLineAtom ${
+        orientation === "h" ? "horizontalOrientation" : ""
+      } ${className}`}
+      style={{ ...style }}
+    ></span>
+  );
+};
 
-export default DividingLineAtom
+export default DividingLineAtom;

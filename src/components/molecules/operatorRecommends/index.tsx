@@ -21,7 +21,6 @@ const OperatorRecommendsMolecule = () => {
                 </GridAtom>
             </GridAtom>
             <OpetarorCardResultMolecule />
-            <OpetarorCardResultMolecule />
         </GridAtom>
     )
 }
