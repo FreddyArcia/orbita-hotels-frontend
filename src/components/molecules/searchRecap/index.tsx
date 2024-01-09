@@ -52,7 +52,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Pensão</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.pensao}</TitleAtom>
+          <TitleAtom type="h3">{comparatorData.pensao.length > 0 ? comparatorData.pensao : 'N/A'}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noMd" />
         <GridAtom

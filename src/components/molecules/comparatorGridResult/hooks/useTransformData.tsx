@@ -1,7 +1,7 @@
 import { pension_type_options } from "../../comparatorForm/hotelDetails";
 import { ApiResponse, TransformedData } from "../type";
 
-const countAdultsAndChildren = (
+export const countAdultsAndChildren = (
   distribution: { guests: Array<{ type: string }> }[]
 ) => {
   let adultCount = 0;
@@ -20,7 +20,7 @@ const countAdultsAndChildren = (
   return { adultCount, childCount };
 };
 
-const decoderStatus = (status: string) => {
+export const decoderStatus = (status: string) => {
   let statusDecoded = "";
   if (status === "finished") {
     statusDecoded = "Completo";
@@ -35,7 +35,7 @@ const decoderStatus = (status: string) => {
   return { statusDecoded };
 };
 
-const decoderBookingType = (bookingType: string) => {
+export const decoderBookingType = (bookingType: string) => {
   let bookingTypeDecoded = "";
   if (bookingType === "economic") {
     bookingTypeDecoded = "Económico";
@@ -47,8 +47,11 @@ const decoderBookingType = (bookingType: string) => {
 
   return { bookingTypeDecoded };
 };
-
-const decoderPensionType = (pensionType: string) => {
+export const convertDateFormat = (dateStr: string): string => {
+  const dateParts = dateStr.split("-");
+  return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+};
+export const decoderPensionType = (pensionType: string) => {
   let pensionTypeDecoded = "";
 
   pension_type_options.forEach((item) => {
@@ -79,7 +82,7 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       local: `${item.region}, ${item.country}`,
       pensao: `${pensionTypeDecoded ?? ""}`,
       reserva: bookingTypeDecoded,
-      checkinCheckout: `${item.check_in} - ${item.check_out}`,
+      checkinCheckout: `${convertDateFormat(item.check_in)} - ${convertDateFormat(item.check_out)}`,
       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
     };
   });

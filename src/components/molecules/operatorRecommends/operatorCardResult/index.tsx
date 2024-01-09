@@ -13,8 +13,13 @@ import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRound
 import TestImag from "../../../../assets/testResources/testImg.webp";
 import { navigateTo } from "../../../../utils";
 import { useAtom } from "jotai";
-import { comparatorIdAtom } from "../../../../store";
+import { comparatorDataAtom, comparatorIdAtom } from "../../../../store";
 import { apiComparatorGetResults } from "../../../../api/apiQuery";
+import {
+  HotelSelectedType,
+  hotelSelectedDataAtom,
+} from "../../../../store/hotelSelectedAtom";
+import { convertDateFormat, decoderPensionType } from "../../comparatorGridResult/hooks";
 
 interface RecommendedRoom {
   room_id: number;
@@ -34,14 +39,25 @@ interface Hotel {
 }
 
 const RenderCard = (dataToRender: any) => {
-  console.log("[2 RenderCard dataToRender]", dataToRender);
+  const [, setHotelSelectedData] = useAtom(hotelSelectedDataAtom);
+  
+
+  const handleHotelSelected = (data: HotelSelectedType) => {
+    if (data.operator.length > 0) {
+      setHotelSelectedData(data)
+      localStorage.setItem('hotelSelectedData', JSON.stringify(data));
+      navigateTo("/result/detail");
+    }
+  };
+  const [comparatorData] = useAtom(comparatorDataAtom);
+  //[2 RenderCard dataToRender] console.log("[2 RenderCard dataToRender]", dataToRender);
 
   const recommendedRooms: RecommendedRoom[] =
     dataToRender.hotel.recommended_results;
-  console.log("[3 RenderCard recommendedRooms]", recommendedRooms);
+  //[3 RenderCard recommendedRooms] console.log("[3 RenderCard recommendedRooms]", recommendedRooms);
 
   const recommendedRoomIds = recommendedRooms.map((room: any) => room.room_id);
-  console.log("[4 RenderCard recommendedRoomIds]", recommendedRoomIds);
+  //[4 RenderCard recommendedRoomIds] console.log("[4 RenderCard recommendedRoomIds]", recommendedRoomIds);
 
   const filteredRooms = dataToRender?.hotel?.distributions.map((hotel: any) => {
     const filteredHotelRooms = hotel.rooms.filter((room: any) =>
@@ -52,7 +68,7 @@ const RenderCard = (dataToRender: any) => {
       rooms: filteredHotelRooms,
     };
   });
-  console.log("[5 RenderCard filteredRooms]", filteredRooms);
+  //[5 RenderCard filteredRooms] console.log("[5 RenderCard filteredRooms]", filteredRooms);
 
   const currentDate = new Date();
 
@@ -63,16 +79,16 @@ const RenderCard = (dataToRender: any) => {
         .filter((date: any) => date > currentDate)
     )
   );
-  const nearestCancellationDate = new Date(Math.min.apply(null, futureCancellationDates))
-          .toISOString()
-          .split("T")[0]
-  const convertDateFormat = (dateStr: string): string => {
-      const dateParts = dateStr.split('-');
-      return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
-  };
-  const nearestCancellationDateFormatted = convertDateFormat(nearestCancellationDate);
+  const nearestCancellationDate = new Date(
+    Math.min.apply(null, futureCancellationDates)
+  )
+    .toISOString()
+    .split("T")[0];
+  const nearestCancellationDateFormatted = convertDateFormat(
+    nearestCancellationDate
+  );
 
-  console.log("[6 RenderCard cancellationDate]", nearestCancellationDateFormatted);
+  //[6 RenderCard cancellationDate] console.log("[6 RenderCard cancellationDate]", nearestCancellationDateFormatted);
 
   const totalPriceFiltered: number = filteredRooms.reduce(
     (acc: number, hotel: Hotel) => {
@@ -95,6 +111,22 @@ const RenderCard = (dataToRender: any) => {
     return url.replace(/^http:/, "https:");
   }
   const secureImgHotel = ensureHttps(imgHotel);
+  
+  const hotelSelectedData: HotelSelectedType = {
+    operator: dataToRender.operator,
+    hotel: {
+      hotel_name: dataToRender.hotel.hotel_name,
+      image: secureImgHotel,
+      localization: dataToRender.hotel.localization,
+      description: dataToRender.hotel.description,
+      distributions: filteredRooms,
+      stars: dataToRender.hotel.stars,
+      price: totalPriceFiltered,
+    },
+    pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type).pensionTypeDecoded,
+    checkinCheckout: comparatorData.checkinCheckout,
+    cancellationDate: nearestCancellationDateFormatted,
+  };
 
   return (
     <GridAtom direction="row" nameClass="opetarorCardResultMolecule" gap={2}>
@@ -162,7 +194,7 @@ const RenderCard = (dataToRender: any) => {
               padding: "4px 32px 4px 16px",
             }}
             onClick={() => {
-              navigateTo("/result/detail");
+              handleHotelSelected(hotelSelectedData);
             }}
             endIcon={
               <ArrowForwardIosRoundedIcon

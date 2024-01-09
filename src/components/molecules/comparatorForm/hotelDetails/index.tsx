@@ -21,9 +21,9 @@ type HousingInfoMoleculeType = {
 };
 
 export const pension_type_options = [
+  { option: "Só alojamento", value: "RO" },
   { option: "Pequeno-almoço", value: "BB" },
   { option: "Meia pensão", value: "HB" },
-  { option: "Só alojamento", value: "RO" },
   { option: "Pensão completa", value: "FB" },
   { option: "Tudo incluído", value: "AI" },
 ];

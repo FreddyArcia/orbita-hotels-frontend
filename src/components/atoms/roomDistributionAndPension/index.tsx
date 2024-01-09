@@ -5,6 +5,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import "./style.css";
 import { useAtom } from "jotai";
 import { comparatorDataAtom } from "../../../store";
+import { decoderPensionType } from "../../molecules/comparatorGridResult/hooks";
 
 type RoomDistribution = {
   data?: Array<any>;
@@ -91,7 +92,7 @@ export const RoomDistributionAndPensionAtom = ({
 
   const [comparatorData] = useAtom(comparatorDataAtom);
 
-  console.log('[RoomDistributionAndPensionAtom]', comparatorData)
+  console.log('[RoomDistributionAndPensionAtom]', comparatorData, data)
 
   const renderRoomDistribution = (styleType:number) => {
     if (styleType && styleType === 2){
@@ -101,9 +102,11 @@ export const RoomDistributionAndPensionAtom = ({
     }
   };
 
+  let pensionType:string = data ? data[0].rooms[0].pension_type : ''
+
   return (
     <GridAtom gap={2}>
-      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={comparatorData.pensao} />}
+      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={decoderPensionType(pensionType).pensionTypeDecoded} />}
       {showResume && (
         <IconTextAtom
           icon={PersonIcon}

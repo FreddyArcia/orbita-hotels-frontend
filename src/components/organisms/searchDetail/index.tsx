@@ -1,3 +1,4 @@
+import { useAtom } from "jotai";
 import {
   GridAtom,
   TitleAtom,
@@ -5,12 +6,15 @@ import {
   ContainerAtom,
 } from "../../atoms";
 import { SearchRecapMolecule, OperatorDetailMolecule } from "../../molecules";
+import { comparatorDataAtom } from "../../../store";
 
 const SearchDetailOrganisms = () => {
+  const [comparatorData] = useAtom(comparatorDataAtom)
+  
   return (
     <ContainerAtom>
       <GridAtom gap={7} p={2}>
-        <TitleAtom type="h1">Nome do Hotel</TitleAtom>
+        <TitleAtom type="h1">{comparatorData.hotel}</TitleAtom>
         <SearchRecapMolecule />
         <DividingLineAtom orientation="h" />
         <OperatorDetailMolecule />
