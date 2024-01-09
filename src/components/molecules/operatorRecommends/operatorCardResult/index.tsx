@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { 
-  ButtonAtom, 
-  GridAtom, 
-  TitleAtom, 
-  HotelOperatorAndStarsAtom, 
-  RoomDistributionAndPensionAtom
+import {
+  ButtonAtom,
+  GridAtom,
+  TitleAtom,
+  HotelOperatorAndStarsAtom,
+  RoomDistributionAndPensionAtom,
 } from "../../../atoms";
 import "./index.css";
 
@@ -34,40 +34,81 @@ interface Hotel {
 }
 
 const RenderCard = (dataToRender: any) => {
+  console.log("[2 RenderCard dataToRender]", dataToRender);
 
-  const recommendedRooms:RecommendedRoom[] = dataToRender.recommended_result;
+  const recommendedRooms: RecommendedRoom[] =
+    dataToRender.hotel.recommended_results;
+  console.log("[3 RenderCard recommendedRooms]", recommendedRooms);
+
   const recommendedRoomIds = recommendedRooms.map((room: any) => room.room_id);
+  console.log("[4 RenderCard recommendedRoomIds]", recommendedRoomIds);
 
   const filteredRooms = dataToRender?.hotel?.distributions.map((hotel: any) => {
-    const filteredHotelRooms = hotel.rooms.filter((room: any) => 
-        recommendedRoomIds.includes(room.id)
+    const filteredHotelRooms = hotel.rooms.filter((room: any) =>
+      recommendedRoomIds.includes(room.id)
     );
     return {
-        ...hotel,
-        rooms: filteredHotelRooms
+      ...hotel,
+      rooms: filteredHotelRooms,
     };
   });
+  console.log("[5 RenderCard filteredRooms]", filteredRooms);
 
-  const totalPriceFiltered: number = filteredRooms.reduce((acc: number, hotel: Hotel) => {
-    const priceSum: number = hotel.rooms.reduce((roomAcc: number, room: Room) => roomAcc + parseFloat(room.price), 0);
-    return acc + priceSum;
-  }, 0);
+  const currentDate = new Date();
 
-  console.log('[RenderCard]', recommendedRooms, filteredRooms);
+  const futureCancellationDates = filteredRooms.flatMap((hotel: any) =>
+    hotel.rooms.flatMap((room: any) =>
+      room.cancellation_terms
+        .map((term: any) => new Date(term.cancellation_date))
+        .filter((date: any) => date > currentDate)
+    )
+  );
+  const nearestCancellationDate = new Date(Math.min.apply(null, futureCancellationDates))
+          .toISOString()
+          .split("T")[0]
+  const convertDateFormat = (dateStr: string): string => {
+      const dateParts = dateStr.split('-');
+      return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+  };
+  const nearestCancellationDateFormatted = convertDateFormat(nearestCancellationDate);
+
+  console.log("[6 RenderCard cancellationDate]", nearestCancellationDateFormatted);
+
+  const totalPriceFiltered: number = filteredRooms.reduce(
+    (acc: number, hotel: Hotel) => {
+      const priceSum: number = hotel.rooms.reduce(
+        (roomAcc: number, room: Room) => roomAcc + parseFloat(room.price),
+        0
+      );
+      return acc + priceSum;
+    },
+    0
+  );
+
+  const imgHotel = dataToRender.hotel.image;
+
+  function ensureHttps(url: string) {
+    if (!url) return url;
+    if (url.startsWith("https://")) {
+      return url;
+    }
+    return url.replace(/^http:/, "https:");
+  }
+  const secureImgHotel = ensureHttps(imgHotel);
 
   return (
     <GridAtom direction="row" nameClass="opetarorCardResultMolecule" gap={2}>
       <GridAtom lg={2.8} md={2.7} sm={12} nameClass="referenceImage">
-        <img src={TestImag} alt="Test Img" />
+        <img src={secureImgHotel ?? TestImag} alt="Descripción de la imagen" />
       </GridAtom>
       <GridAtom lg={6} md={5} sm={7} gap={2} nameClass="dataContainer">
         <HotelOperatorAndStarsAtom
           useTag={true}
-          tagLabel={dataToRender?.operator ?? 'Operadora'}
+          tagLabel={dataToRender?.operator ?? "Operadora"}
           starsCuantity={dataToRender?.hotel?.stars ?? 4}
-          title={dataToRender?.hotel?.hotel_name ?? 'Nome do Hotel'}
+          title={dataToRender?.hotel?.hotel_name ?? "Nome do Hotel"}
         />
-        <RoomDistributionAndPensionAtom data={filteredRooms}/>
+        <RoomDistributionAndPensionAtom data={filteredRooms} />
       </GridAtom>
       <GridAtom
         lg={2.8}
@@ -102,7 +143,7 @@ const RenderCard = (dataToRender: any) => {
               textAlign: "right",
             }}
           >
-            Cancelamento até 05/09/2023
+            Cancelamento até {nearestCancellationDateFormatted ?? "..."}
           </TitleAtom>
         </GridAtom>
         <GridAtom
@@ -145,7 +186,8 @@ const OpetarorCardResultMolecule = () => {
     const getOperatorsApi = async (comparatorId: any) => {
       try {
         const result = await apiComparatorGetResults(comparatorId);
-        console.log('[getOperatorsApi result]', result);
+        console.log("[1 getOperatorsApi result]", result);
+
         setOperatorData(result);
       } catch (err) {
         console.log(err);
@@ -157,8 +199,13 @@ const OpetarorCardResultMolecule = () => {
     }
   }, [comparatorId]);
 
-
-  return <>{operatorData.map((item: any) => <RenderCard key={item.id} {...item}/>)}</>;
+  return (
+    <>
+      {operatorData.map((item: any) => (
+        <RenderCard key={item.id} {...item} />
+      ))}
+    </>
+  );
 };
 
 export default OpetarorCardResultMolecule;

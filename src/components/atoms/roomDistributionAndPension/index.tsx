@@ -3,6 +3,8 @@ import coffeeCupIcon from "../../../assets/icons/coffeeCupIcon.svg";
 import bedIcon from "../../../assets/icons/bedIcon.svg";
 import PersonIcon from "@mui/icons-material/Person";
 import "./style.css";
+import { useAtom } from "jotai";
+import { comparatorDataAtom } from "../../../store";
 
 type RoomDistribution = {
   data?: Array<any>;
@@ -86,6 +88,11 @@ export const RoomDistributionAndPensionAtom = ({
   nameClass,
   styleType,
 }: RoomDistribution) => {
+
+  const [comparatorData] = useAtom(comparatorDataAtom);
+
+  console.log('[RoomDistributionAndPensionAtom]', comparatorData)
+
   const renderRoomDistribution = (styleType:number) => {
     if (styleType && styleType === 2){
       return <StyleTow nameClass={nameClass} data={data}/>;
@@ -96,11 +103,11 @@ export const RoomDistributionAndPensionAtom = ({
 
   return (
     <GridAtom gap={2}>
-      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label="Pequeno-almoço" />}
+      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={comparatorData.pensao} />}
       {showResume && (
         <IconTextAtom
           icon={PersonIcon}
-          label="3 quartos, 4  adultos, 2 crianças"
+          label={comparatorData.distribuicao}
         />
       )}
       {renderRoomDistribution(styleType!)}
