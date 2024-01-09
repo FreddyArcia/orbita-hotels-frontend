@@ -49,7 +49,7 @@ function a11yProps(index: number) {
   };
 }
 
-const OperatorDetailMolecule = () => {
+export const OperatorDetailMolecule = () => {
   const [editRooms, setEditRooms] = useState(false);
 
   const [value, setValue] = useState(0);

@@ -4,8 +4,7 @@ import {
   DividingLineAtom,
   ContainerAtom,
 } from "../../atoms";
-import SearchRecapMolecule from "../../molecules/searchRecap";
-import OperatorDetailMolecule from "../../molecules/operatorDetail";
+import { SearchRecapMolecule, OperatorDetailMolecule } from "../../molecules";
 
 const SearchDetailOrganisms = () => {
   return (

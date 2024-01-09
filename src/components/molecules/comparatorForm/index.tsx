@@ -13,7 +13,7 @@ type ComparatorFormMoleculeType = {
   setFieldsData: any;
   repeatComparator: boolean;
 };
-const ComparatorFormMolecule = ({
+export const ComparatorFormMolecule = ({
   fieldsData,
   setFieldsData,
   repeatComparator,

@@ -51,7 +51,7 @@ const repitFormData = (newDataFilds: ApiResponse) => {
   };
 };
 
-const ComparatorGridResultMolecule = ({
+export const ComparatorGridResultMolecule = ({
   setFieldsData,
 }: ComparatorGridResultMoleculeType) => {
   const [, setComparatorId] = useAtom(comparatorIdAtom)

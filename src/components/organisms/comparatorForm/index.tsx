@@ -1,10 +1,14 @@
 import { createContext, useEffect, useMemo, useState } from "react";
 import { TitleAtom, GridAtom, ContainerAtom } from "../../atoms";
-import ComparatorFormMolecule from "../../molecules/comparatorForm";
-import ComparatorGridResultMolecule from "../../molecules/comparatorGridResult";
-import { defaultDataForm, mandatoryFields } from "../../molecules/comparatorForm/defaultData";
+import {
+  ComparatorFormMolecule,
+  ComparatorGridResultMolecule,
+} from "../../molecules";
+import {
+  defaultDataForm,
+  mandatoryFields,
+} from "../../molecules/comparatorForm/defaultData";
 import { apiQueryComparator } from "../../../api/apiQuery";
-
 
 export type ComparatorFormData = {
   level?: string;
@@ -41,7 +45,7 @@ const ComparatorFormOrganism: React.FC = () => {
 
   useEffect(() => {
     if (mandatoryFields(formData)) {
-      console.log('[From Data]', formData)
+      console.log("[From Data]", formData);
       apiQueryComparator(formData)
         .then((response) => {
           console.log("[Response] ->", response);
@@ -74,9 +78,7 @@ const ComparatorFormOrganism: React.FC = () => {
             setFieldsData={setFieldsData}
             repeatComparator={repeatComparator}
           />
-          <ComparatorGridResultMolecule
-            setFieldsData={setFieldsData}
-          />
+          <ComparatorGridResultMolecule setFieldsData={setFieldsData} />
         </MainContext.Provider>
       </GridAtom>
     </ContainerAtom>

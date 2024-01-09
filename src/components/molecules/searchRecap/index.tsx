@@ -5,7 +5,7 @@ import { useAtom } from "jotai";
 import { comparatorDataAtom } from "../../../store";
 import { navigateTo } from "../../../utils";
 
-const SearchRecapMolecule = () => {
+export const SearchRecapMolecule = () => {
   const [comparatorData] = useAtom(comparatorDataAtom);
   let [checkin, checkout] = comparatorData.checkinCheckout.split(" - ");
 
