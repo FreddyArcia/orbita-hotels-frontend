@@ -10,7 +10,7 @@ type HotelOperatorAndStarsAtomType = {
   title?: string;
 };
 
-const HotelOperatorAndStarsAtom = ({
+export const HotelOperatorAndStarsAtom = ({
   useTag,
   tagLabel,
   starsCuantity,
@@ -46,7 +46,7 @@ const HotelOperatorAndStarsAtom = ({
             renderStars(starsCuantity)
         }
         {
-            starsCuantity > 5 && <span style={{position: 'relative', top: 2, left: 3}}>(+{starsCuantity - 5})</span>
+            starsCuantity > 5 && <span style={{fontSize: '12px',position: 'relative', top: 2, left: 3}}>(+{starsCuantity - 5})</span>
         }
         </GridAtom>
       </GridAtom>

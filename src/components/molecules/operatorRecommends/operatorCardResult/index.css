@@ -31,6 +31,7 @@
 .priceAndActionContainer {
     min-height: 160px;
     align-items: flex-end;
+    gap: calc(8px * 10);
 }
 @media screen and (max-width: 1199px) {
     .MuiGrid-root.opetarorCardResultMolecule {

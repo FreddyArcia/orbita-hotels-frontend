@@ -13,5 +13,8 @@ export * from './tag';
 export * from './title';
 export * from './container';
 export * from './label';
-export * from './addSubtractControl'
-export * from './dividingLine'
+export * from './addSubtractControl';
+export * from './dividingLine';
+export * from './hotelOperatorAndStars';
+export * from './roomDistributionAndPension';
+export * from './iconText';

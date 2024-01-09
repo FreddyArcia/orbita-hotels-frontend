@@ -10,7 +10,7 @@ type InconTextAtomType = {
   bold?: boolean;
 };
 
-const IconTextAtom = ({ icon, label, bold }: InconTextAtomType) => {
+export const IconTextAtom = ({ icon, label, bold }: InconTextAtomType) => {
   const isIconComponent = typeof icon === "string";
 
   return (

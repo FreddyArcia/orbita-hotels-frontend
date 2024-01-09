@@ -18,7 +18,7 @@ const CheckOutSideBarMolecule = () => {
           <HotelOperatorAndStarsAtom
             useTag={true}
             tagLabel="Nome do operador"
-            starsCuantity={7}
+            starsCuantity={4}
             title="Nome do Hotel"
           />
           <IconTextAtom

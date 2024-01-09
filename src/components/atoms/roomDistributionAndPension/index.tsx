@@ -1,11 +1,8 @@
-import GridAtom from "../grid";
+import {GridAtom, TitleAtom, IconTextAtom, DividingLineAtom} from "../";
 import coffeeCupIcon from "../../../assets/icons/coffeeCupIcon.svg";
 import bedIcon from "../../../assets/icons/bedIcon.svg";
 import PersonIcon from "@mui/icons-material/Person";
-import IconTextAtom from "../iconText";
 import "./style.css";
-import TitleAtom from "../title";
-import DividingLine from "../dividingLine";
 
 type RoomDistribution = {
   data?: Array<any>;
@@ -19,36 +16,32 @@ type StyleType = {
   data?: any;
 }
 
-
 const StyleOne = ({nameClass, data}:StyleType) => {
   console.log('[StyleOne]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={nameClass}>
-          <GridAtom nameClass="columnRoomDistribution">
-            <IconTextAtom icon={bedIcon} label="Doble Room" bold={true} />
-            <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
-              <span>2 Adultos</span>
-              <span>2 Crianças</span>
+        {data ? data.map((item: any)=>{
+          const substringToRemove = " - Tarifa Empaquetada";
+          const cleanedString = item.rooms[0].room_type.replace(substringToRemove, "");
+          return (
+            <GridAtom key={item.id} nameClass="columnRoomDistribution">
+              <IconTextAtom icon={bedIcon} label={cleanedString} bold={true} />
+              <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
+                {item.number_of_adults > 0 && <span>{item.number_of_adults} Adultos</span>}
+                {item.number_of_children > 0 && <span>{item.number_of_children} Crianças</span>}
+              </GridAtom>
             </GridAtom>
-          </GridAtom>
-          <GridAtom nameClass="columnRoomDistribution">
-            <IconTextAtom
-              icon={bedIcon}
-              label="Premiun com vista"
-              bold={true}
-            />
-            <GridAtom style={{ padding: "4px 0 0 26px" }}>
-              <span>1 Adultos</span>
-            </GridAtom>
-          </GridAtom>
-
-          <GridAtom nameClass="columnRoomDistribution">
-            <IconTextAtom icon={bedIcon} label="Twin Room" bold={true} />
-            <GridAtom style={{ padding: "4px 0 0 26px" }}>
-              <span>1 Adultos</span>
-            </GridAtom>
-          </GridAtom>
-        </GridAtom>
+          )
+          }) : (<GridAtom nameClass="columnRoomDistribution">
+                  <IconTextAtom icon={bedIcon} label={'Nome do Quarto'} bold={true} />
+                  <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
+                    <span>2 Adultos</span>
+                    <span>2 Crianças</span>
+                  </GridAtom>
+                </GridAtom>
+              )
+        }
+    </GridAtom>
   )
 }
 
@@ -56,44 +49,43 @@ const StyleTow = ({nameClass, data}:StyleType) => {
   console.log('[StyleTow]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={`styleTow ${nameClass}`}>
-          <GridAtom nameClass="columnRoomDistribution" gap={1}>
-            <TitleAtom type="h3">
-              Nome do Quarto
-            </TitleAtom>
-            <GridAtom gap={0.3}>
-              <span>2 Adultos</span>
-              <span>2 Crianças</span>
-            </GridAtom>
-          </GridAtom>
-          <DividingLine />
-          <GridAtom nameClass="columnRoomDistribution" gap={1}>
-            <TitleAtom type="h3">
-              Nome do Quarto
-            </TitleAtom>
-            <GridAtom>
-              <span>1 Adultos</span>
-            </GridAtom>
-          </GridAtom>
-          <DividingLine />
-          <GridAtom nameClass="columnRoomDistribution" gap={1}>
-            <TitleAtom type="h3">
-              Nome do Quarto
-            </TitleAtom>
-            <GridAtom>
-              <span>1 Adultos</span>
-            </GridAtom>
-          </GridAtom>
+      <GridAtom nameClass="columnRoomDistribution" gap={1}>
+        <TitleAtom type="h3">
+          Nome do Quarto
+        </TitleAtom>
+        <GridAtom gap={0.3}>
+          <span>2 Adultos</span>
+          <span>2 Crianças</span>
         </GridAtom>
+      </GridAtom>
+      <DividingLineAtom />
+      <GridAtom nameClass="columnRoomDistribution" gap={1}>
+        <TitleAtom type="h3">
+          Nome do Quarto
+        </TitleAtom>
+        <GridAtom>
+          <span>1 Adultos</span>
+        </GridAtom>
+      </GridAtom>
+      <DividingLineAtom />
+      <GridAtom nameClass="columnRoomDistribution" gap={1}>
+        <TitleAtom type="h3">
+          Nome do Quarto
+        </TitleAtom>
+        <GridAtom>
+          <span>1 Adultos</span>
+        </GridAtom>
+      </GridAtom>
+    </GridAtom>
   )
 }
 
-const RoomDistributionAndPensionAtom = ({
+export const RoomDistributionAndPensionAtom = ({
   data,
   showResume,
   nameClass,
   styleType,
 }: RoomDistribution) => {
-
   const renderRoomDistribution = (styleType:number) => {
     if (styleType && styleType === 2){
       return <StyleTow nameClass={nameClass} data={data}/>;

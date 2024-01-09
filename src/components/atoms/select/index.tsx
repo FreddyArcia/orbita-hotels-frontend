@@ -16,7 +16,7 @@ type SelectAtomType = {
   defaultValue?: string;
 };
 
-const SelectAtom = ({
+export const SelectAtom = ({
   cleanValue,
   id,
   name,
