@@ -2,9 +2,11 @@ import styled from "styled-components";
 import { ICellRendererParams } from "ag-grid-community";
 import CreateRoundedIcon from "@mui/icons-material/CreateRounded";
 import "./style.css";
-import TitleAtom from "../../atoms/title";
-import GridAtom from "../../atoms/grid";
-import RoomDistributionAndPensionAtom from "../../atoms/roomDistributionAndPension";
+import {
+  GridAtom,
+  TitleAtom,
+  RoomDistributionAndPensionAtom,
+} from "../../atoms";
 
 // Styled-components definitions
 const FullWidthPanel = styled.div`

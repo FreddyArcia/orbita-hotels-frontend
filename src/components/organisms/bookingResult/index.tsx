@@ -1,15 +1,14 @@
-import ContainerAtom from "../../atoms/container";
-import GridAtom from "../../atoms/grid";
+import { GridAtom, ContainerAtom } from "../../atoms";
 import ResultBottomMolecule from "../../molecules/bookingResultBottom";
 import ResultTopMolecule from "../../molecules/bookingResultTop";
 
 const BookingResultOrganism = () => {
   return (
     <ContainerAtom>
-        <GridAtom gap={10} justifyContent="center" alignItems="center">
-            <ResultTopMolecule />
-            <ResultBottomMolecule />
-        </GridAtom>
+      <GridAtom gap={10} justifyContent="center" alignItems="center">
+        <ResultTopMolecule />
+        <ResultBottomMolecule />
+      </GridAtom>
     </ContainerAtom>
   );
 };

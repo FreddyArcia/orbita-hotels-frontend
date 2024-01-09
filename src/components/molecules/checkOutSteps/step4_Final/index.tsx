@@ -1,11 +1,8 @@
-import GridAtom from "../../../atoms/grid";
+import { GridAtom, TitleAtom, DialogAtom } from "../../../atoms";
 import AirPlaneIconAnimation from "../../../../assets/icons/airplaneIconAnimation.svg";
 import PlanetIconAnimation from "../../../../assets/icons/planetIconAnimation.svg";
-import TitleAtom from "../../../atoms/title";
 import "./style.css";
 import { useEffect, useState } from "react";
-import DialogAtom from "../../../atoms/dialog";
-
 
 const FinalStep = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);

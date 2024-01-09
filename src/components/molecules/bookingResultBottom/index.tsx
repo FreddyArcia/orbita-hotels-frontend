@@ -1,19 +1,18 @@
-import GridAtom from "../../atoms/grid";
-import HotelOperatorAndStarsAtom from "../../atoms/hotelOperatorAndStars";
-import IconTextAtom from "../../atoms/iconText";
+import {
+  GridAtom,
+  HotelOperatorAndStarsAtom,
+  IconTextAtom,
+  RoomDistributionAndPensionAtom,
+  TitleAtom,
+  DividingLineAtom,
+} from "../../atoms";
 import pingIcon from "../../../assets/icons/pingIcon.svg";
 import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import "./style.css";
-import RoomDistributionAndPensionAtom from "../../atoms/roomDistributionAndPension";
-import TitleAtom from "../../atoms/title";
-import DividingLine from "../../atoms/dividingLine";
 
 const ResultBottomMolecule = () => {
   return (
-    <GridAtom
-      direction="row"
-      nameClass="resultBottomMolecule"
-    >
+    <GridAtom direction="row" nameClass="resultBottomMolecule">
       <GridAtom nameClass="boxOne" gap={1}>
         <HotelOperatorAndStarsAtom useTag={true} starsCuantity={4} />
         <IconTextAtom
@@ -22,7 +21,7 @@ const ResultBottomMolecule = () => {
         />
       </GridAtom>
 
-      <DividingLine className="noMobile"/>
+      <DividingLineAtom className="noMobile" />
 
       <GridAtom nameClass="boxTwo" gap={1}>
         <IconTextAtom
@@ -36,7 +35,7 @@ const ResultBottomMolecule = () => {
         />
       </GridAtom>
 
-      <DividingLine className="noTablet"/>
+      <DividingLineAtom className="noTablet" />
 
       <GridAtom nameClass="boxThree">
         <GridAtom direction="row" alignItems="flex-start">
@@ -46,8 +45,18 @@ const ResultBottomMolecule = () => {
               IVA incluido
             </TitleAtom>
           </GridAtom>
-          <GridAtom xs={6} alignItems="flex-end" style={{ textAlign: "right", marginTop: '3px', fontStyle: 'italic',}}>
-            <TitleAtom type="h3" style={{color: '#171F23'}}>4139.61 €</TitleAtom>
+          <GridAtom
+            xs={6}
+            alignItems="flex-end"
+            style={{
+              textAlign: "right",
+              marginTop: "3px",
+              fontStyle: "italic",
+            }}
+          >
+            <TitleAtom type="h3" style={{ color: "#171F23" }}>
+              4139.61 €
+            </TitleAtom>
           </GridAtom>
         </GridAtom>
       </GridAtom>

@@ -3,7 +3,7 @@ import styled, { css } from "styled-components";
 import { navigateTo } from "../../../utils";
 import { useLocation } from "react-router-dom";
 import windmillLogo from "../../../assets/Orbita-logo.png";
-import GridAtom from "../../atoms/grid";
+import { GridAtom } from "../../atoms";
 import StepperAtom, { StepperAtomType } from "../../atoms/stepper";
 import "./style.css";
 
@@ -115,7 +115,11 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
         layoutType === 2 ? "sibarActive stepperActive" : ""
       }`}
     >
-      <button onClick={()=>{navigateTo('/')}}>
+      <button
+        onClick={() => {
+          navigateTo("/");
+        }}
+      >
         <img
           src={windmillLogo}
           width={248}

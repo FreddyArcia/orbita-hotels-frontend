@@ -1,7 +1,9 @@
-import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
-import DividingLineAtom from "../../atoms/dividingLine";
-import ContainerAtom from "../../atoms/container";
+import {
+  GridAtom,
+  TitleAtom,
+  DividingLineAtom,
+  ContainerAtom,
+} from "../../atoms";
 import SearchRecapMolecule from "../../molecules/searchRecap";
 import OperatorDetailMolecule from "../../molecules/operatorDetail";
 

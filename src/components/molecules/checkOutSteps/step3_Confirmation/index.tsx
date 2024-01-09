@@ -1,5 +1,4 @@
-import GridAtom from "../../../atoms/grid";
-import TitleAtom from "../../../atoms/title";
+import { GridAtom, TitleAtom } from "../../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
 const ConfirmationMolecule = () => {

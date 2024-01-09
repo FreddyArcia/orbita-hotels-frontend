@@ -1,7 +1,5 @@
 import { navigateTo } from "../../../utils";
-import ButtonAtom from "../../atoms/button";
-import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
+import { ButtonAtom, GridAtom, TitleAtom } from "../../atoms";
 import mbMultibancoBigLogo from "../../../assets/icons/mbMultibancoGigLogo.svg";
 
 const ResultTopMolecule = () => {
@@ -13,7 +11,7 @@ const ResultTopMolecule = () => {
         style={{ flex: "none" }}
         gap={2}
       >
-        <TitleAtom type="h1" style={{ fontSize: 32, textAlign: 'center' }}>
+        <TitleAtom type="h1" style={{ fontSize: 32, textAlign: "center" }}>
           Reserva efetuada com sucesso!
         </TitleAtom>
         <ButtonAtom

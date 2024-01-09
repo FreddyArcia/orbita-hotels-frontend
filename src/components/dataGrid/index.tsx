@@ -8,7 +8,7 @@ import {
   import 'ag-grid-community/styles/ag-grid.css';
   import 'ag-grid-community/styles/ag-theme-alpine.css';
   
-  const DataGrid = () => {
+  export const DataGrid = () => {
     const gridRef = useRef<AgGridReact | null>(null);
     const containerStyle = useMemo(() => ({ width: 'calc(100% + 1px)', height: '45vh' }), []);
     const gridStyle = useMemo(() => ({ height: '100%', width: '100%' }), []);

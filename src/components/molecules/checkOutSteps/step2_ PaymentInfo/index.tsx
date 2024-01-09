@@ -1,11 +1,13 @@
 import { useContext, useState } from "react";
-import GridAtom from "../../../atoms/grid";
+import {
+  GridAtom,
+  TitleAtom,
+  DividingLineAtom,
+  CheckBoxAtom,
+  PaymentMethodsTagsAtom,
+} from "../../../atoms";
 import { MainContext } from "..";
-import TitleAtom from "../../../atoms/title";
 import { Box } from "@mui/material";
-import DividingLineAtom from "../../../atoms/dividingLine";
-import CheckBoxAtom from "../../../atoms/checkbox";
-import { PaymentMethodsTagsAtom } from "../../../atoms/paymentMethods";
 import { CreditCardFields, MbWayFields } from "./renderFields";
 
 const PaymentInfoMolecule = () => {

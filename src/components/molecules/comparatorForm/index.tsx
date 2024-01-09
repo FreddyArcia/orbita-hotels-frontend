@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
-import ButtonAtom from "../../atoms/button";
+import { GridAtom, ButtonAtom } from "../../atoms";
 import { Box, Grid } from "@mui/material";
-import GridAtom from "../../atoms/grid";
 import { DayValue } from "../modern-calendar-datepicker";
 import { MainContext } from "../../organisms/comparatorForm";
 import BookingInfoMolecule from "./bookingInfo";
@@ -19,7 +18,6 @@ const ComparatorFormMolecule = ({
   setFieldsData,
   repeatComparator,
 }: ComparatorFormMoleculeType) => {
-
   const propsContext = useContext(MainContext);
 
   const [checkInDate, setCheckInDate] = useState<DayValue>(null);
@@ -55,7 +53,7 @@ const ComparatorFormMolecule = ({
 
     setCheckInDate(null);
     setCheckOutDate(null);
-    
+
     setFieldsData(defaultDataForm);
 
     propsContext?.upDateFormData(defaultDataForm);

@@ -1,9 +1,6 @@
-import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
+import { GridAtom, TitleAtom, ButtonAtom, SelectAtom } from "../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
-import ButtonAtom from "../../atoms/button";
-import SelectAtom from "../../atoms/select";
 
 type PreviewRoomDistMoleculeType = {
   editRooms: boolean;
@@ -31,25 +28,31 @@ const PreviewRoomDistMolecule = ({
               </ButtonAtom>
             )}
           </TitleAtom>
-          {editRooms && (<GridAtom nameClass="BTNControls" direction="row" justifyContent="flex-end">
-            <ButtonAtom
-              variant="outlined"
-              onClick={() => {
-                setEditRooms(false);
-              }}
-              className="linkStyle"
+          {editRooms && (
+            <GridAtom
+              nameClass="BTNControls"
+              direction="row"
+              justifyContent="flex-end"
             >
-              Cancelar
-            </ButtonAtom>
-            <ButtonAtom
-              variant="outlined"
-              onClick={() => {
-                setEditRooms(false);
-              }}
-            >
-              Guardar
-            </ButtonAtom>
-          </GridAtom>)}
+              <ButtonAtom
+                variant="outlined"
+                onClick={() => {
+                  setEditRooms(false);
+                }}
+                className="linkStyle"
+              >
+                Cancelar
+              </ButtonAtom>
+              <ButtonAtom
+                variant="outlined"
+                onClick={() => {
+                  setEditRooms(false);
+                }}
+              >
+                Guardar
+              </ButtonAtom>
+            </GridAtom>
+          )}
         </GridAtom>
         <GridAtom nameClass="PRDColumn" direction="row">
           <TitleAtom type={"h3"}>Distribuição</TitleAtom>

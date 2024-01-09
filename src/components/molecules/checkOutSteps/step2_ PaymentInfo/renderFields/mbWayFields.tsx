@@ -1,6 +1,4 @@
-import GridAtom from "../../../../atoms/grid";
-import InputText from "../../../../atoms/inputText";
-import LabelAtom from "../../../../atoms/label";
+import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 
 export const MbWayFields = () => {
   return (
@@ -9,7 +7,7 @@ export const MbWayFields = () => {
         <LabelAtom htmlFor="ip_mbWay_phone" important={true}>
           Número de Telefone
         </LabelAtom>
-        <InputText
+        <InputTextAtom
           id="ip_mbWay_phone"
           type="number"
           placeholder="e.g. 000 000 000"

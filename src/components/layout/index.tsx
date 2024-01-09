@@ -1,9 +1,7 @@
 import React, { ReactElement } from "react"
 import NavBar from "./navTabs"
-import GridAtom from "../atoms/grid"
-import SideBarAtom from "../atoms/sideBar"
+import {GridAtom, SideBarAtom, StepperAtomType} from "../atoms"
 import './style.css'
-import { StepperAtomType } from "../atoms/stepper"
 
 export type LayoutType = {
     children: React.ReactNode

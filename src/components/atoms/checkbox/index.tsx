@@ -10,7 +10,7 @@ type CheckBoxAtomType = {
   onChangeCallback: (value: boolean) => void | undefined;
 };
 
-const CheckBoxAtom = ({
+export const CheckBoxAtom = ({
   label,
   checked,
   className,

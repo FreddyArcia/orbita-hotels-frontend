@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { navigateTo } from "../../../utils";
 import { AgGridReact } from "ag-grid-react";
-import ContainerAtom from "../../atoms/container";
-import InputText from "../../atoms/inputText";
-import ButtonAtom from "../../atoms/button";
-import TitleAtom from "../../atoms/title";
-import GridAtom from "../../atoms/grid";
+import {
+  GridAtom,
+  TitleAtom,
+  ButtonAtom,
+  InputTextAtom,
+  ContainerAtom,
+} from "../../atoms";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 
 import FullWidthCellRenderer from "./fullWidthCellRenderer";
@@ -137,7 +139,7 @@ const BookingsOrganism = () => {
               style={{ flex: "auto", width: "initial" }}
             >
               <GridAtom lg={5} md={3} sm={3}>
-                <InputText
+                <InputTextAtom
                   id="filter-text-box"
                   type="text"
                   onChangeCallback={onFilterTextBoxChanged}

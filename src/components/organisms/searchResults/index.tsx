@@ -1,8 +1,10 @@
-import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
-import DividingLineAtom from "../../atoms/dividingLine";
+import {
+  GridAtom,
+  TitleAtom,
+  DividingLineAtom,
+  ContainerAtom,
+} from "../../atoms";
 import OperatorRecommendsMolecule from "../../molecules/operatorRecommends";
-import ContainerAtom from "../../atoms/container";
 import SearchRecapMolecule from "../../molecules/searchRecap";
 
 const SearchResultsOrganisms = () => {

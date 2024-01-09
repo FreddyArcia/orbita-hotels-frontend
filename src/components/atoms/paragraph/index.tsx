@@ -4,7 +4,7 @@ export type ParagraphAtomType = {
     children?: React.ReactNode;
 }
 
-const ParagraphAtom = ({children}: ParagraphAtomType) => {
+export const ParagraphAtom = ({children}: ParagraphAtomType) => {
   return <p className="paragraphAtom">{children}</p>;
 };
 

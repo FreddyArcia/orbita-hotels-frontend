@@ -7,7 +7,7 @@ type AccordionAtomType = {
   data: [{ id: string, header: React.ReactNode, content: React.ReactNode }];
 };
 
-const AccordionAtom = ({ data }: AccordionAtomType) => {
+export const AccordionAtom = ({ data }: AccordionAtomType) => {
   const renderItemsAccordion = () => {
     return data.map((item) => (
       <Accordion key={item.id} className="accordionAtom">

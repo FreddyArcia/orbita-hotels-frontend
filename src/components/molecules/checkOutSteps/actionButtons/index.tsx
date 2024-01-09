@@ -1,5 +1,4 @@
-import ButtonAtom from "../../../atoms/button";
-import GridAtom from "../../../atoms/grid";
+import {GridAtom, ButtonAtom} from "../../../atoms";
 import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 

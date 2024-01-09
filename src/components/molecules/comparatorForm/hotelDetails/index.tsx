@@ -1,9 +1,11 @@
-import GridAtom from "../../../atoms/grid";
-import InputTextAtom from "../../../atoms/inputText";
-import LabelAtom from "../../../atoms/label";
-import SelectAtom from "../../../atoms/select";
+import {
+  GridAtom,
+  TitleAtom,
+  LabelAtom,
+  SelectAtom,
+  InputTextAtom,
+} from "../../../atoms";
 import { ComparatorFormData } from "../../../organisms/comparatorForm";
-import TitleAtom from "../../../atoms/title";
 import DateInputsAtom, { DayValue } from "../../../atoms/inputDate";
 import { useEffect } from "react";
 
@@ -36,7 +38,6 @@ const HotelInfoMolecule = ({
   checkOutDate,
   setCheckOutDate,
 }: HousingInfoMoleculeType) => {
-
   useEffect(() => {
     if (fieldsData?.checkInDate && fieldsData?.checkOutDate) {
       let newCheckInDate = new Date(fieldsData.checkInDate);

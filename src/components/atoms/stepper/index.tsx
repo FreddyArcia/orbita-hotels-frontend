@@ -8,7 +8,7 @@ export type StepperAtomType = {
     completed?: any
 }
 
-const StepperAtom = ({
+export const StepperAtom = ({
     stepsLabel,
     activeStep,
     setActiveStep,

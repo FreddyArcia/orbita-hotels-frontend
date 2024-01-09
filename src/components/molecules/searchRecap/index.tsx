@@ -1,7 +1,5 @@
 import { useEffect } from "react";
-import DividingLineAtom from "../../atoms/dividingLine";
-import GridAtom from "../../atoms/grid";
-import TitleAtom from "../../atoms/title";
+import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
 import { useAtom } from "jotai";
 import { comparatorDataAtom } from "../../../store";
@@ -11,11 +9,11 @@ const SearchRecapMolecule = () => {
   const [comparatorData] = useAtom(comparatorDataAtom);
   let [checkin, checkout] = comparatorData.checkinCheckout.split(" - ");
 
-  useEffect(()=> {
-    if(!comparatorData.hotel) {
-        navigateTo('/')
+  useEffect(() => {
+    if (!comparatorData.hotel) {
+      navigateTo("/");
     }
-  }, [comparatorData])
+  }, [comparatorData]);
 
   return (
     <GridAtom gap={3}>

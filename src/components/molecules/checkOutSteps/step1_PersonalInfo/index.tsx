@@ -1,14 +1,16 @@
 import { useContext } from "react";
-import GridAtom from "../../../atoms/grid";
-import TitleAtom from "../../../atoms/title";
+import {
+  GridAtom,
+  TitleAtom,
+  AccordionAtom,
+  CheckBoxAtom,
+} from "../../../atoms";
 import { MainContext } from "..";
-import AccordionAtom from "../../../atoms/accordion";
 import {
   FinanceInfoFields,
   GuestsInfoFields,
   PersonalInfoFields,
 } from "./renderFields";
-import CheckBoxAtom from "../../../atoms/checkbox";
 import { Box } from "@mui/material";
 
 const PersonalInfoMolecule = () => {

@@ -1,6 +1,4 @@
-import GridAtom from "../../../atoms/grid";
-import TitleAtom from "../../../atoms/title";
-import AddSubtractControlAtom from "../../../atoms/addSubtractControl";
+import { GridAtom, TitleAtom, AddSubtractControlAtom } from "../../../atoms";
 import useAllocationInfo from "./useAllocationInfo";
 import { useEffect, useState } from "react";
 import { ComparatorFormData } from "../../../organisms/comparatorForm";

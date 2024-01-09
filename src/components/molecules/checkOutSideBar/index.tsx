@@ -1,12 +1,14 @@
-import TitleAtom from "../../atoms/title";
-import HotelOperatorAndStarsAtom from "../../atoms/hotelOperatorAndStars";
-import DividingLineAtom from "../../atoms/dividingLine";
-import IconTextAtom from "../../atoms/iconText";
-import GridAtom from "../../atoms/grid";
+import {
+  GridAtom,
+  TitleAtom,
+  IconTextAtom,
+  DividingLineAtom,
+  HotelOperatorAndStarsAtom,
+  RoomDistributionAndPensionAtom,
+} from "../../atoms";
 import pingIcon from "../../../assets/icons/pingIcon.svg";
 import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import "./style.css";
-import RoomDistributionAndPensionAtom from "../../atoms/roomDistributionAndPension";
 
 const CheckOutSideBarMolecule = () => {
   return (
@@ -34,7 +36,10 @@ const CheckOutSideBarMolecule = () => {
             label="09/09/2023 - 13/09/2023  (4 Noites)"
           />
           <span className="cancelamentoDate">Cancelamento até 05/01/2023</span>
-          <RoomDistributionAndPensionAtom nameClass='noDestributionHVLess' showResume={true} />
+          <RoomDistributionAndPensionAtom
+            nameClass="noDestributionHVLess"
+            showResume={true}
+          />
         </GridAtom>
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>

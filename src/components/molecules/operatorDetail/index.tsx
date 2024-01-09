@@ -1,17 +1,19 @@
-import GridAtom from "../../atoms/grid";
-import HotelOperatorAndStarsAtom from "../../atoms/hotelOperatorAndStars";
+import {
+  GridAtom,
+  TitleAtom,
+  ButtonAtom,
+  IconTextAtom,
+  ParagraphAtom,
+  DividingLineAtom,
+  HotelOperatorAndStarsAtom,
+} from "../../atoms";
 import TestImag from "../../../assets/testResources/testImg.webp";
-import IconTextAtom from "../../atoms/iconText";
 import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import pingIcon from "../../../assets/icons/pingIcon.svg";
 import coffeeCupIcon from "../../../assets/icons/coffeeCupIcon.svg";
 import { Box, Tab, Tabs } from "@mui/material";
 import { useState } from "react";
 import PreviewRoomDistMolecule from "../previewRoomDistribution";
-import ParagraphAtom from "../../atoms/paragraph";
-import TitleAtom from "../../atoms/title";
-import DividingLineAtom from "../../atoms/dividingLine";
-import ButtonAtom from "../../atoms/button";
 import { navigateTo } from "../../../utils";
 import "./style.css";
 
@@ -137,7 +139,7 @@ const OperatorDetailMolecule = () => {
               IVA incluído
             </span>
           </GridAtom>
-          <GridAtom gap={1} >
+          <GridAtom gap={1}>
             <TitleAtom type="h4">4 Noites</TitleAtom>
             <TitleAtom type="h4">827.92 €/noite</TitleAtom>
           </GridAtom>

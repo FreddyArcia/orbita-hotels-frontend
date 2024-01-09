@@ -15,7 +15,7 @@ type DialogAtomType = {
   setIsDialogOpen: any;
 };
 
-const DialogAtom = ({
+export const DialogAtom = ({
   isDialogOpen,
   setIsDialogOpen,
 }: DialogAtomType) => {

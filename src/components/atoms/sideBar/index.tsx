@@ -5,7 +5,7 @@ import './style.css'
 type SideBarType = {
     children: React.ReactNode
 }
-const SideBarAtom = ({children}:SideBarType) => {
+export const SideBarAtom = ({children}:SideBarType) => {
     return (
         <GridAtom nameClass="sideBarAtom" >
             {

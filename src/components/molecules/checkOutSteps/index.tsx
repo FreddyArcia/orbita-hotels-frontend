@@ -1,5 +1,5 @@
 import { createContext, useMemo, useState } from "react";
-import GridAtom from "../../atoms/grid";
+import {GridAtom} from "../../atoms";
 import PersonalInfoMolecule from "./step1_PersonalInfo";
 import PaymentInfoMolecule from "./step2_ PaymentInfo";
 import ConfirmationMolecule from "./step3_Confirmation";

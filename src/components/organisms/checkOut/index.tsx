@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import ContainerAtom from "../../atoms/container";
-import GridAtom from "../../atoms/grid";
+import { GridAtom, ContainerAtom } from "../../atoms";
 import { StepperAtomType } from "../../atoms/stepper";
 import CheckOutStepsMolecule from "../../molecules/checkOutSteps";
 import ActionButtonsMolecule from "../../molecules/checkOutSteps/actionButtons";
