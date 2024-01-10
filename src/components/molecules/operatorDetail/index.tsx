@@ -58,9 +58,6 @@ export const OperatorDetailMolecule = () => {
 
   const [hotelSelectedData] = useAtom(hotelSelectedDataAtom);
 
-  console.log("[OperatorDetailMolecule comparatorData]", comparatorData);
-  console.log("[OperatorDetailMolecule hotelSelectedData]", hotelSelectedData);
-
   const [editRooms, setEditRooms] = useState(false);
 
   const [value, setValue] = useState(0);
@@ -68,22 +65,27 @@ export const OperatorDetailMolecule = () => {
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
-  const htmlString = hotelSelectedData.hotel.description;
 
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(htmlString, "text/html");
-  const text = doc.body.textContent ?? "";
+  const htmlString = (textBox: string) => {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(textBox, "text/html");
+    return doc.body.textContent ?? "";
+  };
 
-  const [startDate, endDate] = comparatorData.checkinCheckout.split(" - ");
+  const numberOfNights = (checkinCheckout: string) => {
+    const [startDate, endDate] = checkinCheckout.split(" - ");
 
-  const startDateObj = new Date(startDate.split("/").reverse().join("-"));
-  const endDateObj = new Date(endDate.split("/").reverse().join("-"));
+    const startDateObj = new Date(startDate.split("/").reverse().join("-"));
+    const endDateObj = new Date(endDate.split("/").reverse().join("-"));
 
-  const startTimestamp = startDateObj.getTime();
-  const endTimestamp = endDateObj.getTime();
+    const startTimestamp = startDateObj.getTime();
+    const endTimestamp = endDateObj.getTime();
 
-  const diffInMs = endTimestamp - startTimestamp;
-  const numberOfNights = diffInMs / (1000 * 60 * 60 * 24);
+    const diffInMs = endTimestamp - startTimestamp;
+
+    return diffInMs / (1000 * 60 * 60 * 24);
+  };
+  const nights = numberOfNights(comparatorData.checkinCheckout);
 
   useEffect(() => {
     if (hotelSelectedData.operator.length <= 0) {
@@ -104,6 +106,7 @@ export const OperatorDetailMolecule = () => {
             alt="Test Img"
           />
         </GridAtom>
+
         <GridAtom lg={7} md={5} sm={7} gap={2} nameClass="dataContainer">
           <HotelOperatorAndStarsAtom
             useTag={true}
@@ -117,13 +120,16 @@ export const OperatorDetailMolecule = () => {
           />
           <IconTextAtom
             icon={calendarIconV2}
-            label={`${comparatorData.checkinCheckout}  (${numberOfNights} Noites)`}
+            label={`${comparatorData.checkinCheckout} (${numberOfNights(
+              comparatorData.checkinCheckout
+            )} Noites)`}
           />
           <span className="cancelamentoDate">
             Cancelamento até {hotelSelectedData.cancellationDate}
           </span>
           <IconTextAtom icon={coffeeCupIcon} label={hotelSelectedData.pensao} />
         </GridAtom>
+
         <GridAtom>
           <Box sx={{ width: "100%" }}>
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -142,15 +148,19 @@ export const OperatorDetailMolecule = () => {
               <PreviewRoomDistMolecule
                 editRooms={editRooms}
                 setEditRooms={setEditRooms}
+                data={hotelSelectedData}
               />
             </CustomTabPanel>
 
             <CustomTabPanel value={value} index={1}>
-              <ParagraphAtom>{text}</ParagraphAtom>
+              <ParagraphAtom>
+                {htmlString(hotelSelectedData.hotel.description)}
+              </ParagraphAtom>
             </CustomTabPanel>
           </Box>
         </GridAtom>
       </GridAtom>
+
       <GridAtom nameClass="rightBox" gap={3}>
         <GridAtom nameClass="valueDataContainer">
           <GridAtom nameClass="valueData">
@@ -168,8 +178,10 @@ export const OperatorDetailMolecule = () => {
             </span>
           </GridAtom>
           <GridAtom gap={1}>
-            <TitleAtom type="h4">{`${numberOfNights} Noites`}</TitleAtom>
-            <TitleAtom type="h4">{`${hotelSelectedData.hotel.price / numberOfNights}`} €/noite</TitleAtom>
+            <TitleAtom type="h4">{`${nights} Noites`}</TitleAtom>
+            <TitleAtom type="h4">
+              {`${hotelSelectedData.hotel.price / nights}`} €/noite
+            </TitleAtom>
           </GridAtom>
         </GridAtom>
 

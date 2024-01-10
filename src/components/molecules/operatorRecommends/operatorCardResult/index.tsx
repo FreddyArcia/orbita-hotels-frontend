@@ -15,8 +15,6 @@ const OpetarorCardResultMolecule = () => {
     const getOperatorsApi = async (comparatorId: any) => {
       try {
         const result = await apiComparatorGetResults(comparatorId);
-        console.log("[1 getOperatorsApi result]", result);
-
         setOperatorData(result);
       } catch (err) {
         console.log(err);
