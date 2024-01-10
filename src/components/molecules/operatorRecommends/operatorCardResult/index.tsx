@@ -20,6 +20,8 @@ import {
   hotelSelectedDataAtom,
 } from "../../../../store/hotelSelectedAtom";
 import { convertDateFormat, decoderPensionType } from "../../comparatorGridResult/hooks";
+import { testData } from "./testData";
+import { OperatorDataItemType } from "./type";
 
 interface RecommendedRoom {
   room_id: number;
@@ -212,8 +214,8 @@ const RenderCard = (dataToRender: any) => {
 
 const OpetarorCardResultMolecule = () => {
   const [comparatorId] = useAtom(comparatorIdAtom);
-  const [operatorData, setOperatorData] = useState([]);
-  // asca asdc qw const [distAndPensionData, setDistAndPensionData] = useState()
+  const [operatorData, setOperatorData] = useState<OperatorDataItemType[]>([]);
+  
   useEffect(() => {
     const getOperatorsApi = async (comparatorId: any) => {
       try {
@@ -225,9 +227,10 @@ const OpetarorCardResultMolecule = () => {
         console.log(err);
       }
     };
-
-    if (comparatorId) {
+    if (comparatorId && import.meta.env.MODE !== "development") {
       getOperatorsApi(comparatorId);
+    } else if(import.meta.env.MODE === "development") {
+      setOperatorData(testData)
     }
   }, [comparatorId]);
 

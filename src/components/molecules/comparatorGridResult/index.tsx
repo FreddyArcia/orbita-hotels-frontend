@@ -97,7 +97,7 @@ export const ComparatorGridResultMolecule = ({
 
     if (itemData) {
       let id = itemData.search_uuid
-
+      
       setComparatorResult(data);
       localStorage.setItem('comparatorResult', JSON.stringify(data));
 
@@ -113,9 +113,11 @@ export const ComparatorGridResultMolecule = ({
 
     const handleResearch = () => {
       if (isCronJob && import.meta.env.MODE !== "development") {
+        
         apiQueryResearch()
           .then((result) => {
-            console.log("IsCronJob is running");
+            // verificar si el IsCronJob is runnig console.log("IsCronJob is running");
+            // esto es solo para renovar los datos del dev console.log('[useEffect handleResearch result]', result)
             setFullData(result);
             setRowData(TransformData(result));
           })

@@ -104,7 +104,7 @@ export const OperatorDetailMolecule = () => {
             alt="Test Img"
           />
         </GridAtom>
-        <GridAtom lg={6} md={5} sm={7} gap={2} nameClass="dataContainer">
+        <GridAtom lg={7} md={5} sm={7} gap={2} nameClass="dataContainer">
           <HotelOperatorAndStarsAtom
             useTag={true}
             tagLabel={hotelSelectedData.operator}
