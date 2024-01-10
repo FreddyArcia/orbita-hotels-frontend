@@ -1,13 +1,13 @@
-import { ComparatorFormContextType } from "../..";
 import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
+import { ComparatorFormContextType } from "../../type";
 
 export const PersonalInfoFields = ({
   formData,
   upDateFormData,
 }: ComparatorFormContextType) => {
   return (
-    <GridAtom direction="row" gap={4}>
-      <GridAtom md={2.5}>
+    <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_nome" important={true}>
           Nome
         </LabelAtom>
@@ -24,7 +24,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_lastNome" important={true}>
           Apellido
         </LabelAtom>
@@ -41,7 +41,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_company">Empresa</LabelAtom>
         <InputTextAtom
           id="ip_company"
@@ -54,7 +54,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_birthDate" important={true}>
           Data de Nascimento
         </LabelAtom>
@@ -69,7 +69,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_email" important={true}>
           E-mail
         </LabelAtom>
@@ -86,7 +86,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_phone" important={true}>
           Telefone
         </LabelAtom>
@@ -103,7 +103,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_zipCode" important={true}>
           Código-Postal
         </LabelAtom>

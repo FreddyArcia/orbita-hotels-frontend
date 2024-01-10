@@ -1,72 +1,15 @@
 import { createContext, useMemo, useState } from "react";
-import {GridAtom} from "../../atoms";
+import { GridAtom } from "../../atoms";
 import PersonalInfoMolecule from "./step1_PersonalInfo";
 import PaymentInfoMolecule from "./step2_ PaymentInfo";
 import ConfirmationMolecule from "./step3_Confirmation";
 import FinalStep from "./step4_Final";
-
-export type DataFormType = {
-  name?: string;
-  lastName?: string;
-  company?: string;
-  birthDate?: string;
-  email?: string;
-  phone?: string;
-  zipCode?: string;
-  haveFinanceInfo?: boolean;
-  financeInfo?: {
-    name?: string;
-    lastName?: string;
-    country?: string;
-    city?: string;
-    address?: string;
-    zipCode?: string;
-  };
-  guests?: Array<{
-    name?: string;
-    lastName?: string;
-    birthDate?: string;
-    email?: string;
-    phone?: string;
-    zipCode?: string;
-  }>;
-};
-type CheckOutStepsMoleculeType = {
-  activeStep: number;
-};
-
-export type ComparatorFormContextType = {
-  formData?: DataFormType;
-  upDateFormData: (newFormData: DataFormType) => void;
-};
-
-const defaultDataForm = {
-  name: "",
-  lastName: "",
-  company: "",
-  birthDate: "",
-  email: "",
-  phone: "",
-  zipCode: "",
-  financeInfo: {
-    name: "",
-    lastName: "",
-    country: "",
-    city: "",
-    address: "",
-    zipCode: "",
-  },
-  guests: [
-    {
-      name: "",
-      lastName: "",
-      birthDate: "",
-      email: "",
-      phone: "",
-      zipCode: "",
-    },
-  ],
-};
+import {
+  CheckOutStepsMoleculeType,
+  ComparatorFormContextType,
+  DataFormType,
+} from "./type";
+import { defaultDataForm } from "./testData";
 
 export const MainContext = createContext<ComparatorFormContextType | undefined>(
   undefined
@@ -90,7 +33,7 @@ const CheckOutStepsMolecule = ({ activeStep }: CheckOutStepsMoleculeType) => {
     } else if (activeStep == 2) {
       return <ConfirmationMolecule />;
     } else {
-      return <FinalStep/>;
+      return <FinalStep />;
     }
   };
 

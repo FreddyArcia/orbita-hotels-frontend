@@ -1,10 +1,9 @@
-import { ComparatorFormContextType } from "../..";
 import {
   GridAtom,
   InputTextAtom,
   LabelAtom,
-  TitleAtom,
 } from "../../../../atoms";
+import { ComparatorFormContextType } from "../../type";
 
 export const GuestsInfoFields = ({
   formData,
@@ -12,9 +11,8 @@ export const GuestsInfoFields = ({
 }: ComparatorFormContextType) => {
   return (
     <GridAtom gap={1}>
-      <TitleAtom type="h5">Adulto 1</TitleAtom>
-      <GridAtom direction="row" gap={4}>
-        <GridAtom md={2.5}>
+      <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_nome">Nome</LabelAtom>
           <InputTextAtom
             id="ip_nome"
@@ -27,7 +25,7 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom md={2.5}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_lastNome">Apellido</LabelAtom>
           <InputTextAtom
             id="ip_lastNome"
@@ -40,7 +38,7 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom md={2}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_birthDate">Data de Nascimento</LabelAtom>
           <InputTextAtom
             id="ip_birthDate"
@@ -53,7 +51,7 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom md={2.5}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_email">E-mail</LabelAtom>
           <InputTextAtom
             id="ip_email"
@@ -66,7 +64,7 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom md={2.5}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_phone">Telefone</LabelAtom>
           <InputTextAtom
             id="ip_phone"
@@ -79,7 +77,7 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom md={2}>
+        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
           <LabelAtom htmlFor="ip_zipCode">Código-Postal</LabelAtom>
           <InputTextAtom
             id="ip_zipCode"

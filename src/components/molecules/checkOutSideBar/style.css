@@ -1,5 +1,7 @@
-.checkOutSideBarMolecule {
-  gap: 40;
+.MuiGrid-root.checkOutSideBarMolecule {
+  gap: 40px;
+  position: sticky;
+  top: 91px;
 }
 .imgSideBarMolecule {
   border-radius: 8px;
@@ -14,4 +16,18 @@
   color: #397189;
   margin-left: 26px;
   margin-top: -8px;
+}
+@media screen and (max-height: 50vw) {
+  .MuiGrid-root.checkOutSideBarMolecule {
+    gap: 40px;
+    position: sticky;
+    top: -220px;
+  }
+}
+@media screen and (max-height: 30vw) {
+  .MuiGrid-root.checkOutSideBarMolecule {
+    gap: 40px;
+    position: sticky;
+    top: -600px;
+  }
 }

@@ -1,13 +1,13 @@
-import { ComparatorFormContextType } from "../..";
 import { GridAtom, LabelAtom, InputTextAtom } from "../../../../atoms";
+import { ComparatorFormContextType } from "../../type";
 
 export const FinanceInfoFields = ({
   formData,
   upDateFormData,
 }: ComparatorFormContextType) => {
   return (
-    <GridAtom direction="row" gap={4}>
-      <GridAtom md={2.5}>
+    <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_nome" important={true}>
           Nome
         </LabelAtom>
@@ -30,7 +30,7 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_lastNome" important={true}>
           Apellido
         </LabelAtom>
@@ -53,7 +53,39 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom md={4}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
+        <LabelAtom htmlFor="ip_company">Empresa</LabelAtom>
+        <InputTextAtom
+          id="ip_company"
+          type="text"
+          placeholder="e.g. Orbita Viagens"
+          defaultValue={formData?.financeInfo?.company}
+          onChangeCallback={(e) => {
+            upDateFormData({
+              ...formData,
+              financeInfo: { ...formData?.financeInfo, company: e as string },
+            });
+          }}
+        />
+      </GridAtom>
+
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
+        <LabelAtom htmlFor="ip_nif">NIF</LabelAtom>
+        <InputTextAtom
+          id="ip_nif"
+          type="text"
+          placeholder="e.g. Orbita Viagens"
+          defaultValue={formData?.financeInfo?.company}
+          onChangeCallback={(e) => {
+            upDateFormData({
+              ...formData,
+              financeInfo: { ...formData?.financeInfo, nif: e as string },
+            });
+          }}
+        />
+      </GridAtom>
+
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_company" important={true}>
           País
         </LabelAtom>
@@ -73,7 +105,7 @@ export const FinanceInfoFields = ({
           }}
         />
       </GridAtom>
-      <GridAtom md={4}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_address" important={true}>
           Morada
         </LabelAtom>
@@ -95,7 +127,7 @@ export const FinanceInfoFields = ({
           }}
         />
       </GridAtom>
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_city" important={true}>
           Cidade
         </LabelAtom>
@@ -117,7 +149,7 @@ export const FinanceInfoFields = ({
           }}
         />
       </GridAtom>
-      <GridAtom md={2.5}>
+      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_zipCode" important={true}>
           Código-Postal
         </LabelAtom>
