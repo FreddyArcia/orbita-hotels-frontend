@@ -32,6 +32,7 @@ export const MainContext = createContext<ComparatorFormContextType | undefined>(
 );
 
 const ComparatorFormOrganism: React.FC = () => {
+  
   const [fieldsData, setFieldsData] =
     useState<ComparatorFormData>(defaultDataForm);
 

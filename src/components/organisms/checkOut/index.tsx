@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
 import { GridAtom, ContainerAtom } from "../../atoms";
 import { StepperAtomType } from "../../atoms/stepper";
 import CheckOutStepsMolecule from "../../molecules/checkOutSteps";
 import ActionButtonsMolecule from "../../molecules/checkOutSteps/actionButtons";
 import CheckOutSideBarMolecule from "../../molecules/checkOutSideBar";
+import { ComparatorFormContextType, DataFormType } from "./type";
+import { defaultDataForm } from "./testData";
+
+export const CheckoutMainContext = createContext<ComparatorFormContextType | undefined>(
+  undefined
+);
+
 
 export type CheckoutOrganismType = {
   setLayoutType: any;
@@ -16,6 +23,15 @@ const CheckoutOrganism = ({
   setStepper,
   stepper,
 }: CheckoutOrganismType) => {
+
+  const [formData, setFormData] = useState<DataFormType>(defaultDataForm);
+
+  const upDateFormData = (newFormData: DataFormType) => {
+    setFormData(newFormData);
+  };
+
+  const obj = useMemo(() => ({ formData, upDateFormData }), [formData]);
+
   const setLayoutTypeFunc = () => {
     setLayoutType({
       type: 2,
@@ -47,6 +63,7 @@ const CheckoutOrganism = ({
 
   return (
     <ContainerAtom>
+      <CheckoutMainContext.Provider value={obj}>
       <GridAtom p={2} gap={4}>
         <CheckOutStepsMolecule activeStep={activeStep} />
       </GridAtom>
@@ -57,6 +74,7 @@ const CheckoutOrganism = ({
         setCompleted={setCompleted}
         stepper={stepper}
       />
+      </CheckoutMainContext.Provider>
     </ContainerAtom>
   );
 };

@@ -3,7 +3,7 @@ import {
   InputTextAtom,
   LabelAtom,
 } from "../../../../atoms";
-import { ComparatorFormContextType } from "../../type";
+import { ComparatorFormContextType } from "../../../../organisms/checkOut/type";
 
 export const ChildrenInfoFields = ({
   formData,

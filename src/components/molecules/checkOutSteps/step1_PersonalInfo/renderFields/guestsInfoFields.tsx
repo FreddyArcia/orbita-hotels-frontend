@@ -1,32 +1,48 @@
-import {
-  GridAtom,
-  InputTextAtom,
-  LabelAtom,
-} from "../../../../atoms";
-import { ComparatorFormContextType } from "../../type";
+import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
+import { DataFormType } from "../../../../organisms/checkOut/type";
+
+interface GuestsInfoFieldsType {
+  guestIndex: number;
+  roomIndex: number;
+  formData: DataFormType;
+  upDateFormData: any;
+}
 
 export const GuestsInfoFields = ({
   formData,
   upDateFormData,
-}: ComparatorFormContextType) => {
+  guestIndex,
+  roomIndex,
+}: GuestsInfoFieldsType) => {
+  
+  const updatedGuestList = (newValue: string, label: string) => {
+      console.log(formData.guestList, newValue, label, roomIndex)
+  };
   return (
     <GridAtom gap={1}>
       <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
-          <LabelAtom htmlFor="ip_nome">Nome</LabelAtom>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
+          <LabelAtom htmlFor={`ip_nome_${guestIndex}`}>
+            Nome {guestIndex}
+          </LabelAtom>
           <InputTextAtom
-            id="ip_nome"
+            id={`ip_nome_${guestIndex}`}
             type="text"
             placeholder="e.g. João"
-            defaultValue={formData?.name}
+            defaultValue={""}
             onChangeCallback={(e) => {
-              upDateFormData({ ...formData, name: e as string });
+              formData?.guestList &&
+              updatedGuestList(e as string, 'name');
             }}
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
-          <LabelAtom htmlFor="ip_lastNome">Apellido</LabelAtom>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
+          <LabelAtom htmlFor="ip_lastNome">Apellido {guestIndex}</LabelAtom>
           <InputTextAtom
             id="ip_lastNome"
             type="text"
@@ -38,7 +54,9 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
           <LabelAtom htmlFor="ip_birthDate">Data de Nascimento</LabelAtom>
           <InputTextAtom
             id="ip_birthDate"
@@ -51,7 +69,9 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
           <LabelAtom htmlFor="ip_email">E-mail</LabelAtom>
           <InputTextAtom
             id="ip_email"
@@ -64,7 +84,9 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
           <LabelAtom htmlFor="ip_phone">Telefone</LabelAtom>
           <InputTextAtom
             id="ip_phone"
@@ -77,7 +99,9 @@ export const GuestsInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)", maxWidth: 'calc(25% - 24px)' }}>
+        <GridAtom
+          style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
+        >
           <LabelAtom htmlFor="ip_zipCode">Código-Postal</LabelAtom>
           <InputTextAtom
             id="ip_zipCode"

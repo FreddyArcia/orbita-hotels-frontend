@@ -30,11 +30,12 @@ export const HotelOperatorAndStarsAtom = ({
         {useTag &&
             <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>
         }
-      <GridAtom direction="row" alignItems="center" gap={1}>
-        <GridAtom style={{ flex: "none", width: "auto" }}>
+      <GridAtom direction="row" alignItems="center" gap={1} style={{display: 'block', verticalAlign: 'middle'}}>
+        <GridAtom style={{ flex: "none", width: "initial",  verticalAlign: 'middle', display: 'inline-block'}}>
           <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
         </GridAtom>
         <GridAtom
+        style={{  verticalAlign: 'middle', display: 'inline-block'}}
           direction="row"
           lg={6}
           md={6}

@@ -5,7 +5,6 @@ import {
   AccordionAtom,
   CheckBoxAtom,
 } from "../../../atoms";
-import { MainContext } from "..";
 import {
   ChildrenInfoFields,
   FinanceInfoFields,
@@ -19,50 +18,63 @@ import {
   hotelSelectedDataAtom,
 } from "../../../../store/hotelSelectedAtom";
 import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
+import { CheckoutMainContext } from "../../../organisms/checkOut";
+import { DataFormType, QuestListType } from "../../../organisms/checkOut/type";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
 
-  const propsContext = useContext(MainContext);
+  const propsContext = useContext(CheckoutMainContext);
 
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
   };
 
   const renderGuestsInfoFields = (data: HotelSelectedType) => {
-    return data?.hotel?.distributions.map((item: Distribution) => {
-      return (
-        <GridAtom key={item.id} gap={3}>
-          <GridAtom>
-            <TitleAtom type="h2" style={{ color: "#397189" }}>
-              {item.rooms[0].room_type}
-            </TitleAtom>
+    return data?.hotel?.distributions.map(
+      (item: Distribution, roomIndex: number) => {
+
+        let newQuestList: QuestListType = {roomId: item.id, guests: []}
+
+        console.log("aja", item.id, newQuestList);
+
+        // propsContext?.upDateFormData(addRoomId);
+
+        return (
+          <GridAtom key={item.id} gap={3}>
+            <GridAtom>
+              <TitleAtom type="h2" style={{ color: "#397189" }}>
+                {item.rooms[0].room_type}
+              </TitleAtom>
+            </GridAtom>
+            {Array.from({ length: item.number_of_adults }, (_, index) => (
+              <GridAtom gap={2} key={index + 1}>
+                <GridAtom>
+                  <TitleAtom type="h3">Adulto {index + 1}</TitleAtom>
+                </GridAtom>
+                <GuestsInfoFields
+                  formData={propsContext?.formData!}
+                  upDateFormData={propsContext?.upDateFormData!}
+                  guestIndex={index}
+                  roomIndex={roomIndex}
+                />
+              </GridAtom>
+            ))}
+            {Array.from({ length: item.number_of_children }, (_, index) => (
+              <GridAtom gap={2} key={index}>
+                <GridAtom>
+                  <TitleAtom type="h3">Crianças {index + 1}</TitleAtom>
+                </GridAtom>
+                <ChildrenInfoFields
+                  formData={propsContext?.formData}
+                  upDateFormData={propsContext?.upDateFormData!}
+                />
+              </GridAtom>
+            ))}
           </GridAtom>
-          {Array.from({ length: item.number_of_adults }, (_, index) => (
-            <GridAtom gap={2} key={index}>
-              <GridAtom>
-                <TitleAtom type="h3">Adulto {index + 1}</TitleAtom>
-              </GridAtom>
-              <GuestsInfoFields
-                formData={propsContext?.formData}
-                upDateFormData={propsContext?.upDateFormData!}
-              />
-            </GridAtom>
-          ))}
-          {Array.from({ length: item.number_of_children }, (_, index) => (
-            <GridAtom gap={2} key={index}>
-              <GridAtom>
-                <TitleAtom type="h3">Crianças {index + 1}</TitleAtom>
-              </GridAtom>
-              <ChildrenInfoFields
-                formData={propsContext?.formData}
-                upDateFormData={propsContext?.upDateFormData!}
-              />
-            </GridAtom>
-          ))}
-        </GridAtom>
-      );
-    });
+        );
+      }
+    );
   };
 
   return (

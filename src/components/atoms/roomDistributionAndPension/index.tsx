@@ -20,7 +20,7 @@ type StyleType = {
 }
 
 const StyleOne = ({nameClass, data}:StyleType) => {
-  console.log('[StyleOne]', data)
+  // [StyleOne] console.log('[StyleOne]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={nameClass}>
         {data ? data.map((item: any)=>{
@@ -92,7 +92,7 @@ export const RoomDistributionAndPensionAtom = ({
 
   const [comparatorData] = useAtom(comparatorDataAtom);
 
-  console.log('[RoomDistributionAndPensionAtom]', comparatorData, data)
+  //[RoomDistributionAndPensionAtom]  console.log('[RoomDistributionAndPensionAtom]', comparatorData, data)
 
   const renderRoomDistribution = (styleType:number) => {
     if (styleType && styleType === 2){

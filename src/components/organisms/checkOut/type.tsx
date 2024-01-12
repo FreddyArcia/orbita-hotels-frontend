@@ -8,7 +8,10 @@ interface FinanceInfoType {
   address?: string;
   zipCode?: string;
 }
-interface QuestsType {
+
+export interface QuestsType {
+  guestsId: number,
+  guestType: string;
   name?: string;
   lastName?: string;
   birthDate?: string;
@@ -16,7 +19,11 @@ interface QuestsType {
   phone?: string;
   zipCode?: string;
 }
-export type DataFormType = {
+export interface QuestListType {
+  roomId?: number;
+  guests: QuestsType[] | [];
+}
+export interface DataFormType {
   name?: string;
   lastName?: string;
   company?: string;
@@ -26,10 +33,7 @@ export type DataFormType = {
   zipCode?: string;
   haveFinanceInfo?: boolean;
   financeInfo?: FinanceInfoType;
-  guests?: QuestsType[];
-};
-export type CheckOutStepsMoleculeType = {
-  activeStep: number;
+  guestList?: QuestListType[] | [];
 };
 export type ComparatorFormContextType = {
   formData?: DataFormType;

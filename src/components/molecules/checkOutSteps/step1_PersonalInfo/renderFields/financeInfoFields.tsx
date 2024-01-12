@@ -1,5 +1,7 @@
 import { GridAtom, LabelAtom, InputTextAtom } from "../../../../atoms";
-import { ComparatorFormContextType } from "../../type";
+import { ComparatorFormContextType } from "../../../../organisms/checkOut/type";
+
+
 
 export const FinanceInfoFields = ({
   formData,

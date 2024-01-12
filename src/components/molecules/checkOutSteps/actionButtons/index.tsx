@@ -1,6 +1,8 @@
+import { useContext } from "react";
 import {GridAtom, ButtonAtom} from "../../../atoms";
 import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
+import { CheckoutMainContext } from "../../../organisms/checkOut";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;
@@ -19,6 +21,8 @@ const ActionButtonsMolecule = ({
   setCompleted,
   stepper,
 }: ActionButtonsMoleculeType) => {
+  const propsContext = useContext(CheckoutMainContext);
+
   const totalSteps = () => {
     return stepper.stepsLabel?.length ?? 0;
   };
@@ -36,11 +40,15 @@ const ActionButtonsMolecule = ({
   };
 
   const handleNext = () => {
-    const newActiveStep =
-      isLastStep() && !allStepsCompleted()
-        ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
-        : activeStep + 1;
-    setActiveStep(newActiveStep ?? 0);
+    console.log(activeStep)
+    if(activeStep === 0) {
+      console.log('[Validemos el form]', propsContext?.formData)
+    }
+    // [aja] const newActiveStep =
+    //   isLastStep() && !allStepsCompleted()
+    //     ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
+    //     : activeStep + 1;
+    // setActiveStep(newActiveStep ?? 0);
   };
   
   const handleBack = () => {

@@ -6,13 +6,13 @@ import {
   CheckBoxAtom,
   PaymentMethodsTagsAtom,
 } from "../../../atoms";
-import { MainContext } from "..";
 import { Box } from "@mui/material";
 import { CreditCardFields, MbWayFields } from "./renderFields";
+import { CheckoutMainContext } from "../../../organisms/checkOut";
 
 const PaymentInfoMolecule = () => {
   const [radioSelected, setRadioSelected] = useState("creditCard");
-  const propsContext = useContext(MainContext);
+  const propsContext = useContext(CheckoutMainContext);
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
   };

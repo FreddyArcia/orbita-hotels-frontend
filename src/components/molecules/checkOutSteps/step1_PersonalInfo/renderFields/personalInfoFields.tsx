@@ -1,6 +1,5 @@
 import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
-import { ComparatorFormContextType } from "../../type";
-
+import { ComparatorFormContextType } from "../../../../organisms/checkOut/type";
 export const PersonalInfoFields = ({
   formData,
   upDateFormData,
