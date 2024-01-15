@@ -47,7 +47,9 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
   // creamos un nuevo objeto con los datos que usaremos en otros componentes
   const hotelSelectedData: HotelSelectedType = {
     operator: dataToRender.operator,
+    operator_id: dataToRender.id,
     hotel: {
+      hotel_id: dataToRender.hotel.hotel_id,
       hotel_name: dataToRender.hotel.hotel_name,
       image: useSecureUrl(dataToRender.hotel.image),
       localization: dataToRender.hotel.localization,

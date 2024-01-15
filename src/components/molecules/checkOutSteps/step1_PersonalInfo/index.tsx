@@ -22,10 +22,12 @@ import {
   FormContextType,
   GuestListType,
 } from "../../../organisms/checkOut/type";
+import './style.css'
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
   const distributions = hotelSelectedData?.hotel?.distributions;
+
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
   );
@@ -37,6 +39,7 @@ const PersonalInfoMolecule = () => {
       distributions.length > 0
     ) {
       const newGuestList = distributions.reduce((acc, item: Distribution) => {
+        // console.log('distributions', item)
         const existingGuestIndex = propsContext?.formData?.guestList?.findIndex(
           (guest) => guest.roomId === item.id
         );
@@ -52,12 +55,20 @@ const PersonalInfoMolecule = () => {
           ...propsContext.formData,
           guestList: [
             ...(propsContext?.formData?.guestList ?? []),
-            newGuestList,
+            ...newGuestList,
           ],
         });
       }
     }
   }, [distributions]);
+
+  useEffect(() => {
+    propsContext?.upDateFormData({
+      ...propsContext.formData,
+      operatorId: hotelSelectedData.operator_id,
+      hotelId: hotelSelectedData.hotel.hotel_id,
+    });
+  }, [hotelSelectedData.hotel.hotel_id, hotelSelectedData.operator_id]);
 
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
@@ -75,7 +86,7 @@ const PersonalInfoMolecule = () => {
             "& .MuiTextField-root": { m: 0, width: "100%" },
             width: "100%",
           }}
-          noValidate={false}
+          noValidate={true}
           autoComplete="on"
           onKeyDown={(e) => {
             if (e.key === "Enter") {
@@ -122,7 +133,7 @@ const PersonalInfoMolecule = () => {
                   ),
                   content: (
                     <GridAtom gap={5} style={{ marginTop: 16 }}>
-                      <GuestsInfoFields {...hotelSelectedData}/>
+                      <GuestsInfoFields {...hotelSelectedData} />
                     </GridAtom>
                   ),
                 },

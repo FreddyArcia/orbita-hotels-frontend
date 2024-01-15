@@ -4,16 +4,17 @@ export const PersonalInfoFields = ({
   formData,
   upDateFormData,
 }: FormContextType) => {
+
   return (
     <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_nome" important={true}>
+        <LabelAtom htmlFor="ip_name" important={true}>
           Nome
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_nome"
+          id="ip_name"
           type="text"
           placeholder="e.g. João"
           defaultValue={formData?.name}
@@ -24,13 +25,13 @@ export const PersonalInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_lastNome" important={true}>
+        <LabelAtom htmlFor="ip_lastName" important={true}>
           Apellido
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_lastNome"
+          id="ip_lastName"
           type="text"
           placeholder="e.g. Santos"
           defaultValue={formData?.lastName}

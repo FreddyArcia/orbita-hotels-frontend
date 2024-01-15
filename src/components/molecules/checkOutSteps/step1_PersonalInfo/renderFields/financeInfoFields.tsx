@@ -1,8 +1,6 @@
 import { GridAtom, LabelAtom, InputTextAtom } from "../../../../atoms";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 
-
-
 export const FinanceInfoFields = ({
   formData,
   upDateFormData,
@@ -10,13 +8,13 @@ export const FinanceInfoFields = ({
   return (
     <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_nome" important={true}>
+        <LabelAtom htmlFor="if_nome" important={true}>
           Nome
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_nome"
+          id="if_nome"
           type="text"
           placeholder="e.g. João"
           defaultValue={formData?.financeInfo?.name}
@@ -33,13 +31,13 @@ export const FinanceInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_lastNome" important={true}>
+        <LabelAtom htmlFor="if_lastNome" important={true}>
           Apellido
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_lastNome"
+          id="if_lastNome"
           type="text"
           placeholder="e.g. Santos"
           defaultValue={formData?.financeInfo?.lastName}
@@ -56,9 +54,11 @@ export const FinanceInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_company">Empresa</LabelAtom>
+        <LabelAtom htmlFor="if_company" important={true}>Empresa</LabelAtom>
         <InputTextAtom
-          id="ip_company"
+          important={true}
+          erroForm={false}
+          id="if_company"
           type="text"
           placeholder="e.g. Orbita Viagens"
           defaultValue={formData?.financeInfo?.company}
@@ -72,12 +72,14 @@ export const FinanceInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_nif">NIF</LabelAtom>
+        <LabelAtom htmlFor="if_nif" important={true}>NIF</LabelAtom>
         <InputTextAtom
-          id="ip_nif"
+          important={true}
+          erroForm={false}
+          id="if_nif"
           type="text"
-          placeholder="e.g. Orbita Viagens"
-          defaultValue={formData?.financeInfo?.company}
+          placeholder="e.g. 000000"
+          defaultValue={formData?.financeInfo?.nif}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
@@ -88,11 +90,11 @@ export const FinanceInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_company" important={true}>
+        <LabelAtom htmlFor="if_country" important={true}>
           País
         </LabelAtom>
         <InputTextAtom
-          id="ip_company"
+          id="if_country"
           type="text"
           placeholder="e.g. Orbita Viagens"
           defaultValue={formData?.financeInfo?.country}
@@ -108,13 +110,13 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_address" important={true}>
+        <LabelAtom htmlFor="if_address" important={true}>
           Morada
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_address"
+          id="if_address"
           type="mail"
           placeholder="e.g. modara da rua, nome da companhia"
           defaultValue={formData?.financeInfo?.address}
@@ -130,13 +132,13 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_city" important={true}>
+        <LabelAtom htmlFor="if_city" important={true}>
           Cidade
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_city"
+          id="if_city"
           type="text"
           placeholder="e.g. Porto"
           defaultValue={formData?.financeInfo?.city}
@@ -152,13 +154,13 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_zipCode" important={true}>
+        <LabelAtom htmlFor="if_zipCode" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_zipCode"
+          id="if_zipCode"
           type="text"
           placeholder="e.g. 1600-239"
           defaultValue={formData?.financeInfo?.zipCode}

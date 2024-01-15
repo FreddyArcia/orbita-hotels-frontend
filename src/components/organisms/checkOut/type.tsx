@@ -24,6 +24,8 @@ export interface GuestListType {
   guests: GuestsType[] | [];
 }
 export interface DataFormType {
+  hotelId?: string;
+  operatorId?: number;
   name?: string;
   lastName?: string;
   company?: string;

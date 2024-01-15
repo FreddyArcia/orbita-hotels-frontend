@@ -1,8 +1,9 @@
-import { useContext } from "react";
-import {GridAtom, ButtonAtom} from "../../../atoms";
+import { useContext, useState } from "react";
+import { GridAtom, ButtonAtom } from "../../../atoms";
 import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
+import { Alert } from "@mui/material";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;
@@ -22,6 +23,7 @@ const ActionButtonsMolecule = ({
   stepper,
 }: ActionButtonsMoleculeType) => {
   const propsContext = useContext(CheckoutMainContext);
+  const [errorFild, setErrorField] = useState(false);
 
   const totalSteps = () => {
     return stepper.stepsLabel?.length ?? 0;
@@ -40,17 +42,41 @@ const ActionButtonsMolecule = ({
   };
 
   const handleNext = () => {
-    console.log(activeStep)
-    if(activeStep === 0) {
-      console.log('[Validemos el form]', propsContext?.formData)
+    if (activeStep === 0) {
+      if (
+        propsContext?.formData?.name &&
+        propsContext?.formData?.lastName &&
+        propsContext?.formData.birthDate &&
+        propsContext?.formData.email &&
+        propsContext?.formData.phone
+      ) {
+        if (
+          !propsContext.formData.haveFinanceInfo ||
+          propsContext.formData.financeInfo?.name &&
+          propsContext.formData.financeInfo?.lastName &&
+          propsContext.formData.financeInfo?.company &&
+          propsContext.formData.financeInfo?.nif &&
+          propsContext.formData.financeInfo?.country &&
+          propsContext.formData.financeInfo?.address &&
+          propsContext.formData.financeInfo?.city &&
+          propsContext.formData.financeInfo?.zipCode
+        ) {
+          setErrorField(false);
+          console.log("[Validemos el form]", propsContext?.formData);
+          const newActiveStep =
+            isLastStep() && !allStepsCompleted()
+              ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
+              : activeStep + 1;
+          setActiveStep(newActiveStep ?? 0);
+        } else {
+          setErrorField(true);
+        }
+      } else {
+        setErrorField(true);
+      }
     }
-    // [aja] const newActiveStep =
-    //   isLastStep() && !allStepsCompleted()
-    //     ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
-    //     : activeStep + 1;
-    // setActiveStep(newActiveStep ?? 0);
   };
-  
+
   const handleBack = () => {
     setActiveStep((prevActiveStep: number) => prevActiveStep - 1);
   };
@@ -69,6 +95,14 @@ const ActionButtonsMolecule = ({
 
   return (
     <GridAtom p={2} gap={1} direction="row" justifyContent="flex-end">
+      {errorFild && (
+        // <Snackbar open={errorFild} autoHideDuration={6000} anchorOrigin={{vertical:'bottom', horizontal:'center'}}>
+          <Alert severity="error" style={{width: 'calc(100% - 300px)'}}>
+            ** Os campos marcados com um asterisco vermelho (*) são obrigatórios
+            para continuar.
+          </Alert>
+        // </Snackbar>
+      )}
       <ButtonAtom
         variant="outlined"
         disabled={activeStep === 0}

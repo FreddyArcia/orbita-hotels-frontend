@@ -1,15 +1,17 @@
 import { atom } from 'jotai'
 
 export type HotelSelectedType = {
-  operator: string,
+  operator: string;
+  operator_id: number;
   hotel: {
-    hotel_name: string,
-    image: string,
-    localization: string,
-    description: string,
-    distributions: Array<any>,
-    stars: number,
-    price: number,
+    hotel_id: string;
+    hotel_name: string;
+    image: string;
+    localization: string;
+    description: string;
+    distributions: Array<any>;
+    stars: number;
+    price: number;
   },
   pensao: string,
   checkinCheckout: string,
@@ -17,7 +19,9 @@ export type HotelSelectedType = {
 };
 const defaultHotelSelectedData: HotelSelectedType = {
   operator: "",
+  operator_id: 0,
   hotel: {
+    hotel_id: '',
     hotel_name: '',
     image: '',
     localization: '',
