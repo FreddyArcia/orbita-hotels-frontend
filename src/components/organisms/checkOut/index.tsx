@@ -4,10 +4,10 @@ import { StepperAtomType } from "../../atoms/stepper";
 import CheckOutStepsMolecule from "../../molecules/checkOutSteps";
 import ActionButtonsMolecule from "../../molecules/checkOutSteps/actionButtons";
 import CheckOutSideBarMolecule from "../../molecules/checkOutSideBar";
-import { ComparatorFormContextType, DataFormType } from "./type";
+import { FormContextType, DataFormType } from "./type";
 import { defaultDataForm } from "./testData";
 
-export const CheckoutMainContext = createContext<ComparatorFormContextType | undefined>(
+export const CheckoutMainContext = createContext<FormContextType | undefined>(
   undefined
 );
 

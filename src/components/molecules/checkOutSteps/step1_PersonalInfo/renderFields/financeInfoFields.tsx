@@ -1,12 +1,12 @@
 import { GridAtom, LabelAtom, InputTextAtom } from "../../../../atoms";
-import { ComparatorFormContextType } from "../../../../organisms/checkOut/type";
+import { FormContextType } from "../../../../organisms/checkOut/type";
 
 
 
 export const FinanceInfoFields = ({
   formData,
   upDateFormData,
-}: ComparatorFormContextType) => {
+}: FormContextType) => {
   return (
     <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>

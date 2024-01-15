@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import {
   GridAtom,
   TitleAtom,
@@ -6,9 +6,8 @@ import {
   CheckBoxAtom,
 } from "../../../atoms";
 import {
-  ChildrenInfoFields,
-  FinanceInfoFields,
   GuestsInfoFields,
+  FinanceInfoFields,
   PersonalInfoFields,
 } from "./renderFields";
 import { Box } from "@mui/material";
@@ -19,64 +18,50 @@ import {
 } from "../../../../store/hotelSelectedAtom";
 import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
-import { DataFormType, QuestListType } from "../../../organisms/checkOut/type";
+import {
+  FormContextType,
+  GuestListType,
+} from "../../../organisms/checkOut/type";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
+  const distributions = hotelSelectedData?.hotel?.distributions;
+  const propsContext = useContext<FormContextType | undefined>(
+    CheckoutMainContext
+  );
 
-  const propsContext = useContext(CheckoutMainContext);
+  useEffect(() => {
+    if (
+      distributions &&
+      Array.isArray(distributions) &&
+      distributions.length > 0
+    ) {
+      const newGuestList = distributions.reduce((acc, item: Distribution) => {
+        const existingGuestIndex = propsContext?.formData?.guestList?.findIndex(
+          (guest) => guest.roomId === item.id
+        );
+        if (existingGuestIndex === -1) {
+          const newGuestList: GuestListType = { roomId: item.id, guests: [] };
+
+          acc.push(newGuestList);
+        }
+        return acc;
+      }, []);
+      if (newGuestList.length > 0) {
+        propsContext?.upDateFormData({
+          ...propsContext.formData,
+          guestList: [
+            ...(propsContext?.formData?.guestList ?? []),
+            newGuestList,
+          ],
+        });
+      }
+    }
+  }, [distributions]);
 
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
   };
-
-  const renderGuestsInfoFields = (data: HotelSelectedType) => {
-    return data?.hotel?.distributions.map(
-      (item: Distribution, roomIndex: number) => {
-
-        let newQuestList: QuestListType = {roomId: item.id, guests: []}
-
-        console.log("aja", item.id, newQuestList);
-
-        // propsContext?.upDateFormData(addRoomId);
-
-        return (
-          <GridAtom key={item.id} gap={3}>
-            <GridAtom>
-              <TitleAtom type="h2" style={{ color: "#397189" }}>
-                {item.rooms[0].room_type}
-              </TitleAtom>
-            </GridAtom>
-            {Array.from({ length: item.number_of_adults }, (_, index) => (
-              <GridAtom gap={2} key={index + 1}>
-                <GridAtom>
-                  <TitleAtom type="h3">Adulto {index + 1}</TitleAtom>
-                </GridAtom>
-                <GuestsInfoFields
-                  formData={propsContext?.formData!}
-                  upDateFormData={propsContext?.upDateFormData!}
-                  guestIndex={index}
-                  roomIndex={roomIndex}
-                />
-              </GridAtom>
-            ))}
-            {Array.from({ length: item.number_of_children }, (_, index) => (
-              <GridAtom gap={2} key={index}>
-                <GridAtom>
-                  <TitleAtom type="h3">Crianças {index + 1}</TitleAtom>
-                </GridAtom>
-                <ChildrenInfoFields
-                  formData={propsContext?.formData}
-                  upDateFormData={propsContext?.upDateFormData!}
-                />
-              </GridAtom>
-            ))}
-          </GridAtom>
-        );
-      }
-    );
-  };
-
   return (
     <GridAtom gap={3}>
       <GridAtom>
@@ -137,7 +122,7 @@ const PersonalInfoMolecule = () => {
                   ),
                   content: (
                     <GridAtom gap={5} style={{ marginTop: 16 }}>
-                      {renderGuestsInfoFields(hotelSelectedData)}
+                      <GuestsInfoFields {...hotelSelectedData}/>
                     </GridAtom>
                   ),
                 },

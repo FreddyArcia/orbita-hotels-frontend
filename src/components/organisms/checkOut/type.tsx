@@ -9,7 +9,7 @@ interface FinanceInfoType {
   zipCode?: string;
 }
 
-export interface QuestsType {
+export interface GuestsType {
   guestsId: number,
   guestType: string;
   name?: string;
@@ -19,9 +19,9 @@ export interface QuestsType {
   phone?: string;
   zipCode?: string;
 }
-export interface QuestListType {
+export interface GuestListType {
   roomId?: number;
-  guests: QuestsType[] | [];
+  guests: GuestsType[] | [];
 }
 export interface DataFormType {
   name?: string;
@@ -33,9 +33,9 @@ export interface DataFormType {
   zipCode?: string;
   haveFinanceInfo?: boolean;
   financeInfo?: FinanceInfoType;
-  guestList?: QuestListType[] | [];
+  guestList?: GuestListType[] | [];
 };
-export type ComparatorFormContextType = {
+export type FormContextType = {
   formData?: DataFormType;
   upDateFormData: (newFormData: DataFormType) => void;
 };

@@ -3,12 +3,12 @@ import {
   InputTextAtom,
   LabelAtom,
 } from "../../../../atoms";
-import { ComparatorFormContextType } from "../../../../organisms/checkOut/type";
+import { FormContextType } from "../../../../organisms/checkOut/type";
 
 export const ChildrenInfoFields = ({
   formData,
   upDateFormData,
-}: ComparatorFormContextType) => {
+}: FormContextType) => {
   return (
     <GridAtom gap={1}>
       <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
