@@ -1,78 +1,60 @@
-import { GridAtom, TitleAtom } from "../../../atoms";
+import { CheckBoxAtom, GridAtom, TitleAtom } from "../../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
-const ConfirmationMolecule = () => {
+import { useContext } from "react";
+import { CheckoutMainContext } from "../../../organisms/checkOut";
+import { guestListInfo, holderInfo, taxInfo } from "./renderData";
+import { decoderPaymentType } from "../../comparatorGridResult/hooks";
+
+interface ConfirmationType {
+  setActiveStep: any;
+}
+
+const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
+  const propsContext = useContext(CheckoutMainContext);
   return (
     <GridAtom gap={4} nameClass="confirmationModule">
       <GridAtom>
         <TitleAtom type="h1">Confirmação de Reserva</TitleAtom>
       </GridAtom>
-      <GridAtom xs={12} gap={2}>
-        <TitleAtom type="h2">
-          Informações Pessoais
-          <ModeEditOutlineRoundedIcon className="iconTitle" />
-        </TitleAtom>
-        <GridAtom gap={1}>
-          <TitleAtom type="h4">
-            <strong>Nome:</strong> João Santos
-          </TitleAtom>
+      {propsContext?.formData?.holder &&
+        holderInfo(propsContext?.formData?.holder, setActiveStep)}
+      {propsContext?.formData?.have_tax_info &&
+        taxInfo(propsContext?.formData?.tax_info ?? {}, setActiveStep)}
+      {propsContext?.formData?.guest_list &&
+        guestListInfo(propsContext?.formData?.guest_list ?? [], setActiveStep)}
+      {propsContext?.formData?.payment_type && (
+        <GridAtom xs={12} gap={2}>
+          <GridAtom direction="row" alignItems="center">
+            <TitleAtom type="h2">Informações de Pagamento</TitleAtom>
+            <button
+              onClick={() => {
+                setActiveStep(1);
+              }}
+            >
+              <ModeEditOutlineRoundedIcon className="iconTitle" />
+            </button>
+          </GridAtom>
+          <GridAtom gap={1}>
+            <TitleAtom type="h4">
+              <strong>
+                {decoderPaymentType(propsContext?.formData?.payment_type ?? "")}
+              </strong>
+            </TitleAtom>
+          </GridAtom>
         </GridAtom>
-      </GridAtom>
-
-      <GridAtom xs={12} gap={2}>
-        <TitleAtom type="h2">
-          Informações Fiscal
-          <ModeEditOutlineRoundedIcon className="iconTitle" />
-        </TitleAtom>
-        <GridAtom gap={1}>
-          <TitleAtom type="h4">
-            <strong>Nome:</strong> João Santos
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>País:</strong> Portugal
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Morada:</strong> R. Primeiro de Maio, 614
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Cidade:</strong> Alfena
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Código-Postal:</strong> 4445-245
-          </TitleAtom>
-        </GridAtom>
-      </GridAtom>
-
-      <GridAtom xs={12} gap={2}>
-        <TitleAtom type="h2">
-          Informações de Pagamento
-          <ModeEditOutlineRoundedIcon className="iconTitle" />
-        </TitleAtom>
-        <GridAtom gap={1}>
-          <TitleAtom type="h4">
-            <strong>Pagamento por cartão</strong>
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Nome de Titular:</strong> Nome Apellido
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Número do Cartão:</strong> 0000 1111 2222 3333
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>Data de Validade:</strong> 02/25
-          </TitleAtom>
-
-          <TitleAtom type="h4">
-            <strong>CVC:</strong> 000
-          </TitleAtom>
-        </GridAtom>
+      )}
+      <GridAtom>
+        <CheckBoxAtom
+          checked={propsContext?.formData?.have_tax_info}
+          onChangeCallback={(e) => {
+            propsContext?.upDateFormData({
+              ...propsContext?.formData,
+              have_tax_info: e,
+            });
+          }}
+          label="Guardar informações"
+        />
       </GridAtom>
     </GridAtom>
   );

@@ -34,9 +34,9 @@ export const CreditCardFields = () => {
       </GridAtom>
 
       <GridAtom md={5.5}>
-        <LabelAtom htmlFor="ip_birthDate">Data de validade</LabelAtom>
+        <LabelAtom htmlFor="ip_birthdate">Data de validade</LabelAtom>
         <InputTextAtom
-          id="ip_birthDate"
+          id="ip_birthdate"
           type="date"
           placeholder="DD/MM/AAAA"
           defaultValue={""}

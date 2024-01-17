@@ -1,20 +1,32 @@
+import { useContext } from "react";
 import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 import useUpdatedGuestList from "../hook/updatedGuestList";
+import { FormContextType } from "../../../../organisms/checkOut/type";
+import { CheckoutMainContext } from "../../../../organisms/checkOut";
 
 interface AdultsInfoFieldsType {
   guestIndex: number;
-  roomId: number;
+  room_id: number;
+  room_name: string;
 }
 
 export const AdultsInfoFields = ({
   guestIndex,
-  roomId,
+  room_id,
+  room_name,
 }: AdultsInfoFieldsType) => {
+  const propsContext = useContext<FormContextType | undefined>(
+    CheckoutMainContext
+  );
+  
   const updateGuestList = useUpdatedGuestList();
 
   const handleInputChange = (newValue: any, label: string) => {
-    updateGuestList(newValue, label, roomId, guestIndex, "adult");
+    updateGuestList(newValue, label, room_id, room_name, guestIndex, "adult");
   };
+
+  const roomItem = propsContext?.formData?.guest_list?.find(item => {if(item.room_id === room_id) {return item}})
+  const guestDataField = roomItem?.guests[guestIndex]
 
   return (
     <GridAtom gap={1}>
@@ -22,14 +34,14 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_name_${roomId}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_name_${room_id}_${guestIndex}`}>
             Nome
           </LabelAtom>
           <InputTextAtom
-            id={`iha_name_${roomId}_${guestIndex}`}
+            id={`iha_name_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. João"
-            defaultValue={""}
+            defaultValue={guestDataField?.name}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "name");
             }}
@@ -39,16 +51,16 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_lastname_${roomId}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_last_name_${room_id}_${guestIndex}`}>
             Apellido
           </LabelAtom>
           <InputTextAtom
-            id={`iha_lastname_${roomId}_${guestIndex}`}
+            id={`iha_last_name_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. Santos"
-            defaultValue={""}
+            defaultValue={guestDataField?.last_name}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "lastName");
+              handleInputChange(e as string, "last_name");
             }}
           />
         </GridAtom>
@@ -56,16 +68,16 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_birthDate_${roomId}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_birthdate_${room_id}_${guestIndex}`}>
             Data de Nascimento
           </LabelAtom>
           <InputTextAtom
-            id={`iha_birthDate_${roomId}_${guestIndex}`}
+            id={`iha_birthdate_${room_id}_${guestIndex}`}
             type="date"
             placeholder="DD/MM/AAAA"
-            defaultValue={""}
+            defaultValue={guestDataField?.birthdate}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "birthDate");
+              handleInputChange(e as string, "birthdate");
             }}
           />
         </GridAtom>
@@ -73,12 +85,12 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_email_${roomId}_${guestIndex}`}>E-mail</LabelAtom>
+          <LabelAtom htmlFor={`iha_email_${room_id}_${guestIndex}`}>E-mail</LabelAtom>
           <InputTextAtom
-            id={`iha_email_${roomId}_${guestIndex}`}
+            id={`iha_email_${room_id}_${guestIndex}`}
             type="mail"
             placeholder="e.g. orbita@orbitaviagens.com"
-            defaultValue={""}
+            defaultValue={guestDataField?.email}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "email");
             }}
@@ -88,14 +100,14 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_phone_${roomId}_${guestIndex}`}>Telefone</LabelAtom>
+          <LabelAtom htmlFor={`iha_phone_number_${room_id}_${guestIndex}`}>Telefone</LabelAtom>
           <InputTextAtom
-            id={`iha_phone_${roomId}_${guestIndex}`}
+            id={`iha_phone_number_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. +351 253 924 243"
-            defaultValue={""}
+            defaultValue={guestDataField?.phone_number}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "phone");
+              handleInputChange(e as string, "phone_number");
             }}
           />
         </GridAtom>
@@ -103,16 +115,16 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_zipCode_${roomId}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_zip_code_${room_id}_${guestIndex}`}>
             Código-Postal
           </LabelAtom>
           <InputTextAtom
-            id={`iha_zipCode_${roomId}_${guestIndex}`}
+            id={`iha_zip_code_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. 1600-239"
-            defaultValue={""}
+            defaultValue={guestDataField?.zip_code}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "zipCode");
+              handleInputChange(e as string, "zip_code");
             }}
           />
         </GridAtom>

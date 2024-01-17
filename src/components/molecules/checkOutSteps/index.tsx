@@ -6,24 +6,29 @@ import FinalStep from "./step4_Final";
 
 export type CheckOutStepsMoleculeType = {
   activeStep: number;
+  setActiveStep: any;
 };
-const CheckOutStepsMolecule = ({ activeStep }: CheckOutStepsMoleculeType) => {
-  
+const CheckOutStepsMolecule = ({
+  activeStep,
+  setActiveStep,
+}: CheckOutStepsMoleculeType) => {
   const renderSteps = () => {
     if (activeStep == 0) {
       return <PersonalInfoMolecule />;
     } else if (activeStep == 1) {
       return <PaymentInfoMolecule />;
     } else if (activeStep == 2) {
-      return <ConfirmationMolecule />;
+      return (
+        <ConfirmationMolecule
+          setActiveStep={setActiveStep}
+        />
+      );
     } else {
       return <FinalStep />;
     }
   };
 
-  return (
-    <GridAtom>{renderSteps()}</GridAtom>
-  );
+  return <GridAtom>{renderSteps()}</GridAtom>;
 };
 
 export default CheckOutStepsMolecule;

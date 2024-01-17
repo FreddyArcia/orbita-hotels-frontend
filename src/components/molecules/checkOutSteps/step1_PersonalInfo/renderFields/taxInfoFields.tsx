@@ -1,7 +1,7 @@
 import { GridAtom, LabelAtom, InputTextAtom } from "../../../../atoms";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 
-export const FinanceInfoFields = ({
+export const TaxInfoFields = ({
   formData,
   upDateFormData,
 }: FormContextType) => {
@@ -17,12 +17,12 @@ export const FinanceInfoFields = ({
           id="if_nome"
           type="text"
           placeholder="e.g. João"
-          defaultValue={formData?.financeInfo?.name}
+          defaultValue={formData?.tax_info?.name}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
+              tax_info: {
+                ...formData?.tax_info,
                 name: e as string,
               },
             });
@@ -40,13 +40,13 @@ export const FinanceInfoFields = ({
           id="if_lastNome"
           type="text"
           placeholder="e.g. Santos"
-          defaultValue={formData?.financeInfo?.lastName}
+          defaultValue={formData?.tax_info?.last_name}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
-                lastName: e as string,
+              tax_info: {
+                ...formData?.tax_info,
+                last_name: e as string,
               },
             });
           }}
@@ -61,11 +61,11 @@ export const FinanceInfoFields = ({
           id="if_company"
           type="text"
           placeholder="e.g. Orbita Viagens"
-          defaultValue={formData?.financeInfo?.company}
+          defaultValue={formData?.tax_info?.company}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: { ...formData?.financeInfo, company: e as string },
+              tax_info: { ...formData?.tax_info, company: e as string },
             });
           }}
         />
@@ -79,11 +79,11 @@ export const FinanceInfoFields = ({
           id="if_nif"
           type="text"
           placeholder="e.g. 000000"
-          defaultValue={formData?.financeInfo?.nif}
+          defaultValue={formData?.tax_info?.nif}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: { ...formData?.financeInfo, nif: e as string },
+              tax_info: { ...formData?.tax_info, nif: e as string },
             });
           }}
         />
@@ -97,12 +97,12 @@ export const FinanceInfoFields = ({
           id="if_country"
           type="text"
           placeholder="e.g. Orbita Viagens"
-          defaultValue={formData?.financeInfo?.country}
+          defaultValue={formData?.tax_info?.country}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
+              tax_info: {
+                ...formData?.tax_info,
                 country: e as string,
               },
             });
@@ -119,12 +119,12 @@ export const FinanceInfoFields = ({
           id="if_address"
           type="mail"
           placeholder="e.g. modara da rua, nome da companhia"
-          defaultValue={formData?.financeInfo?.address}
+          defaultValue={formData?.tax_info?.address}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
+              tax_info: {
+                ...formData?.tax_info,
                 address: e as string,
               },
             });
@@ -141,12 +141,12 @@ export const FinanceInfoFields = ({
           id="if_city"
           type="text"
           placeholder="e.g. Porto"
-          defaultValue={formData?.financeInfo?.city}
+          defaultValue={formData?.tax_info?.city}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
+              tax_info: {
+                ...formData?.tax_info,
                 city: e as string,
               },
             });
@@ -154,22 +154,22 @@ export const FinanceInfoFields = ({
         />
       </GridAtom>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="if_zipCode" important={true}>
+        <LabelAtom htmlFor="if_zip_code" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="if_zipCode"
+          id="if_zip_code"
           type="text"
           placeholder="e.g. 1600-239"
-          defaultValue={formData?.financeInfo?.zipCode}
+          defaultValue={formData?.tax_info?.zip_code}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
-              financeInfo: {
-                ...formData?.financeInfo,
-                zipCode: e as string,
+              tax_info: {
+                ...formData?.tax_info,
+                zip_code: e as string,
               },
             });
           }}

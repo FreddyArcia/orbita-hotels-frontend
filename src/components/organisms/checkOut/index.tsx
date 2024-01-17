@@ -11,7 +11,6 @@ export const CheckoutMainContext = createContext<FormContextType | undefined>(
   undefined
 );
 
-
 export type CheckoutOrganismType = {
   setLayoutType: any;
   stepper: StepperAtomType;
@@ -23,7 +22,6 @@ const CheckoutOrganism = ({
   setStepper,
   stepper,
 }: CheckoutOrganismType) => {
-
   const [formData, setFormData] = useState<DataFormType>(defaultDataForm);
 
   const upDateFormData = (newFormData: DataFormType) => {
@@ -64,16 +62,19 @@ const CheckoutOrganism = ({
   return (
     <ContainerAtom>
       <CheckoutMainContext.Provider value={obj}>
-      <GridAtom p={2} gap={4}>
-        <CheckOutStepsMolecule activeStep={activeStep} />
-      </GridAtom>
-      <ActionButtonsMolecule
-        activeStep={activeStep}
-        setActiveStep={setActiveStep}
-        completed={completed}
-        setCompleted={setCompleted}
-        stepper={stepper}
-      />
+        <GridAtom p={2} gap={4}>
+          <CheckOutStepsMolecule
+            activeStep={activeStep}
+            setActiveStep={setActiveStep}
+          />
+        </GridAtom>
+        <ActionButtonsMolecule
+          activeStep={activeStep}
+          setActiveStep={setActiveStep}
+          completed={completed}
+          setCompleted={setCompleted}
+          stepper={stepper}
+        />
       </CheckoutMainContext.Provider>
     </ContainerAtom>
   );

@@ -29,6 +29,8 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
 
   const handleHotelSelected = (data: HotelSelectedType) => {
     if (data.operator.length > 0) {
+      console.log('\n[dataToRender]', dataToRender, '\n[handleHotelSelected]', data, '\n')
+
       setHotelSelectedData(data);
       localStorage.setItem("hotelSelectedData", JSON.stringify(data));
 
@@ -49,7 +51,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     operator: dataToRender.operator,
     operator_id: dataToRender.id,
     hotel: {
-      hotel_id: dataToRender.hotel.hotel_id,
+      hotel_id: dataToRender.hotel.id,
       hotel_name: dataToRender.hotel.hotel_name,
       image: useSecureUrl(dataToRender.hotel.image),
       localization: dataToRender.hotel.localization,

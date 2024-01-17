@@ -63,6 +63,20 @@ export const decoderPensionType = (pensionType: string) => {
   return { pensionTypeDecoded };
 };
 
+export const decoderGuestType = (guestType: string) => {
+  if (guestType === "child") {
+    return "Criança";
+  }
+  return "Adulto";
+};
+
+export const decoderPaymentType = (paymentType: string) => {
+  if (paymentType === 'pagar_depois') {
+    return 'Pagar Mais Tarde'
+  }
+  return paymentType
+}
+
 export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
   return apiData.map((item) => {
     const timestamp = new Date(item.search_timestamp);
@@ -82,7 +96,9 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       local: `${item.region}, ${item.country}`,
       pensao: `${pensionTypeDecoded ?? ""}`,
       reserva: bookingTypeDecoded,
-      checkinCheckout: `${convertDateFormat(item.check_in)} - ${convertDateFormat(item.check_out)}`,
+      checkinCheckout: `${convertDateFormat(
+        item.check_in
+      )} - ${convertDateFormat(item.check_out)}`,
       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
     };
   });

@@ -4,7 +4,7 @@ export type HotelSelectedType = {
   operator: string;
   operator_id: number;
   hotel: {
-    hotel_id: string;
+    hotel_id: number;
     hotel_name: string;
     image: string;
     localization: string;
@@ -21,7 +21,7 @@ const defaultHotelSelectedData: HotelSelectedType = {
   operator: "",
   operator_id: 0,
   hotel: {
-    hotel_id: '',
+    hotel_id: 0,
     hotel_name: '',
     image: '',
     localization: '',

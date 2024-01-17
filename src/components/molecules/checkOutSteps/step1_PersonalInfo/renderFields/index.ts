@@ -1,5 +1,5 @@
 export * from './adultsInfoFields';
 export * from './childrenInfoFields';
-export * from './financeInfoFields';
+export * from './taxInfoFields';
 export * from './guestsInfoFields';
 export * from './personalInfoFields';

@@ -5,6 +5,13 @@ export const PersonalInfoFields = ({
   upDateFormData,
 }: FormContextType) => {
 
+  const handleChangeCallback = (newValue: any, label: string) => {
+    upDateFormData({
+      ...formData,
+      holder: { ...formData?.holder, [label]: newValue as string },
+    });
+  };
+
   return (
     <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
@@ -17,26 +24,26 @@ export const PersonalInfoFields = ({
           id="ip_name"
           type="text"
           placeholder="e.g. João"
-          defaultValue={formData?.name}
+          defaultValue={formData?.holder?.name}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, name: e as string });
+            handleChangeCallback(e as string, "name");
           }}
         />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_lastName" important={true}>
+        <LabelAtom htmlFor="ip_last_name" important={true}>
           Apellido
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_lastName"
+          id="ip_last_name"
           type="text"
           placeholder="e.g. Santos"
-          defaultValue={formData?.lastName}
+          defaultValue={formData?.holder?.last_name}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, lastName: e as string });
+            handleChangeCallback(e as string, "last_name");
           }}
         />
       </GridAtom>
@@ -47,24 +54,24 @@ export const PersonalInfoFields = ({
           id="ip_company"
           type="text"
           placeholder="e.g. Orbita Viagens"
-          defaultValue={formData?.company}
+          defaultValue={formData?.holder?.company}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, company: e as string });
+            handleChangeCallback(e as string, "company");
           }}
         />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_birthDate" important={true}>
+        <LabelAtom htmlFor="ip_birthdate" important={true}>
           Data de Nascimento
         </LabelAtom>
         <InputTextAtom
-          id="ip_birthDate"
+          id="ip_birthdate"
           type="date"
           placeholder="DD/MM/AAAA"
-          defaultValue={formData?.birthDate}
+          defaultValue={formData?.holder?.birthdate}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, birthDate: e as string });
+            handleChangeCallback(e as string, "birthdate");
           }}
         />
       </GridAtom>
@@ -79,43 +86,43 @@ export const PersonalInfoFields = ({
           id="ip_email"
           type="mail"
           placeholder="e.g. orbita@orbitaviagens.com"
-          defaultValue={formData?.email}
+          defaultValue={formData?.holder?.email}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, email: e as string });
+            handleChangeCallback(e as string, "email");
           }}
         />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_phone" important={true}>
+        <LabelAtom htmlFor="ip_phone_number" important={true}>
           Telefone
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_phone"
+          id="ip_phone_number"
           type="text"
           placeholder="e.g. +351 253 924 243"
-          defaultValue={formData?.phone}
+          defaultValue={formData?.holder?.phone_number}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, phone: e as string });
+            handleChangeCallback(e as string, "phone_number");
           }}
         />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_zipCode" important={true}>
+        <LabelAtom htmlFor="ip_zip_code" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_zipCode"
+          id="ip_zip_code"
           type="text"
           placeholder="e.g. 1600-239"
-          defaultValue={formData?.zipCode}
+          defaultValue={formData?.holder?.zip_code}
           onChangeCallback={(e) => {
-            upDateFormData({ ...formData, zipCode: e as string });
+            handleChangeCallback(e as string, "zip_code");
           }}
         />
       </GridAtom>

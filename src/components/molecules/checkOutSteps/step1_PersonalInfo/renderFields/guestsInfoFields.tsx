@@ -27,9 +27,9 @@ export const GuestsInfoFields = (data: HotelSelectedType) => {
                   </TitleAtom>
                 </GridAtom>
                 {isAdult ? (
-                  <AdultsInfoFields guestIndex={index} roomId={item.id} />
+                  <AdultsInfoFields guestIndex={index} room_id={item.id} room_name={item.rooms[0].room_type} />
                 ) : (
-                  <ChildrenInfoFields guestIndex={index} roomId={item.id} />
+                  <ChildrenInfoFields guestIndex={index} room_id={item.id} room_name={item.rooms[0].room_type} />
                 )}
               </GridAtom>
             );

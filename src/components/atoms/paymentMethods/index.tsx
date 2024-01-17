@@ -23,26 +23,27 @@ export const PaymentMethodsTagsAtom = ({
     <GridAtom
       nameClass="paymentMethodsTagsAtom"
       direction="row"
-      justifyContent="space-between"
+      justifyContent="flex-end"
+      gap={4}
     >
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
             handleChande(e);
           }}
-          id="creditCard"
+          id="credit_card"
           type="radio"
-          value={'creditCard'}
+          value={'credit_card'}
           name="PaymentMethodField"
-          checked={radioSelected == 'creditCard'}
+          checked={radioSelected == 'credit_card'}
         />
-        <label className="labelPayment" htmlFor="creditCard">
+        <label className="labelPayment" htmlFor="credit_card">
           <CreditCardIcon className="iconPayment"/>
           <span>Cartão</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -52,28 +53,30 @@ export const PaymentMethodsTagsAtom = ({
           type="radio"
           value={'multiBanco'}
           name="PaymentMethodField"
+          checked={radioSelected == 'multiBanco'}
         />
         <label className="labelPayment" htmlFor="multiBanco">
           <img src={mbMultibancoLogo} alt="MB Multibanco Logo" />
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
             handleChande(e);
           }}
-          id="bankTransfer"
+          id="bank_transfer"
           type="radio"
-          value={'bankTransfer'}
+          value={'bank_transfer'}
           name="PaymentMethodField"
+          checked={radioSelected == 'bank_transfer'}
         />
-        <label className="labelPayment" htmlFor="bankTransfer">
+        <label className="labelPayment" htmlFor="bank_transfer">
           <AccountBalanceIcon className="iconPayment"/>
           <span>Transferência Bancária</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -83,6 +86,7 @@ export const PaymentMethodsTagsAtom = ({
           type="radio"
           value={'mbWay'}
           name="PaymentMethodField"
+          checked={radioSelected == 'mbWay'}
         />
         <label className="labelPayment" htmlFor="mbWay">
           <img src={mcWayLogo} alt="MB Multibanco Logo" />
@@ -94,12 +98,13 @@ export const PaymentMethodsTagsAtom = ({
           onChange={(e) => {
             handleChande(e);
           }}
-          id="payLater"
+          id="pagar_depois"
           type="radio"
-          value={'payLater'}
+          value={'pagar_depois'}
           name="PaymentMethodField"
+          checked={radioSelected == 'pagar_depois'}
         />
-        <label className="labelPayment" htmlFor="payLater">
+        <label className="labelPayment" htmlFor="pagar_depois">
           <WatchLaterRoundedIcon className="iconPayment"/>
           <span>Pagar Mais Tarde</span>
         </label>

@@ -13,31 +13,32 @@ const useUpdatedGuestList = () => {
   const updateGuestList = (
     newValue: string,
     label: string,
-    roomId: number,
+    room_id: number,
+    room_name: string,
     guestIndex: number,
-    guestType: string,
+    guest_type: string,
   ) => {
-    const guestList = propsContext?.formData?.guestList;
-    const roomGuestIndex = guestList?.findIndex(
-      (item) => item.roomId === roomId
+    const guest_list = propsContext?.formData?.guest_list;
+    const roomGuestIndex = guest_list?.findIndex(
+      (item) => item.room_id === room_id
     );
 
     if (roomGuestIndex === -1) {
       const newGuest: GuestsType = {
-        guestsId: guestIndex,
+        guests_id: guestIndex,
         [label]: newValue,
-        guestType: guestType,
+        guest_type: guest_type,
       };
-      const newRoomGuests = { roomId: roomId, guests: [newGuest] };
-      const updatedGuestList = guestList
-        ? [...guestList, newRoomGuests]
+      const newRoomGuests = { room_id: room_id, guests: [newGuest], room_name: room_name};
+      const updatedGuestList = guest_list
+        ? [...guest_list, newRoomGuests]
         : [newRoomGuests];
       propsContext?.upDateFormData({
         ...propsContext.formData,
-        guestList: updatedGuestList,
+        guest_list: updatedGuestList,
       });
     } else {
-      const updatedGuests = guestList ? guestList[roomGuestIndex ?? 0].guests : [];
+      const updatedGuests = guest_list ? guest_list[roomGuestIndex ?? 0].guests : [];
       if (updatedGuests.length > guestIndex) {
         updatedGuests[guestIndex] = {
           ...updatedGuests[guestIndex],
@@ -45,20 +46,20 @@ const useUpdatedGuestList = () => {
         };
       } else {
         const newGuest: GuestsType = {
-          guestsId: guestIndex,
+          guests_id: guestIndex,
           [label]: newValue,
-          guestType: guestType,
+          guest_type: guest_type,
         };
         updatedGuests.push(newGuest);
       }
-      const updatedGuestList = guestList ? [...guestList] : [];
+      const updatedGuestList = guest_list ? [...guest_list] : [];
       updatedGuestList[roomGuestIndex ?? 0] = {
         ...updatedGuestList[roomGuestIndex ?? 0],
         guests: updatedGuests,
       };
       propsContext?.upDateFormData({
         ...propsContext.formData,
-        guestList: updatedGuestList,
+        guest_list: updatedGuestList,
       });
     }
   };

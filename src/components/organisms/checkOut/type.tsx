@@ -1,41 +1,48 @@
-interface FinanceInfoType {
+export interface HolderInfoType {
   name?: string;
-  lastName?: string;
+  last_name?: string;
+  company?: string;
+  birthdate?: string;
+  email?: string;
+  phone_number?: string;
+  zip_code?: string;
+}
+
+export interface TaxInfoType {
+  name?: string;
+  last_name?: string;
   country?: string;
   company?: string;
   nif?: string;
   city?: string;
   address?: string;
-  zipCode?: string;
+  zip_code?: string;
 }
 
 export interface GuestsType {
-  guestsId: number,
-  guestType: string;
+  guests_id: number,
+  guest_type: string;
   name?: string;
-  lastName?: string;
-  birthDate?: string;
+  last_name?: string;
+  birthdate?: string;
   email?: string;
-  phone?: string;
-  zipCode?: string;
+  phone_number?: string;
+  zip_code?: string;
 }
 export interface GuestListType {
-  roomId?: number;
+  room_id?: number;
+  room_name?: string;
   guests: GuestsType[] | [];
 }
 export interface DataFormType {
-  hotelId?: string;
-  operatorId?: number;
-  name?: string;
-  lastName?: string;
-  company?: string;
-  birthDate?: string;
-  email?: string;
-  phone?: string;
-  zipCode?: string;
-  haveFinanceInfo?: boolean;
-  financeInfo?: FinanceInfoType;
-  guestList?: GuestListType[] | [];
+  hotel_id?: number;
+  operator_id?: number;
+  forced?: boolean;
+  payment_type?: string;
+  holder?: HolderInfoType;
+  have_tax_info?: boolean;
+  tax_info?: TaxInfoType;
+  guest_list?: GuestListType[] | [];
 };
 export type FormContextType = {
   formData?: DataFormType;

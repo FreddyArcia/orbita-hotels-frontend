@@ -7,7 +7,7 @@ import {
 } from "../../../atoms";
 import {
   GuestsInfoFields,
-  FinanceInfoFields,
+  TaxInfoFields,
   PersonalInfoFields,
 } from "./renderFields";
 import { Box } from "@mui/material";
@@ -16,63 +16,73 @@ import {
   HotelSelectedType,
   hotelSelectedDataAtom,
 } from "../../../../store/hotelSelectedAtom";
-import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import {
-  FormContextType,
-  GuestListType,
+  FormContextType
 } from "../../../organisms/checkOut/type";
-import './style.css'
+import "./style.css";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
-  const distributions = hotelSelectedData?.hotel?.distributions;
+  // AJA const distributions = hotelSelectedData?.hotel?.distributions;
 
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
   );
 
-  useEffect(() => {
-    if (
-      distributions &&
-      Array.isArray(distributions) &&
-      distributions.length > 0
-    ) {
-      const newGuestList = distributions.reduce((acc, item: Distribution) => {
-        // console.log('distributions', item)
-        const existingGuestIndex = propsContext?.formData?.guestList?.findIndex(
-          (guest) => guest.roomId === item.id
-        );
-        if (existingGuestIndex === -1) {
-          const newGuestList: GuestListType = { roomId: item.id, guests: [] };
+  // AJA useEffect(() => {
+  //   if (
+  //     distributions &&
+  //     Array.isArray(distributions) &&
+  //     distributions.length > 0
+  //   ) {
+  //     const newGuestList = distributions.reduce((acc, item: Distribution) => {
+  //       // console.log('distributions', item)
+  //       const existingGuestIndex =
+  //         propsContext?.formData?.guest_list?.findIndex(
+  //           (guest) => guest.room_id === item.id
+  //         );
+  //       if (existingGuestIndex === -1) {
+  //         const newGuestList: GuestListType = {
+  //           room_id: item.id,
+  //           room_name: item.rooms[0].room_type,
+  //           guests: [],
+  //         };
+  //         acc.push(newGuestList);
+  //       }
+  //       return acc;
+  //     }, []);
+  //     if (newGuestList.length > 0) {
+  //       propsContext?.upDateFormData({
+  //         ...propsContext.formData,
+  //         guest_list: [
+  //           ...(propsContext?.formData?.guest_list ?? []),
+  //           ...newGuestList,
+  //         ],
+  //       });
+  //     }
 
-          acc.push(newGuestList);
-        }
-        return acc;
-      }, []);
-      if (newGuestList.length > 0) {
-        propsContext?.upDateFormData({
-          ...propsContext.formData,
-          guestList: [
-            ...(propsContext?.formData?.guestList ?? []),
-            ...newGuestList,
-          ],
-        });
-      }
-    }
-  }, [distributions]);
+      
+  //   }
+  // }, [distributions]);
 
   useEffect(() => {
     propsContext?.upDateFormData({
       ...propsContext.formData,
-      operatorId: hotelSelectedData.operator_id,
-      hotelId: hotelSelectedData.hotel.hotel_id,
+      operator_id: hotelSelectedData.operator_id,
+      hotel_id: hotelSelectedData.hotel.hotel_id,
     });
   }, [hotelSelectedData.hotel.hotel_id, hotelSelectedData.operator_id]);
 
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
   };
+  const handleDefaultExpanded = () => {
+    if(propsContext?.formData?.guest_list?.length){
+      return true
+    }
+    return false 
+  }
   return (
     <GridAtom gap={3}>
       <GridAtom>
@@ -102,24 +112,25 @@ const PersonalInfoMolecule = () => {
             />
 
             <CheckBoxAtom
-              checked={propsContext?.formData?.haveFinanceInfo}
+              checked={propsContext?.formData?.have_tax_info}
               onChangeCallback={(e) => {
                 propsContext?.upDateFormData({
                   ...propsContext?.formData,
-                  haveFinanceInfo: e,
+                  have_tax_info: e,
                 });
               }}
               label="Inserir Informações Fiscais"
             />
 
-            {propsContext?.formData?.haveFinanceInfo && (
-              <FinanceInfoFields
+            {propsContext?.formData?.have_tax_info && (
+              <TaxInfoFields
                 formData={propsContext?.formData}
                 upDateFormData={propsContext?.upDateFormData}
               />
             )}
 
             <AccordionAtom
+              defaultExpanded={handleDefaultExpanded()}
               data={[
                 {
                   id: "Informações de Hóspedes",

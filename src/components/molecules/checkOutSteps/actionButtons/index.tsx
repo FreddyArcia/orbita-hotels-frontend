@@ -23,7 +23,7 @@ const ActionButtonsMolecule = ({
   stepper,
 }: ActionButtonsMoleculeType) => {
   const propsContext = useContext(CheckoutMainContext);
-  const [errorFild, setErrorField] = useState(false);
+  const [errorField, setErrorField] = useState(false);
 
   const totalSteps = () => {
     return stepper.stepsLabel?.length ?? 0;
@@ -41,39 +41,76 @@ const ActionButtonsMolecule = ({
     return completedSteps() === totalSteps();
   };
 
-  const handleNext = () => {
-    if (activeStep === 0) {
+  const areAllFieldsPresent = (fields: any) => {
+    return fields.every((field: any) => field);
+  };
+
+  const holderFields = [
+    propsContext?.formData?.holder?.name,
+    propsContext?.formData?.holder?.last_name,
+    propsContext?.formData?.holder?.birthdate,
+    propsContext?.formData?.holder?.email,
+    propsContext?.formData?.holder?.phone_number,
+  ];
+  
+  const taxInfoFields = [
+    propsContext?.formData?.tax_info?.name,
+    propsContext?.formData?.tax_info?.last_name,
+    propsContext?.formData?.tax_info?.company,
+    propsContext?.formData?.tax_info?.nif,
+    propsContext?.formData?.tax_info?.country,
+    propsContext?.formData?.tax_info?.address,
+    propsContext?.formData?.tax_info?.city,
+    propsContext?.formData?.tax_info?.zip_code,
+  ];
+
+  const goToStepTwo = async () => {
+    if (areAllFieldsPresent(holderFields)) {
       if (
-        propsContext?.formData?.name &&
-        propsContext?.formData?.lastName &&
-        propsContext?.formData.birthDate &&
-        propsContext?.formData.email &&
-        propsContext?.formData.phone
+        !propsContext?.formData?.have_tax_info ||
+        areAllFieldsPresent(taxInfoFields)
       ) {
-        if (
-          !propsContext.formData.haveFinanceInfo ||
-          propsContext.formData.financeInfo?.name &&
-          propsContext.formData.financeInfo?.lastName &&
-          propsContext.formData.financeInfo?.company &&
-          propsContext.formData.financeInfo?.nif &&
-          propsContext.formData.financeInfo?.country &&
-          propsContext.formData.financeInfo?.address &&
-          propsContext.formData.financeInfo?.city &&
-          propsContext.formData.financeInfo?.zipCode
-        ) {
-          setErrorField(false);
-          console.log("[Validemos el form]", propsContext?.formData);
-          const newActiveStep =
-            isLastStep() && !allStepsCompleted()
-              ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
-              : activeStep + 1;
-          setActiveStep(newActiveStep ?? 0);
-        } else {
-          setErrorField(true);
-        }
+        setErrorField(false);
+        console.log("\n[goToStepeTwo", propsContext?.formData, "\n");
+        return true;
       } else {
         setErrorField(true);
       }
+    } else {
+      setErrorField(true);
+    }
+    return false;
+  };
+
+  const goToStepTree = async () => {
+    if (propsContext?.formData?.payment_type) {
+      console.log(
+        "\n[goToStepeTree]",
+        propsContext.formData.payment_type,
+        "\n"
+      );
+      return true;
+    }
+    return false;
+  };
+
+  const handleNext = () => {
+    const newActiveStep =
+      isLastStep() && !allStepsCompleted()
+        ? stepper.stepsLabel?.findIndex((_step, i) => !(i in completed))
+        : activeStep + 1;
+    setActiveStep(newActiveStep ?? 0);
+  };
+
+  const validateStepe = () => {
+    if (activeStep === 0) {
+      goToStepTwo().then((result: boolean) => {
+        result && handleNext();
+      });
+    } else if (activeStep === 1) {
+      goToStepTree().then((result: boolean) => {
+        result && handleNext();
+      });
     }
   };
 
@@ -85,7 +122,7 @@ const ActionButtonsMolecule = ({
     const newCompleted = completed;
     newCompleted[activeStep || 0] = true;
     setCompleted(newCompleted);
-    handleNext();
+    validateStepe();
   };
 
   const handleReset = () => {
@@ -95,12 +132,12 @@ const ActionButtonsMolecule = ({
 
   return (
     <GridAtom p={2} gap={1} direction="row" justifyContent="flex-end">
-      {errorFild && (
+      {errorField && (
         // <Snackbar open={errorFild} autoHideDuration={6000} anchorOrigin={{vertical:'bottom', horizontal:'center'}}>
-          <Alert severity="error" style={{width: 'calc(100% - 300px)'}}>
-            ** Os campos marcados com um asterisco vermelho (*) são obrigatórios
-            para continuar.
-          </Alert>
+        <Alert severity="error" style={{ width: "calc(100% - 300px)" }}>
+          ** Os campos marcados com um asterisco vermelho (*) são obrigatórios
+          para continuar.
+        </Alert>
         // </Snackbar>
       )}
       <ButtonAtom
@@ -118,7 +155,7 @@ const ActionButtonsMolecule = ({
       </ButtonAtom>
       {activeStep !== stepper.stepsLabel?.length &&
         (completed[activeStep] ? (
-          <ButtonAtom onClick={handleNext}>Continuar</ButtonAtom>
+          <ButtonAtom onClick={validateStepe}>Continuar</ButtonAtom>
         ) : (
           <ButtonAtom onClick={handleComplete}>
             {completedSteps() === totalSteps() - 1 ? "Finalizar" : "Continuar"}
