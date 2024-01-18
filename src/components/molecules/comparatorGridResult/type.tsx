@@ -3,7 +3,7 @@ export interface DistributionData {
   guests: Array<{
     age: number;
     type: string;
-    guestId: number;
+    guest_id: number;
   }>;
   room_type: string,
 

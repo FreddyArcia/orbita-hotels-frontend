@@ -18,12 +18,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -34,12 +34,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -50,7 +50,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -78,12 +78,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -94,12 +94,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -110,7 +110,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -138,12 +138,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -154,12 +154,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -170,7 +170,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -198,12 +198,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -214,12 +214,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -230,7 +230,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -258,12 +258,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -274,12 +274,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -290,7 +290,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -318,12 +318,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista piscina"
@@ -334,12 +334,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 10,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "vista terraço"
@@ -350,7 +350,7 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     }
                 ],
                 "room_type": "normal"
@@ -378,12 +378,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 6,
                         "type": "child",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "Comodo"
@@ -394,12 +394,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "Con buena vista"
@@ -427,12 +427,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "Un lugal bonito 2"
@@ -443,17 +443,17 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 4,
                         "type": "child",
-                        "guestId": 3
+                        "guest_id": 3
                     },
                     {
                         "age": 8,
                         "type": "child",
-                        "guestId": 4
+                        "guest_id": 4
                     }
                 ],
                 "room_type": "Un lugal bonito 3"
@@ -481,12 +481,12 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     }
                 ],
                 "room_type": "Un lugal bonito 2"
@@ -497,22 +497,22 @@ export const defaultResultApi = [
                     {
                         "age": 30,
                         "type": "adult",
-                        "guestId": 1
+                        "guest_id": 1
                     },
                     {
                         "age": 0,
                         "type": "adult",
-                        "guestId": 2
+                        "guest_id": 2
                     },
                     {
                         "age": 4,
                         "type": "child",
-                        "guestId": 3
+                        "guest_id": 3
                     },
                     {
                         "age": 8,
                         "type": "child",
-                        "guestId": 4
+                        "guest_id": 4
                     }
                 ],
                 "room_type": "Un lugal bonito 3"

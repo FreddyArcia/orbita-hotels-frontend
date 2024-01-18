@@ -41,7 +41,7 @@ const AllocationInfoModule = ({
         while (newDistribution.length < quantity) {
           newDistribution.push({
             room: newDistribution.length + 1,
-            guests: [{ guestid: 1, type: "adult", age: 30 }],
+            guests: [{ guest_id: 1, type: "adult", age: 30 }],
             room_type: "",
             childCount: 0,
           });
@@ -71,7 +71,7 @@ const AllocationInfoModule = ({
       if (isAdding) {
         for (let i = currentCount; i < quantity; i++) {
           newGuestList.push({
-            guestid: newGuestList.length + 1,
+            guest_id: newGuestList.length + 1,
             type: value,
             age: 0,
           });

@@ -25,10 +25,11 @@ const StyleOne = ({nameClass, data}:StyleType) => {
     <GridAtom direction="row" gap={2} nameClass={nameClass}>
         {data ? data.map((item: any)=>{
           const substringToRemove = " - Tarifa Empaquetada";
-          const cleanedString = item.rooms[0].room_type.replace(substringToRemove, "");
+          console.log('[StyleOne]', item)
+          const cleanedString = item?.rooms[0]?.room_type?.replace(substringToRemove, "");
           return (
             <GridAtom key={item.id} nameClass="columnRoomDistribution">
-              <IconTextAtom icon={bedIcon} label={cleanedString} bold={true} />
+              <IconTextAtom icon={bedIcon} label={cleanedString ?? ''} bold={true} />
               <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
                 {item.number_of_adults > 0 && <span>{item.number_of_adults} Adultos</span>}
                 {item.number_of_children > 0 && <span>{item.number_of_children} Crianças</span>}
