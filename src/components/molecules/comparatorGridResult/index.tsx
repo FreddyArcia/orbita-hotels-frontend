@@ -113,7 +113,6 @@ export const ComparatorGridResultMolecule = ({
 
     const handleResearch = () => {
       if (isCronJob && import.meta.env.MODE !== "development") {
-        
         apiQueryResearch()
           .then((result) => {
             // verificar si el IsCronJob is runnig console.log("IsCronJob is running");
@@ -126,11 +125,12 @@ export const ComparatorGridResultMolecule = ({
             setIsCronJob(false);
           });
       } else if (import.meta.env.MODE === "development") {
+        console.log('[Dev mode]')
         setIsCronJob(false);
         setRowData(TransformData(fullData));
       }
     };
-
+    handleResearch()
     if (isCronJob) {
       intervalId = setInterval(handleResearch, 2000);
     }

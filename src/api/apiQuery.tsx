@@ -63,3 +63,9 @@ export const apiComparatorGetResults = async (search_uuid: string) => {
   );
   return response_result;
 };
+
+export const apiReserveCheckOut =async (data: any) => {
+  const response_result = await executeWorkspaceScript( "f/orbita/ReserveCheckOut", {data});
+  return response_result
+  
+}

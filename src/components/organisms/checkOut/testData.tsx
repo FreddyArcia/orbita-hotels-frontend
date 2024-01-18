@@ -15,4 +15,5 @@ export const defaultDataForm: DataFormType = {
   },
   tax_info: {},
   guest_list: [],
+  save_information: true
 };

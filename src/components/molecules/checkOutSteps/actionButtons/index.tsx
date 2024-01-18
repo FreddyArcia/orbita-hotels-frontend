@@ -82,17 +82,6 @@ const ActionButtonsMolecule = ({
     return false;
   };
 
-  const goToStepTree = async () => {
-    if (propsContext?.formData?.payment_type) {
-      console.log(
-        "\n[goToStepeTree]",
-        propsContext.formData.payment_type,
-        "\n"
-      );
-      return true;
-    }
-    return false;
-  };
 
   const handleNext = () => {
     const newActiveStep =
@@ -108,9 +97,13 @@ const ActionButtonsMolecule = ({
         result && handleNext();
       });
     } else if (activeStep === 1) {
-      goToStepTree().then((result: boolean) => {
-        result && handleNext();
-      });
+      if (propsContext?.formData?.payment_type) {
+        handleNext();
+      }
+    } else if (activeStep === 2) {
+      if (propsContext?.formData?.save_information) {
+        handleNext();
+      }
     }
   };
 
@@ -157,7 +150,7 @@ const ActionButtonsMolecule = ({
         (completed[activeStep] ? (
           <ButtonAtom onClick={validateStepe}>Continuar</ButtonAtom>
         ) : (
-          <ButtonAtom onClick={handleComplete}>
+          <ButtonAtom onClick={handleComplete} disabled={!propsContext?.formData?.save_information}>
             {completedSteps() === totalSteps() - 1 ? "Finalizar" : "Continuar"}
           </ButtonAtom>
         ))}

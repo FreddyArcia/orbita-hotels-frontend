@@ -44,17 +44,18 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
           </GridAtom>
         </GridAtom>
       )}
-      <GridAtom>
+      <GridAtom gap={1}>
         <CheckBoxAtom
-          checked={propsContext?.formData?.have_tax_info}
+          checked={propsContext?.formData?.save_information}
           onChangeCallback={(e) => {
             propsContext?.upDateFormData({
               ...propsContext?.formData,
-              have_tax_info: e,
+              save_information: e,
             });
           }}
           label="Guardar informações"
         />
+        <span style={{fontSize: 12}}>E-mail de confirmação de consentimento será enviada para cliente</span>
       </GridAtom>
     </GridAtom>
   );

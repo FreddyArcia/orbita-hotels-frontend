@@ -43,6 +43,7 @@ export interface DataFormType {
   have_tax_info?: boolean;
   tax_info?: TaxInfoType;
   guest_list?: GuestListType[] | [];
+  save_information?: boolean
 };
 export type FormContextType = {
   formData?: DataFormType;
