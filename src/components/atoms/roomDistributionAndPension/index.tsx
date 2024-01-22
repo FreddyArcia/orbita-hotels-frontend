@@ -20,12 +20,10 @@ type StyleType = {
 }
 
 const StyleOne = ({nameClass, data}:StyleType) => {
-  // [StyleOne] console.log('[StyleOne]', data)
   return (
     <GridAtom direction="row" gap={2} nameClass={nameClass}>
         {data ? data.map((item: any)=>{
           const substringToRemove = " - Tarifa Empaquetada";
-          console.log('[StyleOne]', item)
           const cleanedString = item?.rooms[0]?.room_type?.replace(substringToRemove, "");
           return (
             <GridAtom key={item.id} nameClass="columnRoomDistribution">

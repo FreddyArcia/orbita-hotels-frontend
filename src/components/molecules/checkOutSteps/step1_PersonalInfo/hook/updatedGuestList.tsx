@@ -25,7 +25,7 @@ const useUpdatedGuestList = () => {
 
     if (roomGuestIndex === -1) {
       const newGuest: GuestsType = {
-        guests_id: guestIndex,
+        guest_id: guestIndex,
         [label]: newValue,
         guest_type: guest_type,
       };
@@ -46,7 +46,7 @@ const useUpdatedGuestList = () => {
         };
       } else {
         const newGuest: GuestsType = {
-          guests_id: guestIndex,
+          guest_id: guestIndex,
           [label]: newValue,
           guest_type: guest_type,
         };

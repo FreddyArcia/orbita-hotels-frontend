@@ -13,23 +13,33 @@ import { navigateTo } from "../../../utils";
 type DialogAtomType = {
   isDialogOpen: boolean;
   setIsDialogOpen: any;
+  isErrosDialog?: boolean;
+  title: string;
+  description: any;
 };
 
 export const DialogAtom = ({
   isDialogOpen,
   setIsDialogOpen,
+  isErrosDialog,
+  title,
+  description,
 }: DialogAtomType) => {
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
   };
   const handleGoBack = () => {
-    handleCloseDialog()
+    handleCloseDialog();
+    navigateTo("/check_out");
+  };
+  const handleGoHome = () => {
+    handleCloseDialog();
     navigateTo("/");
   };
   const handleGoToResult = () => {
-    handleCloseDialog()
+    handleCloseDialog();
     navigateTo("booking/result");
-  }
+  };
   return (
     <Dialog
       open={isDialogOpen}
@@ -39,29 +49,35 @@ export const DialogAtom = ({
       className="dialogAtom"
     >
       <DialogTitle id="alert-dialog-title">
-        <TitleAtom type="h1">Atenção!</TitleAtom>
+        <TitleAtom type="h1">{title}</TitleAtom>
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
-          <TitleAtom type="h2" style={{ fontWeight: 400 }}>
-            O preço aumentou 60€ de 4139.61 € para{" "}
-            <span style={{ color: "#5EBBE3" }}> 4200.89 € </span>
-          </TitleAtom>
-          <TitleAtom type="h3" style={{ fontWeight: 400 }}>
-            Pretende finalizar a reserva?
-          </TitleAtom>
+          {description}
         </DialogContentText>
       </DialogContent>
-      <DialogActions>
-        <ButtonAtom
-          variant="outlined"
-          onClick={handleGoBack}
-          className="linkStyle"
-        >
-          Voltar para Resultados
-        </ButtonAtom>
-        <ButtonAtom onClick={handleGoToResult}>Finalizar Reserva</ButtonAtom>
-      </DialogActions>
+      {isErrosDialog ? (
+        <DialogActions>
+          <ButtonAtom
+            variant="outlined"
+            onClick={handleGoBack}
+            className="linkStyle"
+          >
+            Tentar novamente
+          </ButtonAtom>
+        </DialogActions>
+      ) : (
+        <DialogActions>
+          <ButtonAtom
+            variant="outlined"
+            onClick={handleGoHome}
+            className="linkStyle"
+          >
+            Voltar para Resultados
+          </ButtonAtom>
+          <ButtonAtom onClick={handleGoToResult}>Finalizar Reserva</ButtonAtom>
+        </DialogActions>
+      )}
     </Dialog>
   );
 };

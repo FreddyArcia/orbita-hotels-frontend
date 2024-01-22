@@ -53,6 +53,20 @@ function a11yProps(index: number) {
   };
 }
 
+export const numberOfNights = (checkinCheckout: string) => {
+  const [startDate, endDate] = checkinCheckout.split(" - ");
+
+  const startDateObj = new Date(startDate.split("/").reverse().join("-"));
+  const endDateObj = new Date(endDate.split("/").reverse().join("-"));
+
+  const startTimestamp = startDateObj.getTime();
+  const endTimestamp = endDateObj.getTime();
+
+  const diffInMs = endTimestamp - startTimestamp;
+
+  return diffInMs / (1000 * 60 * 60 * 24);
+};
+
 export const OperatorDetailMolecule = () => {
   const [comparatorData] = useAtom(comparatorDataAtom);
 
@@ -72,19 +86,7 @@ export const OperatorDetailMolecule = () => {
     return doc.body.textContent ?? "";
   };
 
-  const numberOfNights = (checkinCheckout: string) => {
-    const [startDate, endDate] = checkinCheckout.split(" - ");
-
-    const startDateObj = new Date(startDate.split("/").reverse().join("-"));
-    const endDateObj = new Date(endDate.split("/").reverse().join("-"));
-
-    const startTimestamp = startDateObj.getTime();
-    const endTimestamp = endDateObj.getTime();
-
-    const diffInMs = endTimestamp - startTimestamp;
-
-    return diffInMs / (1000 * 60 * 60 * 24);
-  };
+  
   const nights = numberOfNights(comparatorData.checkinCheckout);
 
   useEffect(() => {
@@ -165,7 +167,7 @@ export const OperatorDetailMolecule = () => {
         <GridAtom nameClass="valueDataContainer">
           <GridAtom nameClass="valueData">
             <TitleAtom style={{ fontSize: 32, fontWeight: 500 }} type="h1">
-              {hotelSelectedData.hotel.price} €
+              {hotelSelectedData.hotel.price.toFixed(2)} €
             </TitleAtom>
             <span
               style={{
@@ -180,7 +182,7 @@ export const OperatorDetailMolecule = () => {
           <GridAtom gap={1}>
             <TitleAtom type="h4">{`${nights} Noites`}</TitleAtom>
             <TitleAtom type="h4">
-              {`${hotelSelectedData.hotel.price / nights}`} €/noite
+              {`${(hotelSelectedData.hotel.price / nights).toFixed(2)}`} €/noite
             </TitleAtom>
           </GridAtom>
         </GridAtom>

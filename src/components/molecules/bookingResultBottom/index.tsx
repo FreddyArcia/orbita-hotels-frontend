@@ -9,15 +9,28 @@ import {
 import pingIcon from "../../../assets/icons/pingIcon.svg";
 import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import "./style.css";
+import { useAtom } from "jotai";
+import {
+  HotelSelectedType,
+  hotelSelectedDataAtom,
+} from "../../../store/hotelSelectedAtom";
+import { numberOfNights } from "..";
 
 const ResultBottomMolecule = () => {
+  const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
+
   return (
     <GridAtom direction="row" nameClass="resultBottomMolecule">
       <GridAtom nameClass="boxOne" gap={1}>
-        <HotelOperatorAndStarsAtom useTag={true} starsCuantity={4} />
+        <HotelOperatorAndStarsAtom
+          useTag={true}
+          tagLabel={hotelSelectedData.operator}
+          starsCuantity={hotelSelectedData.hotel.stars}
+          title={hotelSelectedData.hotel.hotel_name}
+        />
         <IconTextAtom
           icon={pingIcon}
-          label="Calle Juanelo, 24, Centro, 28012 Madrid, Spain"
+          label={hotelSelectedData.hotel.localization}
         />
       </GridAtom>
 
@@ -26,10 +39,15 @@ const ResultBottomMolecule = () => {
       <GridAtom nameClass="boxTwo" gap={1}>
         <IconTextAtom
           icon={calendarIconV2}
-          label="09/09/2023 - 13/09/2023  (4 Noites)"
+          label={`${hotelSelectedData.checkinCheckout} (${numberOfNights(
+            hotelSelectedData.checkinCheckout
+          )} Noites)`}
         />
-        <span className="cancelamentoDate">Cancelamento até 05/01/2023</span>
+        <span className="cancelamentoDate">
+          Cancelamento até {hotelSelectedData.cancellationDate}
+        </span>
         <RoomDistributionAndPensionAtom
+          data={hotelSelectedData.hotel.distributions}
           nameClass="noDestributionHVLess"
           showResume={true}
         />
@@ -55,7 +73,7 @@ const ResultBottomMolecule = () => {
             }}
           >
             <TitleAtom type="h3" style={{ color: "#171F23" }}>
-              4139.61 €
+              {hotelSelectedData.hotel.price.toFixed(2)} €
             </TitleAtom>
           </GridAtom>
         </GridAtom>

@@ -1,3 +1,4 @@
+import { DataFormType } from "../components/organisms/checkOut/type";
 import { ComparatorFormData } from "../components/organisms/comparatorForm";
 import { executeWorkspaceScript, username } from "../utils";
 
@@ -64,8 +65,23 @@ export const apiComparatorGetResults = async (search_uuid: string) => {
   return response_result;
 };
 
-export const apiReserveCheckOut =async (data: any) => {
-  const response_result = await executeWorkspaceScript( "f/orbita/ReserveCheckOut", {data});
-  return response_result
-  
-}
+export const apiReserveCheckOut = async (data: DataFormType) => {
+  try {
+    const response_result = await executeWorkspaceScript(
+      "f/orbita/ReserveCheckOut",
+      {
+        hotel_id: data.hotel_id,
+        forced: data.forced,
+        payment_type: data.payment_type,
+        user_id: username,
+        holder: data.holder,
+        tax_info: data.tax_info,
+        guest_list: data.guest_list,
+      }
+    );
+    return response_result;
+  } catch (error) {
+    // Return the error to the caller
+    return error;
+  }
+};

@@ -1,7 +1,10 @@
 import { GridAtom, TitleAtom } from "../../../../atoms";
 import { GuestListType, GuestsType } from "../../../../organisms/checkOut/type";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
-import { decoderGuestType } from "../../../comparatorGridResult/hooks";
+import {
+  convertDateFormat,
+  decoderGuestType,
+} from "../../../comparatorGridResult/hooks";
 
 export const guestListInfo = (
   guestList: GuestListType[],
@@ -11,7 +14,7 @@ export const guestListInfo = (
     return (
       <GridAtom
         gap={1}
-        key={guestInfo.guests_id}
+        key={guestInfo.guest_id}
         style={{
           flex: "calc(33% - 8px)",
           maxWidth: "calc(33% - 8px)",
@@ -31,7 +34,8 @@ export const guestListInfo = (
 
         {guestInfo.birthdate && (
           <TitleAtom type="h4">
-            <strong>Data de Nascimento:</strong> {guestInfo.birthdate}
+            <strong>Data de Nascimento:</strong>{" "}
+            {convertDateFormat(guestInfo.birthdate ?? "")}
           </TitleAtom>
         )}
 
@@ -47,9 +51,9 @@ export const guestListInfo = (
           </TitleAtom>
         )}
 
-        {guestInfo.zip_code && (
+        {guestInfo.postcode && (
           <TitleAtom type="h4">
-            <strong>Código-Postal:</strong> {guestInfo.zip_code}
+            <strong>Código-Postal:</strong> {guestInfo.postcode}
           </TitleAtom>
         )}
       </GridAtom>

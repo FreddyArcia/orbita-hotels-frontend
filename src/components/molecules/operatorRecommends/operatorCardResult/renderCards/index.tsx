@@ -93,7 +93,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
         <GridAtom direction="column" alignItems="flex-end" gap={1}>
           <GridAtom alignItems="flex-end" gap={0.4}>
             <TitleAtom type="h1" style={{ textAlign: "right" }}>
-              {totalPrice} €
+              {totalPrice.toFixed(2)} €
             </TitleAtom>
             <TitleAtom className="customTextTitle" type="span">
               <em>IVA incluído</em>

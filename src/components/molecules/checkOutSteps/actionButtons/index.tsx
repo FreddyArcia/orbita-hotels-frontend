@@ -61,7 +61,7 @@ const ActionButtonsMolecule = ({
     propsContext?.formData?.tax_info?.country,
     propsContext?.formData?.tax_info?.address,
     propsContext?.formData?.tax_info?.city,
-    propsContext?.formData?.tax_info?.zip_code,
+    propsContext?.formData?.tax_info?.postcode,
   ];
 
   const goToStepTwo = async () => {

@@ -21,7 +21,7 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
         holderInfo(propsContext?.formData?.holder, setActiveStep)}
       {propsContext?.formData?.have_tax_info &&
         taxInfo(propsContext?.formData?.tax_info ?? {}, setActiveStep)}
-      {propsContext?.formData?.guest_list &&
+      {propsContext?.formData?.guest_list?.length! > 0 &&
         guestListInfo(propsContext?.formData?.guest_list ?? [], setActiveStep)}
       {propsContext?.formData?.payment_type && (
         <GridAtom xs={12} gap={2}>

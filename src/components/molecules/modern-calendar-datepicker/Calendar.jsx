@@ -182,8 +182,8 @@ const Calendar = ({
 Calendar.defaultProps = {
   minimumDate: null,
   maximumDate: null,
-  colorPrimary: '#0eca2d',
-  colorPrimaryLight: '#cff4d5',
+  colorPrimary: '#397189',
+  colorPrimaryLight: '#C1C7CA',
   slideAnimationDuration: '0.4s',
   calendarClassName: '',
   locale: 'en',

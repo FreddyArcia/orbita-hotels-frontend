@@ -1,33 +1,33 @@
 export interface HolderInfoType {
   name?: string;
   last_name?: string;
-  company?: string;
   birthdate?: string;
   email?: string;
+  company?: string;
   phone_number?: string;
-  zip_code?: string;
+  postcode?: string;
 }
 
 export interface TaxInfoType {
   name?: string;
   last_name?: string;
+  address?: string;
   country?: string;
   company?: string;
   nif?: string;
   city?: string;
-  address?: string;
-  zip_code?: string;
+  postcode?: string;
 }
 
 export interface GuestsType {
-  guests_id: number,
+  guest_id: number,
   guest_type: string;
   name?: string;
   last_name?: string;
   birthdate?: string;
   email?: string;
   phone_number?: string;
-  zip_code?: string;
+  postcode?: string;
 }
 export interface GuestListType {
   room_id?: number;
@@ -36,7 +36,6 @@ export interface GuestListType {
 }
 export interface DataFormType {
   hotel_id?: number;
-  operator_id?: number;
   forced?: boolean;
   payment_type?: string;
   holder?: HolderInfoType;
@@ -44,6 +43,7 @@ export interface DataFormType {
   tax_info?: TaxInfoType;
   guest_list?: GuestListType[] | [];
   save_information?: boolean
+  operator_id?: number;
 };
 export type FormContextType = {
   formData?: DataFormType;

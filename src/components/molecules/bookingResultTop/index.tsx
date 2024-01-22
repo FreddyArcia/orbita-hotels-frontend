@@ -1,8 +1,12 @@
 import { navigateTo } from "../../../utils";
 import { ButtonAtom, GridAtom, TitleAtom } from "../../atoms";
 import mbMultibancoBigLogo from "../../../assets/icons/mbMultibancoGigLogo.svg";
+import { useAtom } from "jotai";
+import { HotelSelectedType, hotelSelectedDataAtom } from "../../../store/hotelSelectedAtom";
 
 const ResultTopMolecule = () => {
+
+  const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
   return (
     <GridAtom p={2} gap={5}>
       <GridAtom
@@ -52,7 +56,7 @@ const ResultTopMolecule = () => {
             <TitleAtom type="h4">
               <strong>Valor:</strong>
             </TitleAtom>
-            <TitleAtom type="h4">4139.61 €</TitleAtom>
+            <TitleAtom type="h4">{hotelSelectedData.hotel.price} €</TitleAtom>
           </GridAtom>
         </GridAtom>
       </GridAtom>

@@ -1,5 +1,9 @@
 import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 import { FormContextType } from "../../../../organisms/checkOut/type";
+import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
+import { handleDateFormat } from "../hook";
+import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
+
 export const PersonalInfoFields = ({
   formData,
   upDateFormData,
@@ -61,19 +65,21 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom style={{ flex: "calc(25% - 24px)" }}>
+      <GridAtom nameClass="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_birthdate" important={true}>
           Data de Nascimento
         </LabelAtom>
-        <InputTextAtom
-          id="ip_birthdate"
-          type="date"
-          placeholder="DD/MM/AAAA"
-          defaultValue={formData?.holder?.birthdate}
-          onChangeCallback={(e) => {
-            handleChangeCallback(e as string, "birthdate");
-          }}
-        />
+        <DatePicker
+            value={handleDateFormat(formData?.holder?.birthdate!)}
+            onChange={(value: DayValue) => {
+              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day}`;
+              console.log('DatePicker', decoder);
+              handleChangeCallback(decoder as string, "birthdate");
+            }}
+            inputPlaceholder="DD/MM/AA"
+            shouldHighlightWeekends
+          />
+          <img src={calendarIcon} className="icon" alt="calendar icon" />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
@@ -111,18 +117,18 @@ export const PersonalInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_zip_code" important={true}>
+        <LabelAtom htmlFor="ip_postcode" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_zip_code"
+          id="ip_postcode"
           type="text"
           placeholder="e.g. 1600-239"
-          defaultValue={formData?.holder?.zip_code}
+          defaultValue={formData?.holder?.postcode}
           onChangeCallback={(e) => {
-            handleChangeCallback(e as string, "zip_code");
+            handleChangeCallback(e as string, "postcode");
           }}
         />
       </GridAtom>

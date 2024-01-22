@@ -65,32 +65,32 @@ export const PERSIAN_WEEK_DAYS = [
 export const GREGORIAN_WEEK_DAYS = [
   {
     name: 'Sunday',
-    short: 'S',
+    short: 'Dom',
     isWeekend: true,
   },
   {
     name: 'Monday',
-    short: 'M',
+    short: 'Seg',
   },
   {
     name: 'Tuesday',
-    short: 'T',
+    short: 'Ter',
   },
   {
     name: 'Wednesday',
-    short: 'W',
+    short: 'Qua',
   },
   {
     name: 'Thursday',
-    short: 'T',
+    short: 'Qui',
   },
   {
     name: 'Friday',
-    short: 'F',
+    short: 'Sex',
   },
   {
     name: 'Saturday',
-    short: 'S',
+    short: 'Sáb',
     isWeekend: true,
   },
 ];

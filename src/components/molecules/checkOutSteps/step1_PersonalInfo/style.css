@@ -6,3 +6,20 @@
 .MuiAlert-message {
     padding: 4px 0;
 }
+.contentDatePicker {
+    position: relative;
+}
+.contentDatePicker
+img.icon {
+    position: absolute;
+    transform: translate(12px, 42px);
+    z-index: 2;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+}

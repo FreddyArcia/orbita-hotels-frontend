@@ -3,6 +3,10 @@ import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 import useUpdatedGuestList from "../hook/updatedGuestList";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 import { CheckoutMainContext } from "../../../../organisms/checkOut";
+import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
+import { handleDateFormat } from "../hook";
+import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
+
 interface ChildrenInfoFieldsType {
   guestIndex: number;
   room_id: number;
@@ -53,17 +57,19 @@ export const ChildrenInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom style={{ flex: "calc(25% - 24px)" }}>
+        <GridAtom nameClass="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
           <LabelAtom htmlFor={`ihc_birthdate_${room_id}_${guestIndex}`}>Data de Nascimento</LabelAtom>
-          <InputTextAtom
-            id={`ihc_birthdate_${room_id}_${guestIndex}`}
-            type="date"
-            placeholder="DD/MM/AAAA"
-            defaultValue={guestDataField?.birthdate}
-            onChangeCallback={(e) => {
-              handleInputChange(e as string, "birthdate");
+          <DatePicker
+            value={handleDateFormat(guestDataField?.birthdate!)}
+            onChange={(value: DayValue) => {
+              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day}`;
+              console.log('DatePicker', decoder);
+              handleInputChange(decoder as string, "birthdate");
             }}
+            inputPlaceholder="DD/MM/AA"
+            shouldHighlightWeekends
           />
+          <img src={calendarIcon} className="icon" alt="calendar icon" />
         </GridAtom>
       </GridAtom>
     </GridAtom>

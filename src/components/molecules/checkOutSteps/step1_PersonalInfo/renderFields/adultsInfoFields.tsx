@@ -3,6 +3,9 @@ import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 import useUpdatedGuestList from "../hook/updatedGuestList";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 import { CheckoutMainContext } from "../../../../organisms/checkOut";
+import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
+import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
+import { handleDateFormat } from "../hook";
 
 interface AdultsInfoFieldsType {
   guestIndex: number;
@@ -18,15 +21,19 @@ export const AdultsInfoFields = ({
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
   );
-  
+
   const updateGuestList = useUpdatedGuestList();
 
   const handleInputChange = (newValue: any, label: string) => {
     updateGuestList(newValue, label, room_id, room_name, guestIndex, "adult");
   };
 
-  const roomItem = propsContext?.formData?.guest_list?.find(item => {if(item.room_id === room_id) {return item}})
-  const guestDataField = roomItem?.guests[guestIndex]
+  const roomItem = propsContext?.formData?.guest_list?.find((item) => {
+    if (item.room_id === room_id) {
+      return item;
+    }
+  });
+  const guestDataField = roomItem?.guests[guestIndex];
 
   return (
     <GridAtom gap={1}>
@@ -66,26 +73,31 @@ export const AdultsInfoFields = ({
         </GridAtom>
 
         <GridAtom
+          nameClass="contentDatePicker"
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
           <LabelAtom htmlFor={`iha_birthdate_${room_id}_${guestIndex}`}>
             Data de Nascimento
           </LabelAtom>
-          <InputTextAtom
-            id={`iha_birthdate_${room_id}_${guestIndex}`}
-            type="date"
-            placeholder="DD/MM/AAAA"
-            defaultValue={guestDataField?.birthdate}
-            onChangeCallback={(e) => {
-              handleInputChange(e as string, "birthdate");
+          <DatePicker
+            value={handleDateFormat(guestDataField?.birthdate!)}
+            onChange={(value: DayValue) => {
+              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day}`;
+              console.log('DatePicker', decoder);
+              handleInputChange(decoder as string, "birthdate");
             }}
+            inputPlaceholder="DD/MM/AA"
+            shouldHighlightWeekends
           />
+          <img src={calendarIcon} className="icon" alt="calendar icon" />
         </GridAtom>
 
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_email_${room_id}_${guestIndex}`}>E-mail</LabelAtom>
+          <LabelAtom htmlFor={`iha_email_${room_id}_${guestIndex}`}>
+            E-mail
+          </LabelAtom>
           <InputTextAtom
             id={`iha_email_${room_id}_${guestIndex}`}
             type="mail"
@@ -100,7 +112,9 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_phone_number_${room_id}_${guestIndex}`}>Telefone</LabelAtom>
+          <LabelAtom htmlFor={`iha_phone_number_${room_id}_${guestIndex}`}>
+            Telefone
+          </LabelAtom>
           <InputTextAtom
             id={`iha_phone_number_${room_id}_${guestIndex}`}
             type="text"
@@ -115,16 +129,16 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_zip_code_${room_id}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_postcode_${room_id}_${guestIndex}`}>
             Código-Postal
           </LabelAtom>
           <InputTextAtom
-            id={`iha_zip_code_${room_id}_${guestIndex}`}
+            id={`iha_postcode_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. 1600-239"
-            defaultValue={guestDataField?.zip_code}
+            defaultValue={guestDataField?.postcode}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "zip_code");
+              handleInputChange(e as string, "postcode");
             }}
           />
         </GridAtom>

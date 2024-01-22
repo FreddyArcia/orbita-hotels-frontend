@@ -10,10 +10,14 @@ import pingIcon from "../../../assets/icons/pingIcon.svg";
 import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import "./style.css";
 import { useAtom } from "jotai";
-import { HotelSelectedType, hotelSelectedDataAtom } from "../../../store/hotelSelectedAtom";
+import {
+  HotelSelectedType,
+  hotelSelectedDataAtom,
+} from "../../../store/hotelSelectedAtom";
+import { numberOfNights } from "..";
 
 const CheckOutSideBarMolecule = () => {
-  const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom)
+  const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
 
   return (
     <GridAtom nameClass="checkOutSideBarMolecule">
@@ -37,9 +41,13 @@ const CheckOutSideBarMolecule = () => {
           <TitleAtom type={"h2"}>Informações de Reserva</TitleAtom>
           <IconTextAtom
             icon={calendarIconV2}
-            label={`${hotelSelectedData.checkinCheckout}  (4 Noites)`}
+            label={`${hotelSelectedData.checkinCheckout} (${numberOfNights(
+              hotelSelectedData.checkinCheckout
+            )} Noites)`}
           />
-          <span className="cancelamentoDate">Cancelamento até {hotelSelectedData.cancellationDate}</span>
+          <span className="cancelamentoDate">
+            Cancelamento até {hotelSelectedData.cancellationDate}
+          </span>
           <RoomDistributionAndPensionAtom
             data={hotelSelectedData.hotel.distributions}
             nameClass="noDestributionHVLess"
@@ -61,7 +69,9 @@ const CheckOutSideBarMolecule = () => {
               alignItems="flex-end"
               style={{ textAlign: "right" }}
             >
-              <TitleAtom type="h1">{hotelSelectedData.hotel.price} €</TitleAtom>
+              <TitleAtom type="h1">
+                {hotelSelectedData.hotel.price.toFixed(2)} €
+              </TitleAtom>
             </GridAtom>
           </GridAtom>
         </GridAtom>

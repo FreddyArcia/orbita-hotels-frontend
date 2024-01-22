@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { isSameDay } from '../shared/generalUtils';
 import { getSlideDate, animateContent, handleSlideAnimationEnd } from '../shared/sliderHelpers';
 import { useLocaleUtils, useLocaleLanguage } from '../shared/hooks';
+import arrowRCalenderIcon from '../../../../assets/icons/arrowRCalenderIcon.svg'
 
 const Header = ({
   maximumDate,
@@ -161,7 +162,9 @@ const Header = ({
         type="button"
         disabled={isPreviousMonthArrowDisabled}
       >
-        <span className="Calendar__monthArrow" />
+        <span className="Calendar__monthArrow">
+          <img src={arrowRCalenderIcon} alt="icon Calendar__monthArrow" />
+        </span>
       </button>
       <div
         className="Calendar__monthYearContainer"
@@ -180,7 +183,9 @@ const Header = ({
         type="button"
         disabled={isNextMonthArrowDisabled}
       >
-        <span className="Calendar__monthArrow" />
+        <span className="Calendar__monthArrow">
+          <img src={arrowRCalenderIcon} alt="icon Calendar__monthArrow" />
+        </span>
       </button>
     </div>
   );
