@@ -2,7 +2,7 @@ import { DataFormType } from "./type";
 
 export const defaultDataForm: DataFormType = {
   hotel_id: 0,
-  operator_id: 0,
+  search_result_id: 0,
   forced: false,
   holder: {
     name: "",
@@ -14,6 +14,6 @@ export const defaultDataForm: DataFormType = {
     postcode: ""
   },
   tax_info: {},
-  guest_list: [],
+  room_detail: [],
   save_information: true
 };

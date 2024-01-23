@@ -4,6 +4,7 @@ import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { Alert } from "@mui/material";
+import { scrollToTop } from "../../../../hooks/useScrolling";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;
@@ -52,7 +53,7 @@ const ActionButtonsMolecule = ({
     propsContext?.formData?.holder?.email,
     propsContext?.formData?.holder?.phone_number,
   ];
-  
+
   const taxInfoFields = [
     propsContext?.formData?.tax_info?.name,
     propsContext?.formData?.tax_info?.last_name,
@@ -71,7 +72,8 @@ const ActionButtonsMolecule = ({
         areAllFieldsPresent(taxInfoFields)
       ) {
         setErrorField(false);
-        console.log("\n[goToStepeTwo", propsContext?.formData, "\n");
+        console.log("\n[goToStepeTwo]", propsContext?.formData, "\n");
+        scrollToTop()
         return true;
       } else {
         setErrorField(true);
@@ -81,7 +83,6 @@ const ActionButtonsMolecule = ({
     }
     return false;
   };
-
 
   const handleNext = () => {
     const newActiveStep =
@@ -98,10 +99,13 @@ const ActionButtonsMolecule = ({
       });
     } else if (activeStep === 1) {
       if (propsContext?.formData?.payment_type) {
+        console.log("\n[goToStepeThree]", propsContext?.formData, "\n");
+        scrollToTop()
         handleNext();
       }
     } else if (activeStep === 2) {
       if (propsContext?.formData?.save_information) {
+        scrollToTop()
         handleNext();
       }
     }
@@ -126,12 +130,17 @@ const ActionButtonsMolecule = ({
   return (
     <GridAtom p={2} gap={1} direction="row" justifyContent="flex-end">
       {errorField && (
-        // <Snackbar open={errorFild} autoHideDuration={6000} anchorOrigin={{vertical:'bottom', horizontal:'center'}}>
-        <Alert severity="error" style={{ width: "calc(100% - 300px)" }}>
+        <Alert
+          severity="error"
+          style={{
+            width: "calc(100% - 300px)",
+            border: "1px solid #d32f2f28",
+            pointerEvents: "none",
+          }}
+        >
           ** Os campos marcados com um asterisco vermelho (*) são obrigatórios
           para continuar.
         </Alert>
-        // </Snackbar>
       )}
       <ButtonAtom
         variant="outlined"
@@ -150,7 +159,10 @@ const ActionButtonsMolecule = ({
         (completed[activeStep] ? (
           <ButtonAtom onClick={validateStepe}>Continuar</ButtonAtom>
         ) : (
-          <ButtonAtom onClick={handleComplete} disabled={!propsContext?.formData?.save_information}>
+          <ButtonAtom
+            onClick={handleComplete}
+            disabled={!propsContext?.formData?.save_information}
+          >
             {completedSteps() === totalSteps() - 1 ? "Finalizar" : "Continuar"}
           </ButtonAtom>
         ))}

@@ -9,6 +9,8 @@ import {
   mandatoryFields,
 } from "../../molecules/comparatorForm/defaultData";
 import { apiQueryComparator } from "../../../api/apiQuery";
+import { Alert, Snackbar } from "@mui/material";
+import { scrollToTopSive } from "../../../hooks/useScrolling";
 
 export type ComparatorFormData = {
   level?: string;
@@ -32,7 +34,6 @@ export const MainContext = createContext<ComparatorFormContextType | undefined>(
 );
 
 const ComparatorFormOrganism: React.FC = () => {
-  
   const [fieldsData, setFieldsData] =
     useState<ComparatorFormData>(defaultDataForm);
 
@@ -40,18 +41,27 @@ const ComparatorFormOrganism: React.FC = () => {
 
   const [formData, setFormData] = useState<ComparatorFormData>(defaultDataForm);
 
+  const [dataSent, setDataSent] = useState(false);
+
+  const [errorToSendData, setErrorToSendData] = useState(false);
+
   const upDateFormData = (newFormData: ComparatorFormData) => {
     setFormData(newFormData);
   };
 
   useEffect(() => {
     if (mandatoryFields(formData)) {
-      console.log("[From Data]", formData);
+      scrollToTopSive(2550);
+
       apiQueryComparator(formData)
         .then((response) => {
           console.log("[Response] ->", response);
+          setDataSent(true);
+          setErrorToSendData(false);
         })
         .catch((err) => {
+          setDataSent(false);
+          setErrorToSendData(true);
           return err;
         });
     }
@@ -81,6 +91,44 @@ const ComparatorFormOrganism: React.FC = () => {
           />
           <ComparatorGridResultMolecule setFieldsData={setFieldsData} />
         </MainContext.Provider>
+        {!dataSent && !errorToSendData && (
+          <Snackbar
+            open={dataSent}
+            autoHideDuration={6000}
+            anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+          >
+            <Alert
+              variant="outlined"
+              severity="success"
+              onClose={() => {
+                setDataSent(false);
+                setErrorToSendData(false);
+              }}
+              style={{ background: "#fff" }}
+            >
+              A pesquisa foi bem sucedida!!!
+            </Alert>
+          </Snackbar>
+        )}
+        {!dataSent && errorToSendData && (
+          <Snackbar
+            open={dataSent}
+            autoHideDuration={6000}
+            anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+          >
+            <Alert
+              variant="outlined"
+              severity="error"
+              style={{ background: "#fff" }}
+              onClose={() => {
+                setDataSent(false);
+                setErrorToSendData(false);
+              }}
+            >
+              Ocorreu um erro, contacte a assistência.
+            </Alert>
+          </Snackbar>
+        )}
       </GridAtom>
     </ContainerAtom>
   );

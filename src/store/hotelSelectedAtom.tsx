@@ -2,7 +2,7 @@ import { atom } from 'jotai'
 
 export type HotelSelectedType = {
   operator: string;
-  operator_id: number;
+  search_result_id: number;
   hotel: {
     hotel_id: number;
     hotel_name: string;
@@ -19,7 +19,7 @@ export type HotelSelectedType = {
 };
 const defaultHotelSelectedData: HotelSelectedType = {
   operator: "",
-  operator_id: 0,
+  search_result_id: 0,
   hotel: {
     hotel_id: 0,
     hotel_name: '',

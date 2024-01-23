@@ -33,6 +33,7 @@ import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { MainContext } from "../../organisms/comparatorForm";
 import { useAtom } from "jotai";
 import { comparatorIdAtom, comparatorDataAtom } from "../../../store/";
+import { scrollToTop } from "../../../hooks/useScrolling";
 
 type ComparatorGridResultMoleculeType = {
   setFieldsData: any;
@@ -66,12 +67,7 @@ export const ComparatorGridResultMolecule = ({
   const [fullData, setFullData] = useState(defaultResultApi);
   const [isCronJob, setIsCronJob] = useState(true);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth", // para un efecto de desplazamiento suave
-    });
-  };
+  
 
   const handleRepit = (idRow: number) => {
     const repitData = fullData.find((item: any) => {
@@ -115,8 +111,6 @@ export const ComparatorGridResultMolecule = ({
       if (isCronJob && import.meta.env.MODE !== "development") {
         apiQueryResearch()
           .then((result) => {
-            // verificar si el IsCronJob is runnig console.log("IsCronJob is running");
-            // esto es solo para renovar los datos del dev console.log('[useEffect handleResearch result]', result)
             setFullData(result);
             setRowData(TransformData(result));
           })

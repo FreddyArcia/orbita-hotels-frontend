@@ -7,8 +7,9 @@ import {
 } from "@mui/material";
 import TitleAtom from "../title";
 import ButtonAtom from "../button";
-import "./style.css";
 import { navigateTo } from "../../../utils";
+import "./style.css";
+import { GridAtom } from "..";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
@@ -48,36 +49,46 @@ export const DialogAtom = ({
       aria-describedby="alert-dialog-description"
       className="dialogAtom"
     >
-      <DialogTitle id="alert-dialog-title">
-        <TitleAtom type="h1">{title}</TitleAtom>
-      </DialogTitle>
-      <DialogContent>
-        <DialogContentText id="alert-dialog-description">
-          {description}
-        </DialogContentText>
-      </DialogContent>
-      {isErrosDialog ? (
-        <DialogActions>
-          <ButtonAtom
-            variant="outlined"
-            onClick={handleGoBack}
-            className="linkStyle"
-          >
-            Tentar novamente
-          </ButtonAtom>
-        </DialogActions>
-      ) : (
-        <DialogActions>
-          <ButtonAtom
-            variant="outlined"
-            onClick={handleGoHome}
-            className="linkStyle"
-          >
-            Voltar para Resultados
-          </ButtonAtom>
-          <ButtonAtom onClick={handleGoToResult}>Finalizar Reserva</ButtonAtom>
-        </DialogActions>
-      )}
+      <GridAtom gap={1}>
+        <DialogTitle id="alert-dialog-title">
+          <TitleAtom type="span" className={`${isErrosDialog && "error"}`} style={{fontSize: 24, fontWeight: 700}}>
+            {title}
+          </TitleAtom>
+        </DialogTitle>
+        <GridAtom gap={5}>
+          <DialogContent>
+            <DialogContentText id="alert-dialog-description">
+              {description}
+            </DialogContentText>
+          </DialogContent>
+          {isErrosDialog ? (
+            <DialogActions>
+              <ButtonAtom
+                variant="outlined"
+                onClick={handleGoBack}
+                className="linkStyle"
+              >
+                Tentar novamente
+              </ButtonAtom>
+            </DialogActions>
+          ) : (
+            <DialogActions style={{width: '100%'}}>
+              <GridAtom gap={1} direction="row" justifyContent="flex-end">
+                <ButtonAtom
+                  variant="outlined"
+                  onClick={handleGoHome}
+                  className="linkStyle"
+                >
+                  Voltar para Resultados
+                </ButtonAtom>
+                <ButtonAtom onClick={handleGoToResult}>
+                  Finalizar Reserva
+                </ButtonAtom>
+              </GridAtom>
+            </DialogActions>
+          )}
+        </GridAtom>
+      </GridAtom>
     </Dialog>
   );
 };

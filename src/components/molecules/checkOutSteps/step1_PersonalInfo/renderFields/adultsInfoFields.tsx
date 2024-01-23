@@ -28,7 +28,7 @@ export const AdultsInfoFields = ({
     updateGuestList(newValue, label, room_id, room_name, guestIndex, "adult");
   };
 
-  const roomItem = propsContext?.formData?.guest_list?.find((item) => {
+  const roomItem = propsContext?.formData?.room_detail?.find((item) => {
     if (item.room_id === room_id) {
       return item;
     }
@@ -82,9 +82,8 @@ export const AdultsInfoFields = ({
           <DatePicker
             value={handleDateFormat(guestDataField?.birthdate!)}
             onChange={(value: DayValue) => {
-              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day}`;
-              console.log('DatePicker', decoder);
-              handleInputChange(decoder as string, "birthdate");
+              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day.toString().padStart(2, '0')}`;
+              handleInputChange(decoder, "birthdate");
             }}
             inputPlaceholder="DD/MM/AA"
             shouldHighlightWeekends

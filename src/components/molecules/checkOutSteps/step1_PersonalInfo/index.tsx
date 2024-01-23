@@ -17,72 +17,66 @@ import {
   hotelSelectedDataAtom,
 } from "../../../../store/hotelSelectedAtom";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
-import {
-  FormContextType
-} from "../../../organisms/checkOut/type";
+import { FormContextType } from "../../../organisms/checkOut/type";
 import "./style.css";
+import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
-  // AJA const distributions = hotelSelectedData?.hotel?.distributions;
+  const distributions = hotelSelectedData?.hotel?.distributions;
 
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
   );
 
-  // AJA useEffect(() => {
-  //   if (
-  //     distributions &&
-  //     Array.isArray(distributions) &&
-  //     distributions.length > 0
-  //   ) {
-  //     const newGuestList = distributions.reduce((acc, item: Distribution) => {
-  //       // console.log('distributions', item)
-  //       const existingGuestIndex =
-  //         propsContext?.formData?.guest_list?.findIndex(
-  //           (guest) => guest.room_id === item.id
-  //         );
-  //       if (existingGuestIndex === -1) {
-  //         const newGuestList: GuestListType = {
-  //           room_id: item.id,
-  //           room_name: item.rooms[0].room_type,
-  //           guests: [],
-  //         };
-  //         acc.push(newGuestList);
-  //       }
-  //       return acc;
-  //     }, []);
-  //     if (newGuestList.length > 0) {
-  //       propsContext?.upDateFormData({
-  //         ...propsContext.formData,
-  //         guest_list: [
-  //           ...(propsContext?.formData?.guest_list ?? []),
-  //           ...newGuestList,
-  //         ],
-  //       });
-  //     }
-
-      
-  //   }
-  // }, [distributions]);
-
   useEffect(() => {
-    propsContext?.upDateFormData({
-      ...propsContext.formData,
-      operator_id: hotelSelectedData.operator_id,
-      hotel_id: hotelSelectedData.hotel.hotel_id,
-    });
-  }, [hotelSelectedData.hotel.hotel_id, hotelSelectedData.operator_id]);
+    if (
+      distributions &&
+      Array.isArray(distributions) &&
+      distributions.length > 0
+    ) {
+      const newGuestList = distributions.reduce((acc, item: Distribution) => {
+        const room_id = item.rooms[0].id;
+        const existingGuestIndex =
+          propsContext?.formData?.room_detail?.findIndex(
+            (guest) => guest.room_id === room_id
+          ) ?? -1;
+        if (existingGuestIndex === -1) {
+          const newGuest = {
+            room_id: room_id,
+            room_name: item.rooms[0]?.room_type,
+            guests: [],
+          };
+          acc.push(newGuest);
+        }
+        return acc;
+      }, []);
+
+      if (newGuestList.length > 0) {
+        const updatedFormData = {
+          ...propsContext?.formData,
+          room_detail: newGuestList,
+          search_result_id: hotelSelectedData?.search_result_id, 
+          hotel_id: hotelSelectedData?.hotel?.hotel_id, 
+        };
+
+        propsContext?.upDateFormData(updatedFormData);
+        console.log("[Distributions]", updatedFormData, newGuestList);
+      }
+    }
+  }, [distributions, hotelSelectedData]);
 
   const handlePesquisarClick = () => {
     console.log("handlePesquisarClick", propsContext?.formData);
   };
   const handleDefaultExpanded = () => {
-    if(propsContext?.formData?.guest_list?.length){
-      return true
+    const room_detail = propsContext?.formData?.room_detail!
+    if (room_detail[0]?.guests?.length) {
+      return true;
     }
-    return false 
-  }
+    return false;
+  };
+
   return (
     <GridAtom gap={3}>
       <GridAtom>
@@ -130,7 +124,7 @@ const PersonalInfoMolecule = () => {
             )}
 
             <AccordionAtom
-              defaultExpanded={handleDefaultExpanded()}
+              initialExpanded={handleDefaultExpanded()}
               data={[
                 {
                   id: "Informações de Hóspedes",

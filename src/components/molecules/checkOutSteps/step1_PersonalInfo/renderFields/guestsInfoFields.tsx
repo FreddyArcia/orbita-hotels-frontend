@@ -5,6 +5,7 @@ import { Distribution } from "../../../operatorRecommends/operatorCardResult/typ
 
 export const GuestsInfoFields = (data: HotelSelectedType) => {
   return data?.hotel?.distributions.map((item: Distribution) => {
+    const room_id = item.rooms[0].id
     return (
       <GridAtom key={item.id} gap={3}>
         <GridAtom>
@@ -27,9 +28,9 @@ export const GuestsInfoFields = (data: HotelSelectedType) => {
                   </TitleAtom>
                 </GridAtom>
                 {isAdult ? (
-                  <AdultsInfoFields guestIndex={index} room_id={item.id} room_name={item.rooms[0].room_type} />
+                  <AdultsInfoFields guestIndex={index} room_id={room_id} room_name={item.rooms[0].room_type} />
                 ) : (
-                  <ChildrenInfoFields guestIndex={index} room_id={item.id} room_name={item.rooms[0].room_type} />
+                  <ChildrenInfoFields guestIndex={index} room_id={room_id} room_name={item.rooms[0].room_type} />
                 )}
               </GridAtom>
             );

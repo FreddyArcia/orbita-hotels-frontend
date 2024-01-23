@@ -6,6 +6,10 @@
     margin-bottom: 16px;
     padding: 0;
 }
+
+.dialogAtom .MuiDialog-paper h1.error {
+    color: #ff0000;
+}
 .dialogAtom .MuiDialog-paper p h2 {
     margin-bottom: 8px;
     padding: 0;

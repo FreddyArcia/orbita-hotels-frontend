@@ -5,6 +5,7 @@ function useFilteredRooms(hotelData: HotelType) {
   return useMemo(() => {
     const recommendedRooms: RecommendedRoom[] =
     hotelData.recommended_results;
+
     const recommendedRoomIds = recommendedRooms.map(
       (room) => room.room_id
     );

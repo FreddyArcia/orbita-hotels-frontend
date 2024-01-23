@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { GridAtom, ButtonAtom } from "../../atoms";
-import { Box, Grid } from "@mui/material";
+import { Alert, Box, Grid } from "@mui/material";
 import { DayValue } from "../modern-calendar-datepicker";
 import { MainContext } from "../../organisms/comparatorForm";
 import BookingInfoMolecule from "./bookingInfo";
@@ -24,7 +24,7 @@ export const ComparatorFormMolecule = ({
   const [checkOutDate, setCheckOutDate] = useState<DayValue>(null);
   const [cleanValue, setCleanValue] = useState(false);
 
-  const [error, setError] = useState(false);
+  const [errorField, setErrorField] = useState(false);
 
   const handlePesquisarClick = () => {
     setFieldsData({
@@ -39,11 +39,10 @@ export const ComparatorFormMolecule = ({
     });
 
     if (!mandatoryFields(fieldsData)) {
-      setError(true);
-      console.warn("Preencher os campos importantes.");
+      setErrorField(true);
       return;
     }
-    setError(false);
+    setErrorField(false);
 
     propsContext?.upDateFormData(fieldsData);
   };
@@ -94,7 +93,7 @@ export const ComparatorFormMolecule = ({
         <GridAtom>
           <HotelInfoMolecule
             cleanValue={cleanValue}
-            error={error}
+            error={errorField}
             setFieldsData={setFieldsData}
             fieldsData={fieldsData}
             checkInDate={checkInDate!}
@@ -115,6 +114,20 @@ export const ComparatorFormMolecule = ({
         </GridAtom>
         <GridAtom>
           <GridAtom direction="row" justifyContent="flex-end">
+            <Grid item p={1}>
+              {errorField && (
+                <Alert
+                  severity="error"
+                  style={{
+                    border: "1px solid #d32f2f28",
+                    pointerEvents: "none",
+                  }}
+                >
+                  ** Os campos marcados com um asterisco vermelho (*) são
+                  obrigatórios para continuar.
+                </Alert>
+              )}
+            </Grid>
             <Grid item p={1}>
               <ButtonAtom
                 onClick={() => {

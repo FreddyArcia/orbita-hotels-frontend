@@ -19,6 +19,7 @@ import "./style.css";
 import { useAtom } from "jotai";
 import { comparatorDataAtom } from "../../../store";
 import { hotelSelectedDataAtom } from "../../../store/hotelSelectedAtom";
+import { scrollToTop } from "../../../hooks/useScrolling";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -192,6 +193,7 @@ export const OperatorDetailMolecule = () => {
         <GridAtom gap={1} nameClass="CTAContainer">
           <ButtonAtom
             onClick={() => {
+              scrollToTop()
               navigateTo("/check_out");
             }}
           >

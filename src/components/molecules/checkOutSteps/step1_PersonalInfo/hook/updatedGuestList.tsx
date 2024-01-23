@@ -6,6 +6,7 @@ import {
 import { CheckoutMainContext } from "../../../../organisms/checkOut";
 
 const useUpdatedGuestList = () => {
+  
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
   );
@@ -18,8 +19,8 @@ const useUpdatedGuestList = () => {
     guestIndex: number,
     guest_type: string,
   ) => {
-    const guest_list = propsContext?.formData?.guest_list;
-    const roomGuestIndex = guest_list?.findIndex(
+    const room_detail = propsContext?.formData?.room_detail;
+    const roomGuestIndex = room_detail?.findIndex(
       (item) => item.room_id === room_id
     );
 
@@ -30,15 +31,15 @@ const useUpdatedGuestList = () => {
         guest_type: guest_type,
       };
       const newRoomGuests = { room_id: room_id, guests: [newGuest], room_name: room_name};
-      const updatedGuestList = guest_list
-        ? [...guest_list, newRoomGuests]
+      const updatedGuestList = room_detail
+        ? [...room_detail, newRoomGuests]
         : [newRoomGuests];
       propsContext?.upDateFormData({
         ...propsContext.formData,
-        guest_list: updatedGuestList,
+        room_detail: updatedGuestList,
       });
     } else {
-      const updatedGuests = guest_list ? guest_list[roomGuestIndex ?? 0].guests : [];
+      const updatedGuests = room_detail ? room_detail[roomGuestIndex ?? 0].guests : [];
       if (updatedGuests.length > guestIndex) {
         updatedGuests[guestIndex] = {
           ...updatedGuests[guestIndex],
@@ -52,14 +53,14 @@ const useUpdatedGuestList = () => {
         };
         updatedGuests.push(newGuest);
       }
-      const updatedGuestList = guest_list ? [...guest_list] : [];
+      const updatedGuestList = room_detail ? [...room_detail] : [];
       updatedGuestList[roomGuestIndex ?? 0] = {
         ...updatedGuestList[roomGuestIndex ?? 0],
         guests: updatedGuests,
       };
       propsContext?.upDateFormData({
         ...propsContext.formData,
-        guest_list: updatedGuestList,
+        room_detail: updatedGuestList,
       });
     }
   };

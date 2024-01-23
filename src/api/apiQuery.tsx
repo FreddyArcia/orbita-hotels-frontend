@@ -76,7 +76,7 @@ export const apiReserveCheckOut = async (data: DataFormType) => {
         user_id: username,
         holder: data.holder,
         tax_info: data.tax_info,
-        guest_list: data.guest_list,
+        room_detail: data.room_detail,
       }
     );
     return response_result;

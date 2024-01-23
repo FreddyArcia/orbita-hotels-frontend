@@ -72,9 +72,8 @@ export const PersonalInfoFields = ({
         <DatePicker
             value={handleDateFormat(formData?.holder?.birthdate!)}
             onChange={(value: DayValue) => {
-              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day}`;
-              console.log('DatePicker', decoder);
-              handleChangeCallback(decoder as string, "birthdate");
+              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day.toString().padStart(2, '0')}`;
+              handleChangeCallback(decoder, "birthdate");
             }}
             inputPlaceholder="DD/MM/AA"
             shouldHighlightWeekends

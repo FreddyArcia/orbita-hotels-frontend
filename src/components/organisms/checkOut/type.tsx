@@ -41,9 +41,9 @@ export interface DataFormType {
   holder?: HolderInfoType;
   have_tax_info?: boolean;
   tax_info?: TaxInfoType;
-  guest_list?: GuestListType[] | [];
+  room_detail?: GuestListType[] | [];
   save_information?: boolean
-  operator_id?: number;
+  search_result_id?: number;
 };
 export type FormContextType = {
   formData?: DataFormType;
