@@ -1,34 +1,21 @@
-import { ButtonAtom } from "../../../atoms";
-
 export const defautColDefs = [
   {
-    field: "action",
-    cellRenderer: () => {
-      return (
-        <ButtonAtom
-          className="linkStyle"
-          variant={"outlined"}
-          onClick={() => {}}
-        >
-          Repetir
-        </ButtonAtom>
-      );
-    },
-    maxWidth: 85,
+    field: "reserva",
     sortable: true,
-    headerName: "",
+    headerName: "Reserva",
+    cellClass: 'customCell'
   },
   {
-    field: "time",
-    maxWidth: 80,
+    field: "referencia",
     sortable: true,
-    headerName: "",
+    headerName: "N. de Referência",
+    cellClass: 'customCell'
   },
   {
     field: "estado",
-    maxWidth: 144,
     sortable: true,
     headerName: "Estado",
+    cellClass: 'customCell',
     cellStyle: (params: any) => {
       if (params.value === "Em processo") {
         return { color: "#8C763E" };
@@ -42,39 +29,27 @@ export const defautColDefs = [
     },
   },
   {
-    field: "hotel",
-    maxWidth: 180,
+    field: "titular",
     sortable: true,
-    headerName: "Hotel",
+    headerName: "Titular",
+    cellClass: 'customCell',
   },
   {
-    field: "local",
-    maxWidth: 180,
+    field: "check_in",
     sortable: true,
-    headerName: "Local",
+    headerName: "Check-in",
+    cellClass: 'customCell',
   },
   {
-    field: "pensao",
-    maxWidth: 180,
+    field: "check_out",
     sortable: true,
-    headerName: "Pensāo",
+    headerName: "Check-out",
+    cellClass: 'customCell',
   },
   {
-    field: "reserva",
-    maxWidth: 130,
+    field: "cancelamento",
     sortable: true,
-    headerName: "Reserva",
-  },
-  {
-    field: "checkinCheckout",
-    sortable: true,
-    headerName: "Check-in / Check-out",
-    maxWidth: 205,
-  },
-  {
-    field: "distribuicao",
-    sortable: true,
-    headerName: "Distribuição",
-    minWidth: 255,
-  },
+    headerName: "Cancelamento até",
+    cellClass: 'customCell',
+  }
 ];

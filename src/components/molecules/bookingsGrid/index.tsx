@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 
 import {
@@ -16,57 +10,24 @@ import {
   PopoverFiltersGrigAtom,
 } from "../../atoms";
 
-import { navigateTo } from "../../../utils";
-
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
-
-
-
 import "./style.css";
-import { defaultResultApi } from "./defaultData/defaultResultApi";
-import { useAtom } from "jotai";
-import { comparatorIdAtom, comparatorDataAtom } from "../../../store";
+// defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { defautColDefs, testData } from "./defaultData";
 import { apiQueryReservationList } from "../../../api/apiQuery";
 
 export const BookingsGridMolecule = () => {
-  const [, setComparatorId] = useAtom(comparatorIdAtom)
-  const [, setComparatorResult] = useAtom(comparatorDataAtom);
-
   const gridRef = useRef<AgGridReact>(null);
 
   const [rowData, setRowData] = useState(testData);
   const [colDefs, setColDefs] = useState(defautColDefs);
-  const [fullData, setFullData] = useState(defaultResultApi);
 
-  
   const handleGotoResult = (data: any) => {
-    let idRow = data.action
-    setRowData(testData)
-
-    const itemData = fullData.find((item: any) => {
-      if (item.id === idRow) {
-        return item;
-      }
-    });
-
-    if (itemData) {
-      let id = itemData.search_uuid
-      
-      setComparatorResult(data);
-      localStorage.setItem('comparatorResult', JSON.stringify(data));
-
-      setComparatorId(id)
-      localStorage.setItem('comparatorId', id);
-
-      navigateTo("/result");
-    }
+    console.log("[handleGotoResult]", data);
   };
-
-  
 
   const containerStyle = useMemo(
     () => ({
@@ -75,6 +36,9 @@ export const BookingsGridMolecule = () => {
     }),
     []
   );
+  const rowStyle = {
+    width: "100%",
+  };
 
   const handleChangeColumns = (e: Array<any>) => {
     const newColDefs = defautColDefs.filter((item) => e.includes(item.field));
@@ -101,22 +65,23 @@ export const BookingsGridMolecule = () => {
   };
   const handleResearch = async () => {
     if (import.meta.env.MODE !== "development") {
-      return await apiQueryReservationList()
+      return await apiQueryReservationList();
     } else if (import.meta.env.MODE === "development") {
-      console.log('[Dev mode]')
+      console.log("[Dev mode]");
     }
   };
-  useEffect(()=>{
+  useEffect(() => {
     if (import.meta.env.MODE !== "development") {
-      handleResearch().then((result: any) => {
-        console.log(result);
-        setFullData(result);
-      })
-      .catch((err: any) => {
-        console.warn("IsCronJob is not running", err);
-      });
+      handleResearch()
+        .then((result: any) => {
+          console.log(result);
+          setRowData(result);
+        })
+        .catch((err: any) => {
+          console.warn("IsCronJob is not running", err);
+        });
     }
-  },[])
+  }, []);
   return (
     <GridAtom gap={4} nameClass="comparatorGridResultMolecule">
       <TitleAtom type="h2">Reservas</TitleAtom>
@@ -157,6 +122,7 @@ export const BookingsGridMolecule = () => {
           </GridAtom>
         </GridAtom>
         <AgGridReact
+          rowStyle={rowStyle}
           ref={gridRef}
           className={"ag-theme-alpine customGridStyles"}
           rowHeight={60}

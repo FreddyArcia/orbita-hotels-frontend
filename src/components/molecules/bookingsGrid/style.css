@@ -32,3 +32,6 @@
     padding: 4px 12px 3px;
     justify-content: flex-start;
 }
+.ag-center-cols-container {
+    min-width: 100%
+}
