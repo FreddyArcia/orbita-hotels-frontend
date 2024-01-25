@@ -100,7 +100,9 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
             </TitleAtom>
           </GridAtom>
           <TitleAtom className="customSubTitle" type="h3">
-            Cancelamento até {futureCancellationDates ?? "..."}
+          {futureCancellationDates
+              ? `Cancelamento até ${futureCancellationDates}`
+              : "Não reembolsável"}
           </TitleAtom>
         </GridAtom>
         <GridAtom direction="column" nameClass="customContaiderCTA">

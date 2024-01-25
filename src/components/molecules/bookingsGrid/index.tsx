@@ -18,7 +18,9 @@ import "./style.css";
 // defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { defautColDefs, testData } from "./defaultData";
 import { apiQueryReservationList } from "../../../api/apiQuery";
-
+import defaultResultApi from "./defaultData/defaultResultApi.json";
+import { ResultReservationListApiType } from "./type";
+import { navigateTo } from "../../../utils";
 export const BookingsGridMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
 
@@ -27,6 +29,7 @@ export const BookingsGridMolecule = () => {
 
   const handleGotoResult = (data: any) => {
     console.log("[handleGotoResult]", data);
+    navigateTo('/booking/detail')
   };
 
   const containerStyle = useMemo(
@@ -67,15 +70,31 @@ export const BookingsGridMolecule = () => {
     if (import.meta.env.MODE !== "development") {
       return await apiQueryReservationList();
     } else if (import.meta.env.MODE === "development") {
-      console.log("[Dev mode]");
+      return defaultResultApi;
     }
   };
+   
+  const handleRowData = (data: ResultReservationListApiType[]) => {
+    return data.map((item:ResultReservationListApiType) => {
+      return {
+        reserva: item.reserve_created_at.split(' ')[0],
+        referencia: `${item.reserve_uuid.split('-')[0]}...`,
+        estado: item.reserve_status,
+        titular: `${item.holder_details[0].name} ${item.holder_details[0].last_name}`,
+        check_in: item.checkin_date,
+        check_out: item.checkout_date,
+        cancelamento: item.cancellation_terms[0].cancellation_date,
+      };
+    })
+    
+  };
   useEffect(() => {
-    if (import.meta.env.MODE !== "development") {
+    if (rowData) {
       handleResearch()
         .then((result: any) => {
-          console.log(result);
-          setRowData(result);
+          handleRowData(result)
+          console.log('[apiQueryReservationList]', result);
+          setRowData(handleRowData(result));
         })
         .catch((err: any) => {
           console.warn("IsCronJob is not running", err);
@@ -83,8 +102,8 @@ export const BookingsGridMolecule = () => {
     }
   }, []);
   return (
-    <GridAtom gap={4} nameClass="comparatorGridResultMolecule">
-      <TitleAtom type="h2">Reservas</TitleAtom>
+    <GridAtom gap={7} p={2} nameClass="comparatorGridResultMolecule">
+      <TitleAtom type="h1">Reservas</TitleAtom>
       <GridAtom gap={3}>
         <GridAtom direction="row" gap={2}>
           <GridAtom lg={2.6} md={3} sm={3}>

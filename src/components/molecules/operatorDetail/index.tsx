@@ -87,7 +87,6 @@ export const OperatorDetailMolecule = () => {
     return doc.body.textContent ?? "";
   };
 
-  
   const nights = numberOfNights(comparatorData.checkinCheckout);
 
   useEffect(() => {
@@ -128,7 +127,9 @@ export const OperatorDetailMolecule = () => {
             )} Noites)`}
           />
           <span className="cancelamentoDate">
-            Cancelamento até {hotelSelectedData.cancellationDate}
+            {hotelSelectedData.cancellationDate
+              ? `Cancelamento até ${hotelSelectedData.cancellationDate}`
+              : "Não reembolsável"}
           </span>
           <IconTextAtom icon={coffeeCupIcon} label={hotelSelectedData.pensao} />
         </GridAtom>
@@ -193,7 +194,7 @@ export const OperatorDetailMolecule = () => {
         <GridAtom gap={1} nameClass="CTAContainer">
           <ButtonAtom
             onClick={() => {
-              scrollToTop()
+              scrollToTop();
               navigateTo("/check_out");
             }}
           >

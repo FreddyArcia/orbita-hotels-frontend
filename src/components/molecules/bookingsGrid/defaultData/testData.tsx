@@ -1,4 +1,6 @@
-export const testData = [
+import { RowDataType } from "../type";
+
+export const testData: RowDataType[] = [
   {
     reserva: "Loading...",
     referencia: "Loading...",

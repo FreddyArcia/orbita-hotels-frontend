@@ -1,0 +1,47 @@
+[
+  {
+    "price": "1122.85",
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "checkin_date": "2024-03-12",
+    "checkout_date": "2024-03-15",
+    "currency": "EUR",
+    "operator": "Tour10",
+    "cancelled": false,
+    "reserve_id": 2,
+    "sr_hotel_id": 6,
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "4045073c-affc-46c0-80eb-efd35659a802",
+    "holder_details": [
+      {
+          "name": "Freddy",
+          "email": "farcia@raceland.pt",
+          "company": "Automação",
+          "zip_code": null,
+          "birthdate": "1988-02-28",
+          "holder_id": 3,
+          "last_name": "Arcia",
+          "phone_number": "910350750"
+      }
+  ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 6,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 2,
+        "cancellation_cost": "969.67",
+        "cancellation_date": "2024-03-12"
+      }
+    ],
+    "reservation_object": {
+      "localizer": "343jsoisdf=",
+      "clientLocalizer": "65B287"
+    },
+    "reserve_created_at": "2024-01-23 14:19:36.447962"
+  }
+]

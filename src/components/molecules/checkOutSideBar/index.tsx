@@ -46,7 +46,9 @@ const CheckOutSideBarMolecule = () => {
             )} Noites)`}
           />
           <span className="cancelamentoDate">
-            Cancelamento até {hotelSelectedData.cancellationDate}
+            {hotelSelectedData.cancellationDate
+              ? `Cancelamento até ${hotelSelectedData.cancellationDate}`
+              : "Não reembolsável"}
           </span>
           <RoomDistributionAndPensionAtom
             data={hotelSelectedData.hotel.distributions}

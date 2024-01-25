@@ -22,8 +22,7 @@ span {
 .ag-root-wrapper {
   border-radius: 3px !important;
 }
-.MuiPaper-root.MuiPaper-elevation {
-  box-shadow: 0 10px 30px rgba(0,0,0,.02);
+.MuiPaper-root.MuiPaper-elevation.MuiAlert-root {
   gap: var(--baceSize)
 }
 .MuiPaper-root.MuiPaper-elevation > div.MuiAlert-standard {

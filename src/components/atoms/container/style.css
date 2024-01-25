@@ -1,5 +1,6 @@
 .MuiContainer-root.containerAtom {
     max-width: 1516px; 
+    padding-bottom: 136px;
 }
 .stepperActive + .containerAtom {
     padding: 0px 75px 70px 136px;
