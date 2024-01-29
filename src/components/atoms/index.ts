@@ -19,6 +19,7 @@ export * from './roomDistributionAndPension';
 export * from './select';
 export * from './selectCheckmarks';
 export * from './sideBar';
+export * from './sortedLists';
 export * from './stepper';
 export * from './tag';
 export * from './title';
