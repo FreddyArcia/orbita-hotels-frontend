@@ -24,11 +24,11 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { apiQueryResearch } from "../../../api/apiQuery";
 
-import { defautColDefs, testData } from "./defaultData";
+import { ColDefsType, defautColDefs, testData } from "./defaultData";
 import { TransformData } from "./hooks";
 
 import "./style.css";
-import { ApiResponse } from "./type";
+import { ApiResponse, DataGridType } from "./type";
 import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { MainContext } from "../../organisms/comparatorForm";
 import { useAtom } from "jotai";
@@ -55,9 +55,9 @@ const repitFormData = (newDataFilds: ApiResponse) => {
 export const ComparatorGridResultMolecule = ({
   setFieldsData,
 }: ComparatorGridResultMoleculeType) => {
-  const [, setComparatorId] = useAtom(comparatorIdAtom)
+  const [, setComparatorId] = useAtom(comparatorIdAtom);
   const [, setComparatorResult] = useAtom(comparatorDataAtom);
-  
+
   const propsContext = useContext(MainContext);
 
   const gridRef = useRef<AgGridReact>(null);
@@ -66,8 +66,6 @@ export const ComparatorGridResultMolecule = ({
   const [colDefs, setColDefs] = useState(defautColDefs);
   const [fullData, setFullData] = useState(defaultResultApi);
   const [isCronJob, setIsCronJob] = useState(true);
-
-  
 
   const handleRepit = (idRow: number) => {
     const repitData = fullData.find((item: any) => {
@@ -83,7 +81,7 @@ export const ComparatorGridResultMolecule = ({
   };
 
   const handleGotoResult = (data: any) => {
-    let idRow = data.action
+    let idRow = data.action;
 
     const itemData = fullData.find((item: any) => {
       if (item.id === idRow) {
@@ -92,13 +90,13 @@ export const ComparatorGridResultMolecule = ({
     });
 
     if (itemData) {
-      let id = itemData.search_uuid
-      
-      setComparatorResult(data);
-      localStorage.setItem('comparatorResult', JSON.stringify(data));
+      let id = itemData.search_uuid;
 
-      setComparatorId(id)
-      localStorage.setItem('comparatorId', id);
+      setComparatorResult(data);
+      localStorage.setItem("comparatorResult", JSON.stringify(data));
+
+      setComparatorId(id);
+      localStorage.setItem("comparatorId", id);
 
       navigateTo("/result");
     }
@@ -119,12 +117,12 @@ export const ComparatorGridResultMolecule = ({
             setIsCronJob(false);
           });
       } else if (import.meta.env.MODE === "development") {
-        console.log('[Dev mode]')
+        console.log("[Dev mode]");
         setIsCronJob(false);
         setRowData(TransformData(fullData));
       }
     };
-    handleResearch()
+    handleResearch();
     if (isCronJob) {
       intervalId = setInterval(handleResearch, 2000);
     }
@@ -161,8 +159,12 @@ export const ComparatorGridResultMolecule = ({
   };
 
   const onCellClicked = (params: any) => {
-    if (params.colDef.field !== "action") {
-      handleGotoResult(params.data);
+    const colDef: ColDefsType = params.colDef;
+    const data: DataGridType = params.data;
+    if (colDef.field !== "action") {
+      if (data.estado === 'Completo') {
+        handleGotoResult(params.data);
+      }
     } else {
       handleRepit(params.data.action);
     }

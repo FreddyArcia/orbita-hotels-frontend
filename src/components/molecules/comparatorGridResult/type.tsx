@@ -35,3 +35,14 @@ export interface TransformedData {
   checkinCheckout: string;
   distribuicao: string;
 }
+export interface DataGridType {
+  action: number;
+  time: string;
+  estado: string,
+  hotel: string,
+  local: string,
+  pensao: string,
+  reserva: string,
+  checkinCheckout: string,
+  distribuicao: string
+}

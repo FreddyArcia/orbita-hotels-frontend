@@ -105,7 +105,7 @@ export const OperatorDetailMolecule = () => {
                 ? hotelSelectedData.hotel.image
                 : TestImag
             }
-            alt="Test Img"
+            alt="IMG Operator Detail"
           />
         </GridAtom>
 

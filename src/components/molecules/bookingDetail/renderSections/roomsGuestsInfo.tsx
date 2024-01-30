@@ -27,36 +27,36 @@ const GuestsInfoMolecule = () => {
 };
 
 const RoomInfoMolecule = () => {
-    const roomInfoData = [
-        { name: "ID DataSync do quarto", itemText: "33240-5426540-3424" },
-        { name: "Regime", itemText: "Pequeno-almoço incluído" },
-        { name: "Preço", itemText: "1379.87 €" },
-        { name: "Comentários", itemText: "Informação adicional sobre quarto" },
-      ];
-  
-    return (
-        <GridAtom direction="row" gap={10}>
-        <GridAtom style={{ flex: "none" }} gap={4}>
-          <GridAtom gap={2}>
-            <GridAtom style={{ width: "40%" }} gap={0.5}>
-              <TitleAtom type="h4" style={{ color: "#397189" }}>
-                Double Room
-              </TitleAtom>
-              <DividingLineAtom orientation="h" />
-            </GridAtom>
-            <SortedListsAtom data={roomInfoData} />
+  const roomInfoData = [
+    { name: "ID DataSync do quarto", itemText: "33240-5426540-3424" },
+    { name: "Regime", itemText: "Pequeno-almoço incluído" },
+    { name: "Preço", itemText: "1379.87 €" },
+    { name: "Comentários", itemText: "Informação adicional sobre quarto" },
+  ];
+
+  return (
+    <GridAtom direction="row" gap={10}>
+      <GridAtom style={{ flex: "none" }} gap={4}>
+        <GridAtom gap={2}>
+          <GridAtom style={{ width: "40%" }} gap={0.5}>
+            <TitleAtom type="h4" style={{ color: "#397189" }}>
+              Double Room
+            </TitleAtom>
+            <DividingLineAtom orientation="h" />
           </GridAtom>
-          <GridAtom
-            gap={7}
-            style={{ flexFlow: "wrap" }}
-            justifyContent="flex-start"
-          >
-            <GuestsInfoMolecule />
-          </GridAtom>
+          <SortedListsAtom data={roomInfoData} />
+        </GridAtom>
+        <GridAtom
+          gap={7}
+          style={{ flexFlow: "wrap" }}
+          justifyContent="flex-start"
+        >
+          <GuestsInfoMolecule />
         </GridAtom>
       </GridAtom>
-    );
-  };
+    </GridAtom>
+  );
+};
 
 export const RoomsGuestsInfoMolecule = () => {
   return (

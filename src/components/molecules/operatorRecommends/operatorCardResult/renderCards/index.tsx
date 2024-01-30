@@ -70,15 +70,19 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     <GridAtom direction="row" nameClass="opetarorCardResultMolecule">
       <GridAtom lg={2.8} md={2.7} sm={12} nameClass="referenceImage">
         <img
-          src={useSecureUrl(dataToRender.hotel.image) ?? TestImag}
-          alt="Descripción de la imagen"
-        />
+            src={
+              dataToRender.hotel.image.length > 0
+                ? dataToRender.hotel.image
+                : TestImag
+            }
+            alt="IMG operator result"
+          />
       </GridAtom>
       <GridAtom lg={6} md={5} sm={7} nameClass="dataContainer">
         <HotelOperatorAndStarsAtom
           useTag={true}
           tagLabel={dataToRender?.operator ?? "Operadora"}
-          starsCuantity={dataToRender?.hotel?.stars ?? 4}
+          starsCuantity={dataToRender?.hotel?.stars ?? 0}
           title={dataToRender?.hotel?.hotel_name ?? "Nome do Hotel"}
         />
         <RoomDistributionAndPensionAtom data={filteredRooms} />

@@ -1,6 +1,18 @@
 import { ButtonAtom } from "../../../atoms";
 
-export const defautColDefs = [
+type FieldType = 'action' | 'time' | 'estado' | 'hotel' | 'local' | 'pensao' | 'reserva' | 'checkinCheckout' | 'distribuicao'; 
+
+export interface ColDefsType {
+  field: FieldType;
+  cellRenderer?: ()=>{};
+  cellStyle?: (params: any)=>{};
+  maxWidth?: number;
+  sortable: boolean;
+  headerName: string;
+  minWidth?: number;
+}
+
+export const defautColDefs: ColDefsType[] = [
   {
     field: "action",
     cellRenderer: () => {
