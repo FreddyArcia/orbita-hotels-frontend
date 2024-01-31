@@ -154,22 +154,22 @@ export const TaxInfoFields = ({
         />
       </GridAtom>
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="if_postcode" important={true}>
+        <LabelAtom htmlFor="if_zip_code" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="if_postcode"
+          id="if_zip_code"
           type="text"
           placeholder="e.g. 1600-239"
-          defaultValue={formData?.tax_info?.postcode}
+          defaultValue={formData?.tax_info?.zip_code}
           onChangeCallback={(e) => {
             upDateFormData({
               ...formData,
               tax_info: {
                 ...formData?.tax_info,
-                postcode: e as string,
+                zip_code: e as string,
               },
             });
           }}

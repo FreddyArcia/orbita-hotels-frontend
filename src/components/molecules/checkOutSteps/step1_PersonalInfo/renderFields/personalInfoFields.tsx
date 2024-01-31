@@ -116,18 +116,18 @@ export const PersonalInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="ip_postcode" important={true}>
+        <LabelAtom htmlFor="ip_zip_code" important={true}>
           Código-Postal
         </LabelAtom>
         <InputTextAtom
           important={true}
           erroForm={false}
-          id="ip_postcode"
+          id="ip_zip_code"
           type="text"
           placeholder="e.g. 1600-239"
-          defaultValue={formData?.holder?.postcode}
+          defaultValue={formData?.holder?.zip_code}
           onChangeCallback={(e) => {
-            handleChangeCallback(e as string, "postcode");
+            handleChangeCallback(e as string, "zip_code");
           }}
         />
       </GridAtom>

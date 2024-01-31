@@ -10,6 +10,8 @@ import ButtonAtom from "../button";
 import { navigateTo } from "../../../utils";
 import "./style.css";
 import { GridAtom } from "..";
+import { useContext, useEffect } from "react";
+import { CheckoutMainContext } from "../../organisms/checkOut";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
@@ -26,6 +28,15 @@ export const DialogAtom = ({
   title,
   description,
 }: DialogAtomType) => {
+  const propsContext = useContext(CheckoutMainContext);
+
+  const handleChangeValue = (newPaymentType: boolean) => {
+    propsContext?.upDateFormData({
+      ...propsContext?.formData,
+      forced: newPaymentType,
+    });
+  };
+
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
   };
@@ -38,9 +49,18 @@ export const DialogAtom = ({
     navigateTo("/");
   };
   const handleGoToResult = () => {
-    handleCloseDialog();
-    navigateTo("booking/result");
+    handleChangeValue(true);
   };
+
+  useEffect(() => {
+    console.log('[Antes del efecto]', propsContext?.formData?.forced)
+    if (propsContext?.formData?.forced) {
+      console.log('[Despues del efecto]', propsContext?.formData?.forced)
+      handleCloseDialog();
+      navigateTo("/check_out");
+    }
+  }, [propsContext?.formData?.forced]);
+
   return (
     <Dialog
       open={isDialogOpen}
@@ -51,7 +71,11 @@ export const DialogAtom = ({
     >
       <GridAtom gap={1}>
         <DialogTitle id="alert-dialog-title">
-          <TitleAtom type="span" className={`${isErrosDialog && "error"}`} style={{fontSize: 24, fontWeight: 700}}>
+          <TitleAtom
+            type="span"
+            className={`${isErrosDialog && "error"}`}
+            style={{ fontSize: 24, fontWeight: 700 }}
+          >
             {title}
           </TitleAtom>
         </DialogTitle>
@@ -72,7 +96,7 @@ export const DialogAtom = ({
               </ButtonAtom>
             </DialogActions>
           ) : (
-            <DialogActions style={{width: '100%'}}>
+            <DialogActions style={{ width: "100%" }}>
               <GridAtom gap={1} direction="row" justifyContent="flex-end">
                 <ButtonAtom
                   variant="outlined"

@@ -1,8 +1,6 @@
 import { GridAtom, TitleAtom, DialogAtom } from "../../../atoms";
-import AirPlaneIconAnimation from "../../../../assets/icons/airplaneIconAnimation.svg";
-import PlanetIconAnimation from "../../../../assets/icons/planetIconAnimation.svg";
 import "./style.css";
-import { useContext, useEffect, useState, useMemo } from "react";
+import { useContext, useEffect, useState } from "react";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { apiReserveCheckOut } from "../../../../api/apiQuery";
 import { useAtom } from "jotai";
@@ -12,17 +10,23 @@ import {
 } from "../../../../store/hotelSelectedAtom";
 import { navigateTo } from "../../../../utils";
 import { newReserveDataCollectedAtom } from "../../../../store/reserveDataCollected";
+import { LoadingAnimation } from "./render/loagingAnimation";
+import { dialogContent } from "./hooks";
 
 const FinalStep = () => {
   const [, setReserveDataCollected] = useAtom(newReserveDataCollectedAtom);
 
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
+  const actualPrice = hotelSelectedData.hotel.price;
+
   const propsContext = useContext(CheckoutMainContext);
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   const [isErrorResearch, setIsErrorResearch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const upPrice = useMemo(() => 60, []);
+
+  const [newPrice, setNewPrice] = useState(0);
 
   const handleResearch = async () => {
     console.info("\n[FinalStep handleResearch]", propsContext?.formData!, "\n");
@@ -35,69 +39,54 @@ const FinalStep = () => {
     return apiReserveCheckOut(newData);
   };
 
-  const descriptionDialog = () => {
-    if (isErrorResearch && errorMessage.length > 0) {
-      return (
-        <TitleAtom type="span" style={{ fontWeight: 400 }}>
-          {errorMessage}
-        </TitleAtom>
-      );
-    }
-    return (
-      <>
-        <TitleAtom type="span" style={{ fontWeight: 400 }}>
-          O preço aumentou {upPrice}€ de {hotelSelectedData.hotel.price} € para{" "}
-          <span style={{ color: "#5EBBE3" }}>
-            {" "}
-            {upPrice + hotelSelectedData.hotel.price} €{" "}
-          </span>
-        </TitleAtom>
-        <TitleAtom type="span" style={{ fontWeight: 400 }}>
-          Pretende finalizar a reserva?
-        </TitleAtom>
-      </>
-    );
-  };
-
   useEffect(() => {
     if (!isDialogOpen) {
       if (import.meta.env.MODE !== "development") {
         handleResearch()
           .then((result) => {
-            if (result.error || result.code == 409) {
-              console.error(
-                "[FinalStep -> apiReserveCheckOut -> error]",
-                result
-              );
+            if (
+              result.message.status_code == 400 ||
+              result.status_code != 200
+            ) {
               setErrorMessage(
                 `Name: ${result.error.name} \n` +
-                  `\nMessage: ${result.error.message}`
+                  `\n | \n Message: ${result.message.detail}`
               );
               setIsErrorResearch(true);
-            } else {
-              console.info(
-                "[FinalStep -> apiReserveCheckOut -> result]",
+              setIsDialogOpen(true);
+              console.error(
+                "[FinalStep -> then -> 400]",
                 result
               );
-
+            } else if (result.message.status_code == 409) {
+              setNewPrice(result.message.detail.new_price);
+              setIsDialogOpen(true);
+              console.log(
+                "[FinalStep -> then -> 409]",
+                result
+              );
+            } else {
               setIsErrorResearch(false);
+              console.info(
+                "[FinalStep -> then -> result]",
+                result
+              );
+              navigateTo("booking/result");
             }
-            navigateTo("booking/result");
           })
           .catch((err) => {
-            console.error("[FinalStep -> handleResearch -> error]", err);
             setErrorMessage(`message:${err.error.message}`);
-            setIsDialogOpen(true);
             setIsErrorResearch(true);
+            setIsDialogOpen(true);
+            console.error("[FinalStep -> apiReserveCheckOut -> error]", err);
           });
       } else {
         const newData = propsContext?.formData!;
-
         setReserveDataCollected(newData);
         localStorage.setItem("reserveDataCollected", JSON.stringify(newData));
 
         setTimeout(() => {
-          setIsDialogOpen(true);
+          navigateTo("booking/result");
         }, 1000);
       }
     }
@@ -105,26 +94,13 @@ const FinalStep = () => {
 
   return (
     <GridAtom nameClass="finalStep" gap={12}>
-      <GridAtom nameClass="animatedIconContainer">
-        <span className="airPlaneIconAnimation">
-          <img
-            src={AirPlaneIconAnimation}
-            alt="icono de avión para animación"
-          />
-        </span>
-        <span className="planetIconAnimation">
-          <img
-            src={PlanetIconAnimation}
-            alt="icono de planeta para animación"
-          />
-        </span>
-      </GridAtom>
+      <LoadingAnimation />
       <TitleAtom type="h1" style={{ color: "#5EBBE3" }}>
         Planeando a próxima aventura...
       </TitleAtom>
       <DialogAtom
         title={isErrorResearch ? "Erro de pesquisa" : "Atenção!"}
-        description={descriptionDialog()}
+        description={dialogContent(newPrice, actualPrice, isErrorResearch, errorMessage)}
         isErrosDialog={isErrorResearch}
         isDialogOpen={isDialogOpen}
         setIsDialogOpen={setIsDialogOpen}

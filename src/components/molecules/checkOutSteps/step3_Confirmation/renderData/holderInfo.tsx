@@ -35,11 +35,11 @@ export const holderInfo = (haolder: HolderInfoType, setActiveStep: any) => {
         </TitleAtom>
 
         <TitleAtom type="h4">
-          <strong>Telefone:</strong> {haolder.postcode}
+          <strong>Telefone:</strong> {haolder.zip_code}
         </TitleAtom>
 
         <TitleAtom type="h4">
-          <strong>Código-Postal:</strong> {haolder.postcode}
+          <strong>Código-Postal:</strong> {haolder.zip_code}
         </TitleAtom>
       </GridAtom>
     </GridAtom>

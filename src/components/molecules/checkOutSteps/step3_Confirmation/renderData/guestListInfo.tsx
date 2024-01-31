@@ -51,9 +51,9 @@ export const guestListInfo = (
           </TitleAtom>
         )}
 
-        {guestInfo.postcode && (
+        {guestInfo.zip_code && (
           <TitleAtom type="h4">
-            <strong>Código-Postal:</strong> {guestInfo.postcode}
+            <strong>Código-Postal:</strong> {guestInfo.zip_code}
           </TitleAtom>
         )}
       </GridAtom>

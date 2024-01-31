@@ -41,7 +41,7 @@ export const taxInfo = (taxInfo: TaxInfoType, setActiveStep: any) => {
         </TitleAtom>
 
         <TitleAtom type="h4">
-          <strong>Código-Postal:</strong> {taxInfo.postcode}
+          <strong>Código-Postal:</strong> {taxInfo.zip_code}
         </TitleAtom>
       </GridAtom>
     </GridAtom>

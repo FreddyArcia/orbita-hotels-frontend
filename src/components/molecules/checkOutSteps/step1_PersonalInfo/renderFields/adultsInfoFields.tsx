@@ -128,16 +128,16 @@ export const AdultsInfoFields = ({
         <GridAtom
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
-          <LabelAtom htmlFor={`iha_postcode_${room_id}_${guestIndex}`}>
+          <LabelAtom htmlFor={`iha_zip_code_${room_id}_${guestIndex}`}>
             Código-Postal
           </LabelAtom>
           <InputTextAtom
-            id={`iha_postcode_${room_id}_${guestIndex}`}
+            id={`iha_zip_code_${room_id}_${guestIndex}`}
             type="text"
             placeholder="e.g. 1600-239"
-            defaultValue={guestDataField?.postcode}
+            defaultValue={guestDataField?.zip_code}
             onChangeCallback={(e) => {
-              handleInputChange(e as string, "postcode");
+              handleInputChange(e as string, "zip_code");
             }}
           />
         </GridAtom>

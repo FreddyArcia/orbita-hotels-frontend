@@ -11,7 +11,7 @@ export const defaultDataForm: DataFormType = {
     birthdate: "",
     email: "",
     phone_number: "",
-    postcode: ""
+    zip_code: ""
   },
   tax_info: {},
   room_detail: [],

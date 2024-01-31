@@ -5,7 +5,7 @@ export interface HolderInfoType {
   email?: string;
   company?: string;
   phone_number?: string;
-  postcode?: string;
+  zip_code?: string;
 }
 
 export interface TaxInfoType {
@@ -16,7 +16,7 @@ export interface TaxInfoType {
   company?: string;
   nif?: string;
   city?: string;
-  postcode?: string;
+  zip_code?: string;
 }
 
 export interface GuestsType {
@@ -27,7 +27,7 @@ export interface GuestsType {
   birthdate?: string;
   email?: string;
   phone_number?: string;
-  postcode?: string;
+  zip_code?: string;
 }
 export interface GuestListType {
   room_id?: number;

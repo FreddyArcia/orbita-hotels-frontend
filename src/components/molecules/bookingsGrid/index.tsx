@@ -17,20 +17,21 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import "./style.css";
 // defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { defautColDefs, testData } from "./defaultData";
-import { apiQueryReservationList } from "../../../api/apiQuery";
+import { apiGetReservationDetails, apiQueryReservationList } from "../../../api/apiQuery";
 import defaultResultApi from "./defaultData/defaultResultApi.json";
 import { ResultReservationListApiType } from "./type";
+import { useAtom } from "jotai";
+import { newReservationDetailsDataAtom } from "../../../store/reservationDetails";
 import { navigateTo } from "../../../utils";
 export const BookingsGridMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
+  const [, setReservationDetailsData] = useAtom(newReservationDetailsDataAtom);
+  
 
   const [rowData, setRowData] = useState(testData);
   const [colDefs, setColDefs] = useState(defautColDefs);
 
-  const handleGotoResult = (data: any) => {
-    console.log("[handleGotoResult]", data);
-    navigateTo('/booking/detail')
-  };
+  
 
   const containerStyle = useMemo(
     () => ({
@@ -73,17 +74,37 @@ export const BookingsGridMolecule = () => {
       return defaultResultApi;
     }
   };
+
+  const handleReservationDetails = async (id: number) => {
+    if (import.meta.env.MODE !== "development") {
+      return await apiGetReservationDetails(id);
+    } else if (import.meta.env.MODE === "development") {
+      return {error: "development mode"};
+    }
+  };
+  
+  const handleGotoResult = (data: any) => {
+    handleReservationDetails(data.id).then((result:any) => {
+      console.log('\n[apiGetReservationDetails result]', result)
+      setReservationDetailsData(result);
+      localStorage.setItem("reservationDetailsData", JSON.stringify(result));
+      navigateTo('/booking/detail')
+    }).catch((error) => {
+      console.error('\n[apiGetReservationDetails error]', error)
+    })
+  };
    
   const handleRowData = (data: ResultReservationListApiType[]) => {
     return data.map((item:ResultReservationListApiType) => {
       return {
-        reserva: item.reserve_created_at.split(' ')[0],
-        referencia: `${item.reserve_uuid.split('-')[0]}...`,
-        estado: item.reserve_status,
-        titular: `${item.holder_details[0].name} ${item.holder_details[0].last_name}`,
-        check_in: item.checkin_date,
-        check_out: item.checkout_date,
-        cancelamento: item.cancellation_terms[0].cancellation_date,
+        id: item?.reserve_id,
+        reserva: item?.reserve_created_at.split(' ')[0],
+        referencia: `${item?.reserve_uuid.split('-')[0]}...`,
+        estado: item?.reserve_status,
+        titular: `${item?.holder_details[0]?.name} ${item?.holder_details[0]?.last_name}`,
+        check_in: item?.checkin_date,
+        check_out: item?.checkout_date,
+        cancelamento: item?.cancellation_terms[0]?.cancellation_date,
       };
     })
     
@@ -93,11 +114,11 @@ export const BookingsGridMolecule = () => {
       handleResearch()
         .then((result: any) => {
           handleRowData(result)
-          console.log('[apiQueryReservationList]', result);
           setRowData(handleRowData(result));
+          console.log('[apiQueryReservationList]', result);
         })
         .catch((err: any) => {
-          console.warn("IsCronJob is not running", err);
+          console.warn("[apiQueryReservationList]", err);
         });
     }
   }, []);

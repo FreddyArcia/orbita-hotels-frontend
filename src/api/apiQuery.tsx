@@ -85,3 +85,15 @@ export const apiReserveCheckOut = async (data: DataFormType) => {
     return error;
   }
 };
+
+export const apiGetReservationDetails = async (reserve_id: number) => {
+  try {
+    const response_result = await executeWorkspaceScript('f/orbita/get_reservation_details', {
+      reserve_id: reserve_id,
+    }
+    );
+    return response_result
+  } catch (error) {
+    return error
+  }
+}
