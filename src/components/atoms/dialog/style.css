@@ -1,6 +1,7 @@
 .dialogAtom .MuiDialog-paper {
     padding: 40px 56px;
     border-radius: 12px;
+    max-width: 620px;
 }
 .dialogAtom .MuiDialog-paper h1 {
     margin-bottom: 16px;

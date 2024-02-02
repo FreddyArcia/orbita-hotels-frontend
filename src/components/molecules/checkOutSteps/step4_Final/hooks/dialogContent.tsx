@@ -1,8 +1,8 @@
 import { lowPrice, upPrice } from ".";
 import { TitleAtom } from "../../../../atoms";
 
-export const dialogContent = (newPrice: number, actualPrice: number, isError: boolean, errorMessage: string) => {
-    if (isError) {
+export const dialogContent = (newPrice: number, actualPrice: number, typeDialog: string, errorMessage: string) => {
+    if (typeDialog === 'error') {
       return (
         <TitleAtom type="span" style={{ fontWeight: 400 }}>
           {errorMessage}

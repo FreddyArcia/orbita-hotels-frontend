@@ -23,7 +23,7 @@ const FinalStep = () => {
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const [isErrorResearch, setIsErrorResearch] = useState(false);
+  const [typeDialog, setTypeDialog] = useState("info");
   const [errorMessage, setErrorMessage] = useState("");
 
   const [newPrice, setNewPrice] = useState(0);
@@ -48,34 +48,23 @@ const FinalStep = () => {
               result.message.status_code == 400 ||
               result.status_code != 200
             ) {
-              setErrorMessage(
-                `Message: ${result?.message?.detail}`
-              );
-              setIsErrorResearch(true);
+              setErrorMessage(`Message: ${result?.message?.detail}`);
+              setTypeDialog("error");
               setIsDialogOpen(true);
-              console.error(
-                "[FinalStep -> then -> 400]",
-                result
-              );
+              console.error("[FinalStep -> then -> 400]", result);
             } else if (result.message.status_code == 409) {
               setNewPrice(result.message.detail.new_price);
               setIsDialogOpen(true);
-              console.warn(
-                "[FinalStep -> then -> 409]",
-                result
-              );
+              console.warn("[FinalStep -> then -> 409]", result);
             } else {
-              setIsErrorResearch(false);
-              console.info(
-                "[FinalStep -> then -> result]",
-                result
-              );
+              setTypeDialog("info");
+              console.info("[FinalStep -> then -> result]", result);
               navigateTo("booking/result");
             }
           })
           .catch((err) => {
             setErrorMessage(`Message: ${err?.error?.message}`);
-            setIsErrorResearch(true);
+            setTypeDialog("error");
             setIsDialogOpen(true);
             console.error("[FinalStep -> apiReserveCheckOut -> error]", err);
           });
@@ -90,7 +79,12 @@ const FinalStep = () => {
       }
     }
   }, [isDialogOpen]);
-
+  const handleChangeValue = (newPaymentType: boolean) => {
+    propsContext?.upDateFormData({
+      ...propsContext?.formData,
+      forced: newPaymentType,
+    });
+  };
   return (
     <GridAtom nameClass="finalStep" gap={12}>
       <LoadingAnimation />
@@ -98,11 +92,28 @@ const FinalStep = () => {
         Planeando a próxima aventura...
       </TitleAtom>
       <DialogAtom
-        title={isErrorResearch ? "Erro de pesquisa" : "Atenção!"}
-        description={dialogContent(newPrice, actualPrice, isErrorResearch, errorMessage)}
-        isErrosDialog={isErrorResearch}
+        title={typeDialog === "error" ? "Erro de pesquisa" : "Atenção!"}
+        description={dialogContent(
+          newPrice,
+          actualPrice,
+          typeDialog,
+          errorMessage
+        )}
+        type={typeDialog}
         isDialogOpen={isDialogOpen}
         setIsDialogOpen={setIsDialogOpen}
+        callBackGoBack={() => {
+          navigateTo("/");
+        }}
+        callBackGoTryAgain={() => {
+          navigateTo("/check_out");
+        }}
+        callBackContinue={() => {
+          handleChangeValue(true);
+          navigateTo("/check_out");
+        }}
+        ctaLabel1={'Finalizar Reserva'}
+        ctaLabel2={'Voltar para Resultados'}
       />
     </GridAtom>
   );

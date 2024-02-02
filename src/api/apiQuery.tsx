@@ -52,17 +52,22 @@ export const apiQueryReservationList = async () => {
       user_id: username,
     }
   );
+
   return response_result;
 };
 
 export const apiComparatorGetResults = async (search_uuid: string) => {
-  const response_result = await executeWorkspaceScript(
-    "f/orbita/search_results_script",
-    {
-      search_uuid: search_uuid,
-    }
-  );
-  return response_result;
+  try {
+    const response_result = await executeWorkspaceScript(
+      "f/orbita/search_results_script",
+      {
+        search_uuid: search_uuid,
+      }
+    );
+    return response_result;
+  } catch (error) {
+    return error;
+  }
 };
 
 export const apiReserveCheckOut = async (data: DataFormType) => {
@@ -81,19 +86,36 @@ export const apiReserveCheckOut = async (data: DataFormType) => {
     );
     return response_result;
   } catch (error) {
-    // Return the error to the caller
     return error;
   }
 };
 
 export const apiGetReservationDetails = async (reserve_id: number) => {
   try {
-    const response_result = await executeWorkspaceScript('f/orbita/get_reservation_details', {
-      reserve_id: reserve_id,
-    }
+    const response_result = await executeWorkspaceScript(
+      "f/orbita/get_reservation_details",
+      {
+        reserve_id: reserve_id,
+      }
     );
-    return response_result
+    return response_result;
   } catch (error) {
-    return error
+    return error;
   }
-}
+};
+
+export const apiDeleteReservation = async (reserve_uuid: string) => {
+  try {
+    const response_result = await executeWorkspaceScript(
+      "f/orbita/reserve_cancellation",
+      {
+        confirm: true,
+        user_id: username,
+        reservation_uuid: reserve_uuid,
+      }
+    );
+    return response_result;
+  } catch (error) {
+    return error;
+  }
+};

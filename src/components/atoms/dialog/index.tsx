@@ -7,64 +7,54 @@ import {
 } from "@mui/material";
 import TitleAtom from "../title";
 import ButtonAtom from "../button";
-import { navigateTo } from "../../../utils";
 import "./style.css";
 import { GridAtom } from "..";
-import { useContext, useEffect } from "react";
-import { CheckoutMainContext } from "../../organisms/checkOut";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
   setIsDialogOpen: any;
-  isErrosDialog?: boolean;
+  type: string;
   title: string;
   description: any;
+
+  ctaLabel1?: string;
+  ctaLabel2?: string;
+  callBackGoBack: () => void;
+  callBackGoTryAgain: () => void;
+  callBackContinue: () => void;
 };
 
 export const DialogAtom = ({
   isDialogOpen,
   setIsDialogOpen,
-  isErrosDialog,
+  type,
   title,
   description,
+  ctaLabel1,
+  ctaLabel2,
+  callBackGoBack,
+  callBackGoTryAgain,
+  callBackContinue,
 }: DialogAtomType) => {
-  const propsContext = useContext(CheckoutMainContext);
-
-  const handleChangeValue = (newPaymentType: boolean) => {
-    propsContext?.upDateFormData({
-      ...propsContext?.formData,
-      forced: newPaymentType,
-    });
-  };
-
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
   };
   const handleGoBack = () => {
+    callBackGoBack();
     handleCloseDialog();
-    navigateTo("/check_out");
   };
-  const handleGoHome = () => {
+  const handleGoTryAgain = () => {
+    callBackGoTryAgain();
     handleCloseDialog();
-    navigateTo("/");
   };
   const handleGoToResult = () => {
-    handleChangeValue(true);
+    callBackContinue();
+    handleCloseDialog();
   };
-
-  useEffect(() => {
-    console.log('[Antes del efecto]', propsContext?.formData?.forced)
-    if (propsContext?.formData?.forced) {
-      console.log('[Despues del efecto]', propsContext?.formData?.forced)
-      handleCloseDialog();
-      navigateTo("/check_out");
-    }
-  }, [propsContext?.formData?.forced]);
 
   return (
     <Dialog
       open={isDialogOpen}
-      //   onClose={handleCloseDialog}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
       className="dialogAtom"
@@ -73,7 +63,7 @@ export const DialogAtom = ({
         <DialogTitle id="alert-dialog-title">
           <TitleAtom
             type="span"
-            className={`${isErrosDialog && "error"}`}
+            className={`${type && "error"}`}
             style={{ fontSize: 24, fontWeight: 700 }}
           >
             {title}
@@ -85,28 +75,32 @@ export const DialogAtom = ({
               {description}
             </DialogContentText>
           </DialogContent>
-          {isErrosDialog ? (
-            <DialogActions>
-              <ButtonAtom
-                variant="outlined"
-                onClick={handleGoBack}
-                className="linkStyle"
-              >
-                Tentar novamente
-              </ButtonAtom>
-            </DialogActions>
-          ) : (
+          {type === "error" ? (
             <DialogActions style={{ width: "100%" }}>
               <GridAtom gap={1} direction="row" justifyContent="flex-end">
                 <ButtonAtom
                   variant="outlined"
-                  onClick={handleGoHome}
+                  onClick={handleGoTryAgain}
                   className="linkStyle"
                 >
-                  Voltar para Resultados
+                  Tentar novamente
                 </ButtonAtom>
+              </GridAtom>
+            </DialogActions>
+          ) : (
+            <DialogActions style={{ width: "100%" }}>
+              <GridAtom gap={1} direction="row" justifyContent="flex-end">
+                {type == "info" && ctaLabel2 && (
+                  <ButtonAtom
+                    variant="outlined"
+                    onClick={handleGoBack}
+                    className="linkStyle"
+                  >
+                    {ctaLabel2 ?? "Cancelar"}
+                  </ButtonAtom>
+                )}
                 <ButtonAtom onClick={handleGoToResult}>
-                  Finalizar Reserva
+                  {ctaLabel1 ?? "Continuar"}
                 </ButtonAtom>
               </GridAtom>
             </DialogActions>

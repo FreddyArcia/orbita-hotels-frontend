@@ -17,7 +17,10 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import "./style.css";
 // defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { defautColDefs, testData } from "./defaultData";
-import { apiGetReservationDetails, apiQueryReservationList } from "../../../api/apiQuery";
+import {
+  apiGetReservationDetails,
+  apiQueryReservationList,
+} from "../../../api/apiQuery";
 import defaultResultApi from "./defaultData/defaultResultApi.json";
 import { ResultReservationListApiType } from "./type";
 import { useAtom } from "jotai";
@@ -26,12 +29,9 @@ import { navigateTo } from "../../../utils";
 export const BookingsGridMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
   const [, setReservationDetailsData] = useAtom(newReservationDetailsDataAtom);
-  
 
   const [rowData, setRowData] = useState(testData);
   const [colDefs, setColDefs] = useState(defautColDefs);
-
-  
 
   const containerStyle = useMemo(
     () => ({
@@ -69,7 +69,7 @@ export const BookingsGridMolecule = () => {
   };
   const handleResearch = async () => {
     if (import.meta.env.MODE !== "development") {
-      return await apiQueryReservationList();
+      return await apiQueryReservationList(); // montar unb catsh en este punto
     } else if (import.meta.env.MODE === "development") {
       return defaultResultApi;
     }
@@ -79,49 +79,55 @@ export const BookingsGridMolecule = () => {
     if (import.meta.env.MODE !== "development") {
       return await apiGetReservationDetails(id);
     } else if (import.meta.env.MODE === "development") {
-      return {error: "development mode"};
+      return { error: "development mode" };
     }
   };
-  
+
   const handleGotoResult = (data: any) => {
-    handleReservationDetails(data.id).then((result:any) => {
-      console.log('\n[apiGetReservationDetails result]', result)
-      setReservationDetailsData(result);
-      localStorage.setItem("reservationDetailsData", JSON.stringify(result));
-      navigateTo('/booking/detail')
-    }).catch((error) => {
-      console.error('\n[apiGetReservationDetails error]', error)
-    })
+    handleReservationDetails(data.id)
+      .then((result: any) => {
+        console.log("\n[apiGetReservationDetails result]", result);
+        setReservationDetailsData(result);
+        localStorage.setItem("reservationDetailsData", JSON.stringify(result));
+        navigateTo("/booking/detail");
+      })
+      .catch((error) => {
+        console.error("\n[apiGetReservationDetails error]", error);
+      });
   };
-   
+
   const handleRowData = (data: ResultReservationListApiType[]) => {
-    return data.map((item:ResultReservationListApiType) => {
+    return data?.map((item: ResultReservationListApiType) => {
       return {
         id: item?.reserve_id,
-        reserva: item?.reserve_created_at.split(' ')[0],
-        referencia: `${item?.reserve_uuid.split('-')[0]}...`,
+        reserva: item?.reserve_created_at.split(" ")[0],
+        referencia: `${item?.reserve_uuid.split("-")[0]}...`,
         estado: item?.reserve_status,
         titular: `${item?.holder_details[0]?.name} ${item?.holder_details[0]?.last_name}`,
         check_in: item?.checkin_date,
         check_out: item?.checkout_date,
         cancelamento: item?.cancellation_terms[0]?.cancellation_date,
       };
-    })
-    
+    });
   };
   useEffect(() => {
     if (rowData) {
       handleResearch()
         .then((result: any) => {
-          handleRowData(result)
-          setRowData(handleRowData(result));
-          console.log('[apiQueryReservationList]', result);
+          if (result.error) {
+            setRowData([])
+            console.error("[handleResearch Error]", result);
+          } else {
+            setRowData(handleRowData(result));
+            console.log("[handleResearch result]", result);
+          }
         })
         .catch((err: any) => {
-          console.warn("[apiQueryReservationList]", err);
+          console.error("[handleResearch Error]", err);
         });
     }
   }, []);
+
   return (
     <GridAtom gap={7} p={2} nameClass="comparatorGridResultMolecule">
       <TitleAtom type="h1">Reservas</TitleAtom>
@@ -168,7 +174,7 @@ export const BookingsGridMolecule = () => {
           rowHeight={60}
           headerHeight={44}
           containerStyle={containerStyle}
-          rowData={rowData}
+          rowData={rowData ?? []}
           columnDefs={colDefs}
           onCellClicked={onCellClicked}
           rowSelection="single"
