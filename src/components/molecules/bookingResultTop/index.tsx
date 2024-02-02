@@ -64,7 +64,7 @@ const ResultTopMolecule = () => {
               <TitleAtom type="h4">
                 <strong>Valor:</strong>
               </TitleAtom>
-              <TitleAtom type="h4">{hotelSelectedData.hotel.price} €</TitleAtom>
+              <TitleAtom type="h4">{hotelSelectedData?.hotel?.price.toFixed(2)} €</TitleAtom>
             </GridAtom>
           </GridAtom>
         </GridAtom>

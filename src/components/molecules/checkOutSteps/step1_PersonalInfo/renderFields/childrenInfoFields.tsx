@@ -5,7 +5,6 @@ import { FormContextType } from "../../../../organisms/checkOut/type";
 import { CheckoutMainContext } from "../../../../organisms/checkOut";
 import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
 import { handleDateFormat } from "../hook";
-import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
 
 interface ChildrenInfoFieldsType {
   guestIndex: number;
@@ -68,7 +67,6 @@ export const ChildrenInfoFields = ({
             inputPlaceholder="DD/MM/AA"
             shouldHighlightWeekends
           />
-          <img src={calendarIcon} className="icon" alt="calendar icon" />
         </GridAtom>
       </GridAtom>
     </GridAtom>

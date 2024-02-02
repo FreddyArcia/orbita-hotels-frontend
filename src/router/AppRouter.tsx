@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
-import { Comparador } from "../pages/comparador";
 import Layout from "../components/layout";
 import { BookingDetailPage } from "../pages/bookingDetail";
 
@@ -53,9 +52,6 @@ const RouteLists = () => {
         <Route path="bookings" element={<BookingsPage />} />
         <Route path="booking/result" element={<BookingResultPage />} />
         <Route path="booking/detail" element={<BookingDetailPage />} />
-        <Route path="vasco">
-          <Route path="comparador" element={<Comparador />} />
-        </Route>
       </Routes>
     </Layout>
   );

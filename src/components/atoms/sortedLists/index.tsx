@@ -27,7 +27,7 @@ export const SortedListsAtom = ({ className, data }: SortedListsType) => {
       className={`SortedListsAtom ${className}`}
     >
       {data.map((item: SortedListsDataType) => {
-        return renderListItems(item);
+        if(item.itemText){ return renderListItems(item);}
       })}
     </ul>
   );

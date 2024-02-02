@@ -49,8 +49,7 @@ const FinalStep = () => {
               result.status_code != 200
             ) {
               setErrorMessage(
-                `Name: ${result.error.name} \n` +
-                  `\n | \n Message: ${result.message.detail}`
+                `Message: ${result?.message?.detail}`
               );
               setIsErrorResearch(true);
               setIsDialogOpen(true);
@@ -61,7 +60,7 @@ const FinalStep = () => {
             } else if (result.message.status_code == 409) {
               setNewPrice(result.message.detail.new_price);
               setIsDialogOpen(true);
-              console.log(
+              console.warn(
                 "[FinalStep -> then -> 409]",
                 result
               );
@@ -75,7 +74,7 @@ const FinalStep = () => {
             }
           })
           .catch((err) => {
-            setErrorMessage(`message:${err.error.message}`);
+            setErrorMessage(`Message: ${err?.error?.message}`);
             setIsErrorResearch(true);
             setIsDialogOpen(true);
             console.error("[FinalStep -> apiReserveCheckOut -> error]", err);

@@ -2,7 +2,6 @@ import { GridAtom, InputTextAtom, LabelAtom } from "../../../../atoms";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
 import { handleDateFormat } from "../hook";
-import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
 
 export const PersonalInfoFields = ({
   formData,
@@ -78,7 +77,6 @@ export const PersonalInfoFields = ({
             inputPlaceholder="DD/MM/AA"
             shouldHighlightWeekends
           />
-          <img src={calendarIcon} className="icon" alt="calendar icon" />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>

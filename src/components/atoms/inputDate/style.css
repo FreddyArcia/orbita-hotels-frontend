@@ -20,11 +20,11 @@
 .contentDatePicker {
     position: relative;
 }
-.contentDatePicker
-img.icon {
+.contentDatePicker img.icon {
     position: absolute;
-    transform: translate(12px, 42px);
-    z-index: 2;
+    transform: translate(12px, 0px);
+    z-index: 9;
+    left: 0;
     width: 19px;
     height: 19px;
     display: flex;

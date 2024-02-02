@@ -4,7 +4,6 @@ import useUpdatedGuestList from "../hook/updatedGuestList";
 import { FormContextType } from "../../../../organisms/checkOut/type";
 import { CheckoutMainContext } from "../../../../organisms/checkOut";
 import DatePicker, { DayValue } from "../../../modern-calendar-datepicker";
-import calendarIcon from "../../../../../assets/icons/calendarIcon.svg";
 import { handleDateFormat } from "../hook";
 
 interface AdultsInfoFieldsType {
@@ -88,7 +87,6 @@ export const AdultsInfoFields = ({
             inputPlaceholder="DD/MM/AA"
             shouldHighlightWeekends
           />
-          <img src={calendarIcon} className="icon" alt="calendar icon" />
         </GridAtom>
 
         <GridAtom

@@ -48,7 +48,7 @@ export const decoderBookingType = (bookingType: string) => {
   return { bookingTypeDecoded };
 };
 export const convertDateFormat = (dateStr: string): string => {
-  const dateParts = dateStr.split("-");
+  const dateParts = dateStr?.split("-");
   return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 };
 export const decoderPensionType = (pensionType: string) => {

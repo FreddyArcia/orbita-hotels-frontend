@@ -4,16 +4,10 @@ import {
   SortedListsAtom,
   TitleAtom,
 } from "../../../atoms";
+import { setDataGByRI, setDataRI } from "../hook/dataFormatting";
 
-const GuestsInfoMolecule = () => {
-  const guestInfoData = [
-    { name: "Nome", itemText: "João Santos" },
-    { name: "Data de Nascimento", itemText: "20/05/1995" },
-    { name: "Email", itemText: "joaosantos@gmail.com" },
-    { name: "Telefone", itemText: "+351 912456728" },
-    { name: "Código-Postal", itemText: "4445-245" },
-  ];
-
+const GuestsInfoMolecule = ({ data }: any) => {
+  console.log("[GuestsInfoMolecule]", data);
   return (
     <GridAtom gap={2} style={{ flex: "none", width: "auto", minWidth: 300 }}>
       <GridAtom style={{ width: "50%" }} gap={0.5}>
@@ -21,21 +15,14 @@ const GuestsInfoMolecule = () => {
           <strong>Adulto 1</strong>
         </TitleAtom>
       </GridAtom>
-      <SortedListsAtom data={guestInfoData} />
+      <SortedListsAtom data={data} />
     </GridAtom>
   );
 };
 
-const RoomInfoMolecule = () => {
-  const roomInfoData = [
-    { name: "ID DataSync do quarto", itemText: "33240-5426540-3424" },
-    { name: "Regime", itemText: "Pequeno-almoço incluído" },
-    { name: "Preço", itemText: "1379.87 €" },
-    { name: "Comentários", itemText: "Informação adicional sobre quarto" },
-  ];
-
+const RoomInfoMolecule = ({ key, data, guests }: any) => {
   return (
-    <GridAtom direction="row" gap={10}>
+    <GridAtom key={key} direction="row" gap={10} style={{ width: "100%", flex: "100%" }}>
       <GridAtom style={{ flex: "none" }} gap={4}>
         <GridAtom gap={2}>
           <GridAtom style={{ width: "40%" }} gap={0.5}>
@@ -44,25 +31,39 @@ const RoomInfoMolecule = () => {
             </TitleAtom>
             <DividingLineAtom orientation="h" />
           </GridAtom>
-          <SortedListsAtom data={roomInfoData} />
+          <SortedListsAtom data={data} />
         </GridAtom>
         <GridAtom
           gap={7}
           style={{ flexFlow: "wrap" }}
           justifyContent="flex-start"
         >
-          <GuestsInfoMolecule />
+          {guests.map((guest: any) => {
+            return (
+              <div key={guest.guest_id}>
+                <GuestsInfoMolecule data={setDataGByRI(guest)} />
+              </div>
+            );
+          })}
         </GridAtom>
       </GridAtom>
     </GridAtom>
   );
 };
 
-export const RoomsGuestsInfoMolecule = () => {
+export const RoomsGuestsInfoMolecule = ({ data }: any) => {
   return (
     <GridAtom gap={2}>
       <TitleAtom type="h2">Informações do Quarto e Hóspedes</TitleAtom>
-      <RoomInfoMolecule />
+      {data.map((room: any) => {
+        return (
+          <RoomInfoMolecule
+            key={room.room_id}
+            data={setDataRI(room)}
+            guests={room.guests}
+          />
+        );
+      })}
     </GridAtom>
   );
 };

@@ -3,7 +3,6 @@ import GridAtom from "../grid";
 import LabelAtom from "../label";
 import DatePicker from "../../molecules/modern-calendar-datepicker";
 import "./style.css";
-import calendarIcon from "../../../assets/icons/calendarIcon.svg";
 
 export type DayValue = {
   day: number;
@@ -60,7 +59,6 @@ const DateInputsAtom: FC<DateInputsProps> = ({
           inputPlaceholder="DD/MM/AA"
           shouldHighlightWeekends
         />
-        <img src={calendarIcon} className="icon" alt="calendar icon" />
       </GridAtom>
       <GridAtom
         nameClass="contentDatePicker"
@@ -77,7 +75,6 @@ const DateInputsAtom: FC<DateInputsProps> = ({
           inputPlaceholder="DD/MM/AA"
           shouldHighlightWeekends
         />
-        <img src={calendarIcon} className="icon" alt="calendar icon" />
       </GridAtom>
     </GridAtom>
   );
