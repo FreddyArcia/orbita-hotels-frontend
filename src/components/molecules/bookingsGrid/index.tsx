@@ -16,7 +16,7 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
 import "./style.css";
 // defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
-import { defautColDefs, testData } from "./defaultData";
+import { ColDefsType, defautColDefs, testData } from "./defaultData";
 import {
   apiGetReservationDetails,
   apiQueryReservationList,
@@ -26,12 +26,14 @@ import { ResultReservationListApiType } from "./type";
 import { useAtom } from "jotai";
 import { newReservationDetailsDataAtom } from "../../../store/reservationDetails";
 import { navigateTo } from "../../../utils";
+import { decodeState } from "../bookingDetail/hook/decodeState";
+
 export const BookingsGridMolecule = () => {
   const gridRef = useRef<AgGridReact>(null);
   const [, setReservationDetailsData] = useAtom(newReservationDetailsDataAtom);
 
   const [rowData, setRowData] = useState(testData);
-  const [colDefs, setColDefs] = useState(defautColDefs);
+  const [colDefs, setColDefs] = useState<ColDefsType[]>(defautColDefs);
 
   const containerStyle = useMemo(
     () => ({
@@ -102,7 +104,7 @@ export const BookingsGridMolecule = () => {
         id: item?.reserve_id,
         reserva: item?.reserve_created_at.split(" ")[0],
         referencia: `${item?.reserve_uuid.split("-")[0]}...`,
-        estado: item?.reserve_status,
+        estado: decodeState(item.active, item.archived, item.cancelled),
         titular: `${item?.holder_details[0]?.name} ${item?.holder_details[0]?.last_name}`,
         check_in: item?.checkin_date,
         check_out: item?.checkout_date,

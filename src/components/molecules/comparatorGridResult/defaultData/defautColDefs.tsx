@@ -1,3 +1,4 @@
+import { SortDirection } from "ag-grid-community";
 import { ButtonAtom } from "../../../atoms";
 
 type FieldType = 'action' | 'time' | 'estado' | 'hotel' | 'local' | 'pensao' | 'reserva' | 'checkinCheckout' | 'distribuicao'; 
@@ -7,9 +8,12 @@ export interface ColDefsType {
   cellRenderer?: ()=>{};
   cellStyle?: (params: any)=>{};
   maxWidth?: number;
+  sort?: SortDirection;
+  initialSort?: SortDirection;
   sortable: boolean;
   headerName: string;
   minWidth?: number;
+  cellClass?: string
 }
 
 export const defautColDefs: ColDefsType[] = [

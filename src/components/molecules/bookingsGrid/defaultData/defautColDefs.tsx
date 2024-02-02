@@ -1,4 +1,21 @@
-export const defautColDefs = [
+import { SortDirection } from "ag-grid-community";
+
+type FieldType = 'reserva' | 'referencia' | 'estado' | 'titular' | 'check_in' | 'check_out' | 'cancelamento'; 
+
+export interface ColDefsType {
+  field: FieldType;
+  cellRenderer?: ()=>{};
+  cellStyle?: (params: any)=>{};
+  maxWidth?: number;
+  sort?: SortDirection;
+  initialSort?: SortDirection;
+  sortable: boolean;
+  headerName: string;
+  minWidth?: number;
+  cellClass?: string
+}
+
+export const defautColDefs: ColDefsType[] = [
   {
     field: "reserva",
     sortable: true,
@@ -13,18 +30,19 @@ export const defautColDefs = [
   },
   {
     field: "estado",
+    sort: 'asc',
     sortable: true,
     headerName: "Estado",
     cellClass: 'customCell',
     cellStyle: (params: any) => {
-      if (params.value === "Em processo") {
-        return { color: "#8C763E" };
-      } else if (params.value === "Completo") {
+      if (params.value === "---") {
+        return { color: "#8c3e3e" };
+      } else if (params.value === "Ativo") {
         return { color: "#4992B1" };
-      } else if (params.value === "Error") {
-        return { color: "#ff0000" };
+      } else if (params.value === "Cancelado") {
+        return { color: "#414b52" };
       } else {
-        return { color: "#5E6D76" };
+        return { color: "#7f93a0" };
       }
     },
   },

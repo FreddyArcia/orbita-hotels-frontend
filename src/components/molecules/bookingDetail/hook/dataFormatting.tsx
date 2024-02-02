@@ -3,6 +3,7 @@ import {
   decoderPaymentType,
   decoderPensionType,
 } from "../../comparatorGridResult/hooks";
+import { decodeState } from "./decodeState";
 
 export const setDataGI = (data: any) => {
   return [
@@ -13,7 +14,7 @@ export const setDataGI = (data: any) => {
       name: "Data de criação de reserva",
       itemText: convertDateFormat(data?.reserve_created_at?.split(" ")[0]),
     },
-    { name: "Estado", itemText: data?.reserve_status },
+    { name: "Estado", itemText: decodeState(data.active, data.archived, data.canceled) },
   ];
 };
 
