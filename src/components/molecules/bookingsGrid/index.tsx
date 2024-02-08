@@ -15,13 +15,13 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
 import "./style.css";
-// defaultResultApi import { defaultResultApi } from "./defaultData/defaultResultApi";
 import { ColDefsType, defautColDefs, testData } from "./defaultData";
 import {
   apiGetReservationDetails,
   apiQueryReservationList,
 } from "../../../api/apiQuery";
 import defaultResultApi from "./defaultData/defaultResultApi.json";
+import reservationsDefaultResultApi from "./defaultData/reservationsDefaultResultApi.json";
 import { ResultReservationListApiType } from "./type";
 import { useAtom } from "jotai";
 import { newReservationDetailsDataAtom } from "../../../store/reservationDetails";
@@ -29,6 +29,7 @@ import { navigateTo } from "../../../utils";
 import { decodeState } from "../bookingDetail/hook/decodeState";
 
 export const BookingsGridMolecule = () => {
+  const devMode = import.meta.env.MODE === "development"
   const gridRef = useRef<AgGridReact>(null);
   const [, setReservationDetailsData] = useAtom(newReservationDetailsDataAtom);
 
@@ -70,18 +71,18 @@ export const BookingsGridMolecule = () => {
     }
   };
   const handleResearch = async () => {
-    if (import.meta.env.MODE !== "development") {
-      return await apiQueryReservationList(); // montar unb catsh en este punto
-    } else if (import.meta.env.MODE === "development") {
+    if (!devMode) {
+      return await apiQueryReservationList();
+    } else {
       return defaultResultApi;
     }
   };
 
   const handleReservationDetails = async (id: number) => {
-    if (import.meta.env.MODE !== "development") {
+    if (!devMode) {
       return await apiGetReservationDetails(id);
-    } else if (import.meta.env.MODE === "development") {
-      return { error: "development mode" };
+    } else if (devMode) {
+      return reservationsDefaultResultApi;
     }
   };
 
@@ -118,14 +119,14 @@ export const BookingsGridMolecule = () => {
         .then((result: any) => {
           if (result.error) {
             setRowData([])
-            console.error("[handleResearch Error]", result);
+            console.error("[apiQueryReservationList Error]", result);
           } else {
             setRowData(handleRowData(result));
-            console.log("[handleResearch result]", result);
+            console.log("[apiQueryReservationList result]", result);
           }
         })
         .catch((err: any) => {
-          console.error("[handleResearch Error]", err);
+          console.error("[handleResearch apiQueryReservationList Error]", err);
         });
     }
   }, []);

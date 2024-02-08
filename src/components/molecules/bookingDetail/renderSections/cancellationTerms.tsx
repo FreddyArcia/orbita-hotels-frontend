@@ -31,17 +31,17 @@ export const CancellationTermsMolecule = ({ data }: any) => {
       <TitleAtom type="h2" style={{ flex: "100%" }}>
         Termos de cancelamento
       </TitleAtom>
-      <TableContainer style={{ width: 500, background: "transparent" }}>
-        <Table sx={{ minWidth: 500 }} aria-label="simple table">
-          <TableHead>
-            <TableRow>
-              <TableCell>Desde de</TableCell>
-              <TableCell>Taxa associada</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {data[0].cancellable &&
-              rows(data).map((item) => {
+      {data[0].cancellable && (
+        <TableContainer style={{ width: 500, background: "transparent" }}>
+          <Table sx={{ minWidth: 500 }} aria-label="simple table">
+            <TableHead>
+              <TableRow>
+                <TableCell>Desde de</TableCell>
+                <TableCell>Taxa associada</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {rows(data).map((item) => {
                 console.log("\n[rows(data).map]", item, "\n");
                 return item.map((row: any) => (
                   <TableRow
@@ -55,10 +55,15 @@ export const CancellationTermsMolecule = ({ data }: any) => {
                   </TableRow>
                 ));
               })}
-            {!data[0].cancellable && <p>Esta reserva não é reembolsável.</p>}
-          </TableBody>
-        </Table>
-      </TableContainer>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
+      {!data[0].cancellable && (
+        <GridAtom style={{padding: '8px 0'}}>
+          <strong>Esta reserva não é reembolsável.</strong>
+        </GridAtom>
+      )}
     </GridAtom>
   );
 };

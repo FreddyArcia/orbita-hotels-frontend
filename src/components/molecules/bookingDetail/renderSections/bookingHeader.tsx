@@ -8,6 +8,7 @@ export const BookingHeaderMolecule = ({
   reserve_uuid,
   price,
   canceled,
+  onDownloadPdf,
 }: any) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [dialogTitle, setDialogTitle] = useState("");
@@ -64,9 +65,7 @@ export const BookingHeaderMolecule = ({
       <GridAtom direction="row" gap={4}>
         <ButtonAtom
           variant="outlined"
-          onClick={() => {
-            navigateTo("/bookings");
-          }}
+          onClick={onDownloadPdf}
           className="linkStyle"
           style={{ padding: "0" }}
         >

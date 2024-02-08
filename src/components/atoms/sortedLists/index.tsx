@@ -5,12 +5,13 @@ interface SortedListsDataType {
 interface SortedListsType {
   className?: string;
   data: SortedListsDataType[];
+  key?: string | number;
 }
 
-export const SortedListsAtom = ({ className, data }: SortedListsType) => {
+export const SortedListsAtom = ({ className, data, key }: SortedListsType) => {
   const renderListItems = (data: SortedListsDataType) => {
     return (
-      <li>
+      <li key={data.name}>
         {data.name && <strong>{data.name}: </strong>} {data.itemText}
       </li>
     );
@@ -18,6 +19,7 @@ export const SortedListsAtom = ({ className, data }: SortedListsType) => {
 
   return (
     <ul
+      key={key}
       style={{
         display: "flex",
         flexFlow: "column",
@@ -27,7 +29,9 @@ export const SortedListsAtom = ({ className, data }: SortedListsType) => {
       className={`SortedListsAtom ${className}`}
     >
       {data.map((item: SortedListsDataType) => {
-        if(item.itemText){ return renderListItems(item);}
+        if (item.itemText) {
+          return renderListItems(item);
+        }
       })}
     </ul>
   );

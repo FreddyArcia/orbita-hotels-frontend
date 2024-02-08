@@ -3,9 +3,10 @@ import {
   decoderPaymentType,
   decoderPensionType,
 } from "../../comparatorGridResult/hooks";
+import { Reservations, Room } from "../type";
 import { decodeState } from "./decodeState";
 
-export const setDataGI = (data: any) => {
+export const setDataGI = (data: Reservations) => {
   return [
     { name: "Número de Referência DataSync", itemText: data?.reserve_uuid },
     { name: "Número de Referência da Operadora", itemText: "" },
@@ -14,11 +15,14 @@ export const setDataGI = (data: any) => {
       name: "Data de criação de reserva",
       itemText: convertDateFormat(data?.reserve_created_at?.split(" ")[0]),
     },
-    { name: "Estado", itemText: decodeState(data.active, data.archived, data.canceled) },
+    {
+      name: "Estado",
+      itemText: decodeState(data.active, data.archived, data.canceled),
+    },
   ];
 };
 
-export const setDataPI = (data: any) => {
+export const setDataPI = (data: Reservations) => {
   return [
     { name: "Preço", itemText: `${data.price} €` },
     { name: "Valor Pendente", itemText: "" },
@@ -29,7 +33,7 @@ export const setDataPI = (data: any) => {
   ];
 };
 
-export const setDataBI = (data: any) => {
+export const setDataBI = (data: Reservations) => {
   const holdersData = data.holders[0];
   const hotelsData = data.hotels[0];
   return {
@@ -58,22 +62,30 @@ export const setDataBI = (data: any) => {
   };
 };
 
-export const setDataRI = (data: any) => {
+export const setDataRI = (data: Room) => {
   return [
-    { name: "ID DataSync do quarto", itemText: '' },
-    { name: "Regime", itemText: decoderPensionType(data?.pension_type).pensionTypeDecoded },
-    { name: "Preço", itemText: data?.price &&`${parseInt(data?.price).toFixed(2)} €` },
+    { name: "ID DataSync do quarto", itemText: "" },
+    {
+      name: "Regime",
+      itemText: decoderPensionType(data?.pension_type).pensionTypeDecoded,
+    },
+    {
+      name: "Preço",
+      itemText: data?.price && `${data?.price.toFixed(2)} €`,
+    },
     { name: "Comentários", itemText: data?.observation },
   ];
 };
 
 export const setDataGByRI = (data: any) => {
-    console.log('[setDataGByRI]', data)
-    return [
-        { name: "Nome", itemText: `${data.name} ${data.last_name}` },
-        { name: "Data de Nascimento", itemText: data.birthdate! != 'None' && convertDateFormat(data.birthdate) },
-        { name: "Email", itemText: data.email},
-        { name: "Telefone", itemText: data.phone_number },
-        { name: "Código-Postal", itemText: data.zip_code },
-      ];
-  };
+  return [
+    { name: "Nome", itemText: `${data.name} ${data.last_name}` },
+    {
+      name: "Data de Nascimento",
+      itemText: data.birthdate! != "None" && convertDateFormat(data.birthdate),
+    },
+    { name: "Email", itemText: data.email },
+    { name: "Telefone", itemText: data.phone_number },
+    { name: "Código-Postal", itemText: data.zip_code },
+  ];
+};

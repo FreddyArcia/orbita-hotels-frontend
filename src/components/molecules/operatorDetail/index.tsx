@@ -81,6 +81,7 @@ export const OperatorDetailMolecule = () => {
     setValue(newValue);
   };
 
+
   const htmlString = (textBox: string) => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(textBox, "text/html");
@@ -91,6 +92,7 @@ export const OperatorDetailMolecule = () => {
 
   useEffect(() => {
     if (hotelSelectedData.operator.length <= 0) {
+      console.log('[OperatorDetailMolecule comparatorData]', comparatorData)
       navigateTo("/result");
     }
   }, [hotelSelectedData]);
