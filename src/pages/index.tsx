@@ -1,0 +1,6 @@
+export * from './home'
+export * from './comparatorResult'
+export * from './comparatorDetail'
+export * from './checkOut'
+export * from './bookingResult'
+export * from './bookings'

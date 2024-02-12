@@ -1,35 +1,66 @@
-import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import { Home } from '../pages/home';
-import { Comparador } from '../pages/comparador';
-import { GridExample } from '../pages/GridExample';
-import NavBar from '../components/navTabs';
+import React, { useEffect, useState } from "react";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
+import Layout from "../components/layout";
+import { BookingDetailPage } from "../pages/bookingDetail";
 
-export const AppRouter: React.FC = () => {
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
 
-    return (
-        <>
-        <HashRouter basename={""}>
-            <NavBar tabs={[
-                { label: 'Resultados Globais', path: '/' },
-                { label: 'Reservas', path: '/comparador' },
-                { label: 'Comparador', path: '/grid' },
-                
-            ]} />
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
-            <Routes>
-                <Route path="" element={<Home />} />
-                <Route path="comparador" element={<Comparador />} />
-                <Route path="grid" element={<GridExample />} />
-                <Route path="vasco" >
-                    <Route path="comparador" element={<Comparador />} />
-                </Route>
-            </Routes>
-        </HashRouter>
-        </>
-    );
+  return null;
 };
 
+const RouteLists = () => {
+  const location = useLocation();
 
+  const [layoutType, setLayoutType] = useState({
+    type: 1, // 1 is a general layaout, 2 in onli for ChechOut
+    sideBar: undefined,
+  });
 
-// export default AppRouter;
+  const [stepper, setStepper] = useState({
+    stepsLabel: [""],
+  });
+
+  useEffect(() => {
+    if (location.pathname != "/check_out") {
+      setLayoutType({ type: 1, sideBar: undefined });
+    }
+  }, [location.pathname]);
+
+  return (
+    <Layout stepper={stepper} layoutType={layoutType}>
+    <ScrollToTop />
+      <Routes>
+        <Route path="" element={<Home />} />
+        <Route path="result" element={<ComparatorResultPage />} />
+        <Route path="result/detail" element={<ComparatorDetailPage />} />
+        <Route
+          path="check_out"
+          element={
+            <CheckOutPage
+              setStepper={setStepper}
+              setLayoutType={setLayoutType}
+              stepper={stepper}
+            />
+          }
+        />
+        <Route path="bookings" element={<BookingsPage />} />
+        <Route path="booking/result" element={<BookingResultPage />} />
+        <Route path="booking/detail" element={<BookingDetailPage />} />
+      </Routes>
+    </Layout>
+  );
+};
+
+export const AppRouter: React.FC = () => {
+  return (
+    <HashRouter basename={""}>
+      <RouteLists />
+    </HashRouter>
+  );
+};
