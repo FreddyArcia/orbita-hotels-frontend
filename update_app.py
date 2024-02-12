@@ -1,6 +1,4 @@
 import requests
-# import json
-# import tempfile
 
 # Credentials for Login
 workspace = "orbita"
@@ -8,8 +6,8 @@ email = "automacao@raceland-sa.com"
 password = "Raceland2015!"
 
 # Parameters for Workspace API
-path = "f/orbita/hotels"
-summary = "Orbita Hotels"
+path = "f/orbita/dev_hotels"
+summary = "Dev Hotels"
 
 # Read the javascript file's contents
 with open('app.iife.js', 'r') as f:

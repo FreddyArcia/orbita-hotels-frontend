@@ -13,13 +13,13 @@ import pingIcon from "../../../assets/icons/pingIcon.svg";
 import coffeeCupIcon from "../../../assets/icons/coffeeCupIcon.svg";
 import { Box, Tab, Tabs } from "@mui/material";
 import { useEffect, useState } from "react";
-import PreviewRoomDistMolecule from "../previewRoomDistribution";
 import { navigateTo } from "../../../utils";
 import "./style.css";
 import { useAtom } from "jotai";
 import { comparatorDataAtom } from "../../../store";
 import { hotelSelectedDataAtom } from "../../../store/hotelSelectedAtom";
 import { scrollToTop } from "../../../hooks/useScrolling";
+import EditRoomDistMolecule from "./editRoomDistribution";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -81,7 +81,6 @@ export const OperatorDetailMolecule = () => {
     setValue(newValue);
   };
 
-
   const htmlString = (textBox: string) => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(textBox, "text/html");
@@ -92,9 +91,18 @@ export const OperatorDetailMolecule = () => {
 
   useEffect(() => {
     if (hotelSelectedData.operator.length <= 0) {
-      console.log('[OperatorDetailMolecule comparatorData]', comparatorData)
+      console.log("[OperatorDetailMolecule comparatorData]", comparatorData);
       navigateTo("/result");
+    } else {
+      console.log(
+        "[OperatorDetailMolecule hotelSelectedData]",
+        hotelSelectedData
+      );
     }
+    localStorage.setItem(
+      "hotelSelectedData",
+      JSON.stringify(hotelSelectedData)
+    );
   }, [hotelSelectedData]);
 
   return (
@@ -151,10 +159,9 @@ export const OperatorDetailMolecule = () => {
             </Box>
 
             <CustomTabPanel value={value} index={0}>
-              <PreviewRoomDistMolecule
+              <EditRoomDistMolecule
                 editRooms={editRooms}
                 setEditRooms={setEditRooms}
-                data={hotelSelectedData}
               />
             </CustomTabPanel>
 

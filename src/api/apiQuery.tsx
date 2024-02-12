@@ -2,6 +2,8 @@ import { DataFormType } from "../components/organisms/checkOut/type";
 import { ComparatorFormData } from "../components/organisms/comparatorForm";
 import { executeWorkspaceScript, username } from "../utils";
 
+const appfolder = "dev_orbita"
+
 // []
 export const apiQueryComparator = async (data: ComparatorFormData) => {
   const {
@@ -16,7 +18,7 @@ export const apiQueryComparator = async (data: ComparatorFormData) => {
   } = data;
 
   const response_result = await executeWorkspaceScript(
-    "f/orbita/orbita_backendsearch",
+    `f/${appfolder}/orbita_backendsearch`,
     {
       hotel: hotel,
       region: region,
@@ -35,7 +37,7 @@ export const apiQueryComparator = async (data: ComparatorFormData) => {
 
 export const apiQueryResearch = async () => {
   const response_result = await executeWorkspaceScript(
-    "f/orbita/getSearchesInTimeInterval",
+    `f/${appfolder}/getSearchesInTimeInterval`,
     {
       database: "$res:u/automacao/OrbitaDB",
       user_id: username,
@@ -46,7 +48,7 @@ export const apiQueryResearch = async () => {
 
 export const apiQueryReservationList = async () => {
   const response_result = await executeWorkspaceScript(
-    "f/orbita/ReservationList",
+    `f/${appfolder}/ReservationList`,
     {
       database: "$res:u/automacao/OrbitaDB",
       user_id: username,
@@ -59,7 +61,7 @@ export const apiQueryReservationList = async () => {
 export const apiComparatorGetResults = async (search_uuid: string) => {
   try {
     const response_result = await executeWorkspaceScript(
-      "f/orbita/search_results_script",
+      `f/${appfolder}/search_results_script`,
       {
         search_uuid: search_uuid,
       }
@@ -73,7 +75,7 @@ export const apiComparatorGetResults = async (search_uuid: string) => {
 export const apiReserveCheckOut = async (data: DataFormType) => {
   try {
     const response_result = await executeWorkspaceScript(
-      "f/orbita/ReserveCheckOut",
+      `f/${appfolder}/ReserveCheckOut`,
       {
         hotel_id: data.hotel_id,
         forced: data.forced,
@@ -93,7 +95,7 @@ export const apiReserveCheckOut = async (data: DataFormType) => {
 export const apiGetReservationDetails = async (reserve_id: number) => {
   try {
     const response_result = await executeWorkspaceScript(
-      "f/orbita/get_reservation_details",
+      `f/${appfolder}/get_reservation_details`,
       {
         reserve_id: reserve_id,
       }
@@ -107,7 +109,7 @@ export const apiGetReservationDetails = async (reserve_id: number) => {
 export const apiDeleteReservation = async (reserve_uuid: string) => {
   try {
     const response_result = await executeWorkspaceScript(
-      "f/orbita/reserve_cancellation",
+      `f/${appfolder}/reserve_cancellation`,
       {
         confirm: true,
         user_id: username,

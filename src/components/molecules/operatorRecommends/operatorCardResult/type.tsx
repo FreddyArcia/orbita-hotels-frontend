@@ -26,7 +26,7 @@ export interface Distribution {
   distribution_number: number;
 }
 
-interface Room {
+export interface Room {
   id: number;
   price: string;
   currency: string;
@@ -37,7 +37,7 @@ interface Room {
   cancellation_terms: CancellationTerm[];
 }
 
-interface RoomChoices {
+export interface RoomChoices {
   id: number;
   next_group_ids: number[];
   prev_group_ids: number[];

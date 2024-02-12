@@ -7,6 +7,16 @@
     justify-self: center;
     align-items: center;
 }
+.customSelect.MuiInputBase-root::before {
+    content: '';
+    position: absolute;
+    right: 1px;
+    width: 70px;
+    height: calc(100% - 2px);
+    background: linear-gradient(-90deg, rgba(255,255,255,.95) 50%, rgba(255,255,255,0));
+    border-radius: 0 7px 7px 0;
+    pointer-events: none;
+}
 
 .customSelect.MuiInputBase-root .MuiSelect-select {
     height: 100%;

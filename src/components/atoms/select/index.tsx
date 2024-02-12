@@ -4,13 +4,18 @@ import "./style.css";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import GridAtom from "../grid";
 
-type SelectAtomType = {
+export interface OptionsSelectAtomIt {
+  option: string;
+  value: string | number;
+}
+
+export type SelectAtomType = {
   cleanValue?: boolean;
   id?: string;
   name?: string;
   disabled?: boolean;
   placeholder?: string;
-  options: Array<{ option: string; value: string }>;
+  options: OptionsSelectAtomIt[];
   onChangeCallback?: any;
   IconComponent?: any;
   defaultValue?: string;
@@ -27,7 +32,9 @@ export const SelectAtom = ({
   IconComponent,
   defaultValue,
 }: SelectAtomType): ReactElement => {
-  const [otionList, setOtionList] = useState(!defaultValue || defaultValue === "" ? "NA" : defaultValue);
+  const [otionList, setOtionList] = useState(
+    !defaultValue || defaultValue === "" ? "NA" : defaultValue
+  );
 
   useEffect(() => {
     setOtionList(!defaultValue || defaultValue === "" ? "NA" : defaultValue);
@@ -35,7 +42,7 @@ export const SelectAtom = ({
 
   const handleChange = (event: SelectChangeEvent) => {
     setOtionList(event.target.value);
-    onChangeCallback(event.target.value === "NA" ? '' : event.target.value);
+    onChangeCallback(event.target.value === "NA" ? "" : event.target.value);
   };
 
   useEffect(() => {
@@ -63,9 +70,9 @@ export const SelectAtom = ({
         <MenuItem selected={true} value="NA">
           {placeholder}
         </MenuItem>
-        {options.map((item) => (
-          <MenuItem key={item.value} value={item.value}>
-            {item.option}
+        {options.map((option: OptionsSelectAtomIt) => (
+          <MenuItem key={option.option} value={option.value}>
+            {option.option}
           </MenuItem>
         ))}
       </Select>
