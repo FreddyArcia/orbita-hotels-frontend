@@ -4,20 +4,18 @@ import {
   LabelAtom,
   SelectAtom,
   InputTextAtom,
+  RangeCalendarAtom,
 } from "../../../atoms";
 import { ComparatorFormData } from "../../../organisms/comparatorForm";
-import DateInputsAtom, { DayValue } from "../../../atoms/inputDate";
 import { useEffect } from "react";
+import { formattedDate, parseDateString } from "../../../atoms/inputDate/hook";
+import { DayRange } from "../../modern-calendar-datepicker";
 
 type HousingInfoMoleculeType = {
   cleanValue?: boolean;
   error?: boolean;
   setFieldsData?: any;
   fieldsData?: ComparatorFormData;
-  checkInDate: DayValue;
-  setCheckInDate: (date: DayValue | null) => void;
-  checkOutDate: DayValue;
-  setCheckOutDate: (date: DayValue | null) => void;
 };
 
 export const pension_type_options = [
@@ -33,29 +31,12 @@ const HotelInfoMolecule = ({
   error,
   setFieldsData,
   fieldsData,
-  checkInDate,
-  setCheckInDate,
-  checkOutDate,
-  setCheckOutDate,
 }: HousingInfoMoleculeType) => {
+
   useEffect(() => {
-    if (fieldsData?.checkInDate && fieldsData?.checkOutDate) {
-      let newCheckInDate = new Date(fieldsData.checkInDate);
-      let newCheckOutDate = new Date(fieldsData.checkOutDate);
-      const newCheckInDateSrt = {
-        day: newCheckInDate.getDate(),
-        month: newCheckInDate.getMonth() + 1,
-        year: newCheckInDate.getFullYear(),
-      };
-      const newCheckOutDateSrt = {
-        day: newCheckOutDate.getDate(),
-        month: newCheckOutDate.getMonth() + 1,
-        year: newCheckOutDate.getFullYear(),
-      };
-      setCheckInDate(newCheckInDateSrt);
-      setCheckOutDate(newCheckOutDateSrt);
-    }
-  }, [fieldsData?.checkInDate, fieldsData?.checkOutDate]);
+    console.log(fieldsData);
+  }, [fieldsData]);
+  
 
   return (
     <GridAtom direction="row" gap={3}>
@@ -113,18 +94,28 @@ const HotelInfoMolecule = ({
             }
           />
         </GridAtom>
-        <DateInputsAtom
-          checkInDate={checkInDate}
-          setCheckInDate={setCheckInDate}
-          checkOutDate={checkOutDate}
-          setCheckOutDate={setCheckOutDate}
-          setCheckInDateStr={(data: string) =>
-            setFieldsData({ ...fieldsData, checkInDate: data })
-          }
-          setCheckOutDateStr={(data: string) =>
-            setFieldsData({ ...fieldsData, checkOutDate: data })
-          }
-        />
+        <GridAtom lg={2.5} md={5.8} sm={6} nameClass="contentDatePicker">
+          <LabelAtom htmlFor="ckeck_out_input" important={true}>
+            Ckeck-in / Ckeck-out
+          </LabelAtom>
+          <RangeCalendarAtom
+            repeatValue={false}
+            defaultValue={{
+              from: fieldsData?.checkInDate ? parseDateString(fieldsData?.checkInDate?.toString()) : null,
+              to: fieldsData?.checkOutDate ? parseDateString(fieldsData?.checkOutDate?.toString()) : null,
+            }}
+            cleanValue={cleanValue}
+            minimumDate={"today"}
+            onChangeCallback={(value: DayRange) => {
+              setFieldsData({
+                ...fieldsData,
+                checkInDate: formattedDate(value.from!),
+                checkOutDate: formattedDate(value.to!),
+              });
+              console.log("value", value);
+            }}
+          />
+        </GridAtom>
         <GridAtom lg={2} md={5.8} sm={6}>
           <LabelAtom htmlFor="pension_type_select">Regime Pensāo</LabelAtom>
           <SelectAtom

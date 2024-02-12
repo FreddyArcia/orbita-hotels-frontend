@@ -15,6 +15,7 @@ export * from './label';
 export * from './paragraph';
 export * from './paymentMethods';
 export * from './popoverFiltersGrid';
+export * from './rangeCalendar';
 export * from './roomDistributionAndPension';
 export * from './select';
 export * from './selectCheckmarks';

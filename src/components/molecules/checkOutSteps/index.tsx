@@ -8,7 +8,7 @@ export type CheckOutStepsMoleculeType = {
   activeStep: number;
   setActiveStep: any;
 };
-const CheckOutStepsMolecule = ({
+export const CheckOutStepsMolecule = ({
   activeStep,
   setActiveStep,
 }: CheckOutStepsMoleculeType) => {

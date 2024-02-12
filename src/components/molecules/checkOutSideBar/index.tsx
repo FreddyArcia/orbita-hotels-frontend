@@ -16,7 +16,7 @@ import {
 } from "../../../store/hotelSelectedAtom";
 import { numberOfNights } from "..";
 
-const CheckOutSideBarMolecule = () => {
+export const CheckOutSideBarMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
 
   return (

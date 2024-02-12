@@ -9,7 +9,7 @@ import {
 import { newReserveDataCollectedAtom } from "../../../store/reserveDataCollected";
 import { DataFormType } from "../../organisms/checkOut/type";
 
-const ResultTopMolecule = () => {
+export const ResultTopMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
   const [reserveDataCollected] = useAtom<DataFormType>(
     newReserveDataCollectedAtom
